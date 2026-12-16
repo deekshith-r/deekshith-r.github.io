@@ -44,7 +44,7 @@ h1{font-size:clamp(26px,3.6vw,40px);line-height:1.2;margin:14px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
 .c{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .c i{color:var(--cyan);font-size:18px}.c b{display:block;margin:8px 0 4px;font-family:Poppins,sans-serif}.c p{color:var(--muted);font-size:14px}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:26px;font-size:14.5px}.meta b{color:var(--muted);font-weight:500}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin-top:26px;font-size:14.5px}.meta b{color:var(--muted);font-weight:500}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.in{padding:18px}}
 
 .theme-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:16px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;flex:none}
@@ -58,6 +58,8 @@ html[data-theme="light"] .theme-btn .fa-moon{transform:translateY(-130%);opacity
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 [hidden]{display:none!important}
 
+.meta span,.acts a{overflow-wrap:anywhere;min-width:0}.grid>*{min-width:0}
+@media(max-width:700px){.acts a{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
