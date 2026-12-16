@@ -141,7 +141,8 @@ section{position:relative;z-index:2;padding:110px 0}
 .orbit .ring.r3{inset:-44px;border-style:dashed;border-color:rgba(192,132,252,.25);animation:spin 32s linear infinite reverse}
 .orbit .ring.r3:before{content:"";position:absolute;bottom:14%;right:4%;width:8px;height:8px;border-radius:50%;background:var(--violet);box-shadow:0 0 14px var(--violet)}
 .mono{position:absolute;inset:18px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:Poppins,sans-serif;font-size:62px;font-weight:800;color:#05101f;box-shadow:0 20px 60px rgba(99,102,241,.45)}
-.mono img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;z-index:1}
+.mono img+span{display:none}
+.mono img{object-position:50% 20%;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;z-index:1}
 .idcard .nm{position:relative;font-family:Poppins,sans-serif;font-size:24px;font-weight:700;margin-top:34px;transform:translateZ(40px)}
 .idcard .rl{position:relative;color:var(--muted);font-size:14px;text-align:center;transform:translateZ(30px)}
 .about-text p{color:#c3cede;font-size:16.5px;margin-bottom:16px}
@@ -250,6 +251,7 @@ html[data-theme="light"] .socials a:hover{color:var(--indigo)}
 html[data-theme="light"] .mono{color:#fff}
 html[data-theme="light"] .ti:before{background:var(--bg)}
 html[data-theme="light"] .spot{background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(79,70,229,.06),transparent 70%)}
+.logo img{width:100%;height:100%;border-radius:inherit;object-fit:cover;background:var(--grad)}
 /* publications list */
 .pubs{display:grid;gap:24px;margin-bottom:26px}
 .pub .badge2{display:inline-flex;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:20px;background:rgba(192,132,252,.14);color:var(--violet);border:1px solid rgba(192,132,252,.35);margin-right:8px;vertical-align:1px}
@@ -311,6 +313,7 @@ html[data-theme="light"] .hub p.l{color:#334155}
 html[data-theme="light"] .chat{background:#fff}
 .chat .top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .chat .av{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:Poppins,sans-serif;font-weight:800;color:#fff;font-size:14px;position:relative}
+.chat .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .chat .av:after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#34d399;border:2px solid var(--bg)}
 .chat .top b{display:block;font-size:15px}.chat .top small{color:var(--muted);font-size:12px}
 .msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:360px;scroll-behavior:smooth}
@@ -369,7 +372,7 @@ html[data-theme="light"] .chat{background:#fff}
 <header id="top">
  <div class="wrap">
   <nav class="nav">
-   <a href="#home" class="brand"><span class="logo">DR</span>Deekshith R</a>
+   <a href="#home" class="brand"><span class="logo"><img src="images/avatar.png" alt="Deekshith R avatar"></span>Deekshith R</a>
    <ul class="links" id="links">
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
@@ -425,7 +428,7 @@ html[data-theme="light"] .chat{background:#fff}
  <div class="wrap">
   <div class="about">
    <div class="idcard reveal" data-tilt="10">
-    <div class="orbit"><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono"><img src="images/profile.jpg" alt="Deekshith R" onerror="this.remove()"><span>DR</span></div></div>
+    <div class="orbit"><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono"><img src="images/avatar.png" alt="Deekshith R avatar" onerror="this.remove()"><span>DR</span></div></div>
     <div class="nm">Deekshith R</div>
     <div class="rl">Assistant Professor<br>Information Science &amp; Engineering</div>
    </div>
@@ -626,7 +629,7 @@ html[data-theme="light"] .chat{background:#fff}
     </div>
    </div>
    <div class="chat" aria-live="polite">
-    <div class="top"><span class="av">DR</span><div><b>Message Deekshith</b><small>Usually replies within a day</small></div></div>
+    <div class="top"><span class="av"><img src="images/avatar.png" alt=""></span><div><b>Message Deekshith</b><small>Usually replies within a day</small></div></div>
     <div class="msgs" id="msgs"></div>
     <div class="opts" id="opts"></div>
     <form class="inrow" id="chatForm" autocomplete="on" novalidate><input id="chatIn" placeholder="Type your answer..." aria-label="Your answer"><button id="chatSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form>
@@ -721,7 +724,6 @@ if(cv&&cv.getContext){
 
 
 /* conversational contact */
-var scriptURL='https://script.google.com/macros/s/AKfycby04zvGPf2NWNoe8RHpjfyKIJxwJZvGIyvPmNs72CHlVztEAA0NxGU2q9pLuMjcwomuUA/exec';
 var msgs=document.getElementById('msgs'),opts=document.getElementById('opts'),cin=document.getElementById('chatIn'),cform=document.getElementById('chatForm'),data={},stepI=0,started=false;
 var steps=[
  {ask:'Hi, I am Deekshith. Thanks for stopping by! What is your name?',key:'Name',ph:'Your name',ok:function(v){return v.length>1}},
@@ -733,14 +735,15 @@ function bubble(t,me){var b=document.createElement('div');b.className='bub '+(me
 function say(t,cb){var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;setTimeout(function(){ty.remove();bubble(t,true);if(cb)cb()},reduce?0:650)}
 function ask(){var st=steps[stepI];opts.innerHTML='';say(typeof st.ask==='function'?st.ask():st.ask,function(){if(st.choices){cform.hidden=true;opts.innerHTML=st.choices.map(function(c,i){return'<button type="button" style="animation-delay:'+i*.06+'s">'+c+'</button>'}).join('')}else{cform.hidden=false;cin.placeholder=st.ph;cin.type=st.key==='Email'?'email':'text';cin.focus({preventScroll:true})}})}
 function answer(v){var st=steps[stepI];v=v.trim();if(st.ok&&!st.ok(v)){say(st.err||'Could you add a bit more?');return}data[st.key]=v;bubble(esc(v),false);cin.value='';stepI++;if(stepI<steps.length)ask();else finish()}
-function finish(){cform.hidden=true;say('Thanks, '+esc(data.Name.split(' ')[0])+'! Here is your message: <br><b>'+esc(data.Topic)+'</b>: '+esc(data.Message),function(){opts.innerHTML='<button type="button" data-act="send">Send it</button><button type="button" data-act="mail">Open in my email app</button><button type="button" data-act="restart">Start over</button>'})}
+function finish(){cform.hidden=true;say('Thanks, '+esc(data.Name.split(' ')[0])+'! Here is your message: <br><b>'+esc(data.Topic)+'</b>: '+esc(data.Message),function(){opts.innerHTML='<button type="button" data-act="send">Send it</button><button type="button" data-act="gmail">Send with Gmail</button><button type="button" data-act="mail">Other email app</button><button type="button" data-act="restart">Start over</button>'})}
 opts.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var act=b.dataset.act;
  if(!act){answer(b.textContent);return}
  if(act==='restart'){data={};stepI=0;msgs.innerHTML='';ask();return}
  var body=data.Message+'\n\nFrom: '+data.Name+' ('+data.Email+')';
- if(act==='mail'){location.href='mailto:deekshithr.fet.scst@gmu.ac.in?cc=deekshithr2002@gmail.com&subject='+encodeURIComponent(data.Topic+' - '+data.Name)+'&body='+encodeURIComponent(body);return}
- opts.innerHTML='';var fd=new FormData();fd.append('Name',data.Name);fd.append('Email',data.Email);fd.append('Message','['+data.Topic+'] '+data.Message);
- say('Sending...',function(){fetch(scriptURL,{method:'POST',body:fd}).then(function(){say('Delivered. I will get back to you at '+esc(data.Email)+' soon.');opts.innerHTML='<button type="button" data-act="restart">Send another message</button>'}).catch(function(){say('The network did not cooperate. You can send it from your email app instead.');opts.innerHTML='<button type="button" data-act="mail">Open in my email app</button>'})})});
+ if(act==='mail'){location.href='mailto:deekshithr2002@gmail.com?cc=deekshithr.fet.scst@gmu.ac.in&subject='+encodeURIComponent(data.Topic+' - '+data.Name)+'&body='+encodeURIComponent(body);return}
+ if(act==='gmail'){window.open('https://mail.google.com/mail/?view=cm&fs=1&to=deekshithr2002@gmail.com&cc=deekshithr.fet.scst@gmu.ac.in&su='+encodeURIComponent(data.Topic+' - '+data.Name)+'&body='+encodeURIComponent(body),'_blank','noopener');return}
+ opts.innerHTML='';
+ say('Sending...',function(){fetch('https://formsubmit.co/ajax/deekshithr2002@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:data.Name,email:data.Email,topic:data.Topic,message:data.Message,_subject:'Portfolio message: '+data.Topic+' from '+data.Name,_cc:'deekshithr.fet.scst@gmu.ac.in',_replyto:data.Email,_template:'table',_captcha:'false'})}).then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true')throw new Error(j.message||'not delivered');say('Delivered. I will get back to you at '+esc(data.Email)+' soon.');opts.innerHTML='<button type="button" data-act="restart">Send another message</button>'}).catch(function(){say('The message could not be delivered right now. Please send it by email instead; it is already written for you.');opts.innerHTML='<button type="button" data-act="gmail">Open in Gmail</button><button type="button" data-act="mail">Other email app</button>'})})});
 cform.addEventListener('submit',function(e){e.preventDefault();if(cin.value.trim())answer(cin.value)});
 new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;ask()}},{threshold:.35}).observe(document.querySelector('.chat'));
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){b.innerHTML='<i class="fa-solid fa-check"></i>';setTimeout(function(){b.innerHTML='<i class="fa-regular fa-copy"></i>'},1500)}).catch(function(){prompt('Copy this email:',v)})})});
