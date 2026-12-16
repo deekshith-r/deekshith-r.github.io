@@ -400,7 +400,7 @@ html[data-theme="light"] .chat{background:#fff}
     <a href="#live" class="btn btn-ghost magnetic"><i class="fa-solid fa-layer-group"></i> Live Projects</a>
    </div>
    <div class="socials">
-    <a href="https://www.linkedin.com/in/deekshith-r-008176207/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://www.linkedin.com/in/r-deekshith/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     <a href="https://github.com/deekshith-r" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
     <a href="https://doi.org/10.5281/zenodo.24305974" target="_blank" rel="noopener" aria-label="Publication"><i class="fa-solid fa-book-open"></i></a>
     <a href="mailto:deekshithr.fet.scst@gmu.ac.in" aria-label="University email"><i class="fa-solid fa-building-columns"></i></a>
@@ -620,7 +620,7 @@ html[data-theme="light"] .chat{background:#fff}
     <div class="mails">
      <div class="mail"><i class="m fa-solid fa-building-columns"></i><div><small>University email</small><a href="mailto:deekshithr.fet.scst@gmu.ac.in">deekshithr.fet.scst@gmu.ac.in</a></div><button data-copy="deekshithr.fet.scst@gmu.ac.in" aria-label="Copy university email"><i class="fa-regular fa-copy"></i></button></div>
      <div class="mail"><i class="m fa-solid fa-envelope"></i><div><small>Personal email</small><a href="mailto:deekshithr2002@gmail.com">deekshithr2002@gmail.com</a></div><button data-copy="deekshithr2002@gmail.com" aria-label="Copy personal email"><i class="fa-regular fa-copy"></i></button></div>
-     <div class="mail"><i class="m fa-brands fa-linkedin-in"></i><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/deekshith-r-008176207/" target="_blank" rel="noopener">linkedin.com/in/deekshith-r-008176207</a></div></div>
+     <div class="mail"><i class="m fa-brands fa-linkedin-in"></i><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/r-deekshith/" target="_blank" rel="noopener">linkedin.com/in/r-deekshith</a></div></div>
     </div>
     <div class="quick">
      <button id="vcard"><i class="fa-solid fa-address-card"></i> Save my contact</button>
@@ -747,7 +747,7 @@ opts.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
 cform.addEventListener('submit',function(e){e.preventDefault();if(cin.value.trim())answer(cin.value)});
 new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;ask()}},{threshold:.35}).observe(document.querySelector('.chat'));
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){b.innerHTML='<i class="fa-solid fa-check"></i>';setTimeout(function(){b.innerHTML='<i class="fa-regular fa-copy"></i>'},1500)}).catch(function(){prompt('Copy this email:',v)})})});
-document.getElementById('vcard').addEventListener('click',function(){var v=['BEGIN:VCARD','VERSION:3.0','N:R;Deekshith;;;','FN:Deekshith R','TITLE:Assistant Professor','ORG:GM University;Department of Information Science and Engineering','EMAIL;TYPE=WORK:deekshithr.fet.scst@gmu.ac.in','EMAIL;TYPE=HOME:deekshithr2002@gmail.com','URL:https://deekshith-r.github.io/','URL:https://www.linkedin.com/in/deekshith-r-008176207/','ADR;TYPE=WORK:;;GM University;Davanagere;Karnataka;;India','NOTE:Edge AI and Deep Learning researcher','END:VCARD'].join('\r\n');
+document.getElementById('vcard').addEventListener('click',function(){var v=['BEGIN:VCARD','VERSION:3.0','N:R;Deekshith;;;','FN:Deekshith R','TITLE:Assistant Professor','ORG:GM University;Department of Information Science and Engineering','EMAIL;TYPE=WORK:deekshithr.fet.scst@gmu.ac.in','EMAIL;TYPE=HOME:deekshithr2002@gmail.com','URL:https://deekshith-r.github.io/','URL:https://www.linkedin.com/in/r-deekshith/','ADR;TYPE=WORK:;;GM University;Davanagere;Karnataka;;India','NOTE:Edge AI and Deep Learning researcher','END:VCARD'].join('\r\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Deekshith-R.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)});
 document.getElementById('share').addEventListener('click',function(){var d={title:'Deekshith R, Assistant Professor, GM University',text:'Academic portfolio of Deekshith R',url:'https://deekshith-r.github.io/'};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){var b=document.getElementById('share');b.innerHTML='<i class="fa-solid fa-check"></i> Link copied';setTimeout(function(){b.innerHTML='<i class="fa-solid fa-share-nodes"></i> Share this profile'},1600)})}});
 })();
