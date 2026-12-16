@@ -364,10 +364,25 @@ html[data-theme="light"] .chat{background:#fff}
  .js .reveal{opacity:1;translate:none}
  .hero h1 .ch{opacity:1;transform:none}
 }
+
+/* 3D paper stacks for publications */
+.pub-badge{position:relative;transform-style:preserve-3d;transform:perspective(700px) rotate(-6deg) rotateY(-14deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pub-badge:before,.pub-badge:after{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;transform:translate3d(8px,8px,-16px);filter:brightness(.8);box-shadow:0 12px 26px rgba(0,0,0,.35);pointer-events:none}
+.pub-badge:after{transform:translate3d(16px,16px,-32px);filter:brightness(.62)}
+.pub-in:hover .pub-badge{transform:perspective(700px) rotate(-2deg) rotateY(-30deg) rotateX(8deg) translateZ(18px)}
+/* certificates: lift in 3D, logo flips */
+.cert{transform-style:preserve-3d}
+.cert .lg{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cert:hover{transform:perspective(700px) translateY(-4px) rotateX(6deg)}
+.cert:hover .lg{transform:rotateY(360deg)}
+.globe-wrap .tag{z-index:4}
+@media(max-width:600px){.globe-wrap .tag.t2{display:none}}
+@media(prefers-reduced-motion:reduce){.pub-badge,.cert,.cert .lg{transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/dr-ui.css">
 <script>try{var t=localStorage.getItem('dr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body data-dr-site="main">
 <div class="progress" id="progress"></div>
 <div class="grid-bg"></div>
 <div class="spot" id="spot"></div>
@@ -375,7 +390,7 @@ html[data-theme="light"] .chat{background:#fff}
 <header id="top">
  <div class="wrap">
   <nav class="nav">
-   <a href="#home" class="brand"><span class="logo"><img src="images/avatar.png" alt="Deekshith R avatar"></span>Deekshith R</a>
+   <a href="#home" class="brand"><span class="logo" data-dr-avatar="nav"><img src="images/avatar.png" alt="Deekshith R avatar"></span>Deekshith R</a>
    <ul class="links" id="links">
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
@@ -412,6 +427,7 @@ html[data-theme="light"] .chat{background:#fff}
   </div>
   <div class="globe-wrap" aria-hidden="true">
    <canvas id="globe"></canvas>
+   <div class="dr-hero" data-dr-avatar="hero" data-src="images/avatar.png"></div>
    <div class="tag t1"><i class="fa-solid fa-microchip"></i> Edge AI</div>
    <div class="tag t2"><i class="fa-solid fa-database"></i> Data Engineering</div>
    <div class="tag t3"><i class="fa-solid fa-network-wired"></i> Computer Networks</div>
@@ -431,7 +447,7 @@ html[data-theme="light"] .chat{background:#fff}
  <div class="wrap">
   <div class="about">
    <div class="idcard reveal" data-tilt="10">
-    <div class="orbit"><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono"><img src="images/avatar.png" alt="Deekshith R avatar" onerror="this.remove()"><span>DR</span></div></div>
+    <div class="orbit" data-dr-orbit><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono"><img src="images/avatar.png" alt="Deekshith R avatar" onerror="this.remove()"><span>DR</span></div></div>
     <div class="nm">Deekshith R</div>
     <div class="rl">Assistant Professor<br>Information Science &amp; Engineering</div>
    </div>
@@ -630,6 +646,7 @@ html[data-theme="light"] .chat{background:#fff}
      <button id="share"><i class="fa-solid fa-share-nodes"></i> Share this profile</button>
      <a href="https://deekshith-r.github.io/profilecard.github.io/"><i class="fa-solid fa-id-card"></i> Digital card</a>
     </div>
+    <div data-dr-time style="margin-top:16px"></div>
    </div>
    <div class="chat" aria-live="polite">
     <div class="top"><span class="av"><img src="images/avatar.png" alt=""></span><div><b>Message Deekshith</b><small>Usually replies within a day</small></div></div>
@@ -764,5 +781,6 @@ document.getElementById('vcard').addEventListener('click',function(){var v=['BEG
 document.getElementById('share').addEventListener('click',function(){var d={title:'Deekshith R, Assistant Professor, GM University',text:'Academic portfolio of Deekshith R',url:'https://deekshith-r.github.io/'};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){var b=document.getElementById('share');b.innerHTML='<i class="fa-solid fa-check"></i> Link copied';setTimeout(function(){b.innerHTML='<i class="fa-solid fa-share-nodes"></i> Share this profile'},1600)})}});
 })();
 </script>
+<script src="assets/dr-ui.js" defer></script>
 </body>
 </html>

@@ -60,10 +60,18 @@ html[data-theme="light"] .theme-btn .fa-moon{transform:translateY(-130%);opacity
 
 .meta span,.acts a{overflow-wrap:anywhere;min-width:0}.grid>*{min-width:0}
 @media(max-width:700px){.acts a{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 3D overview graphic: tilts toward the pointer */
+.box{perspective:1100px}
+.box .in{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;will-change:transform}
+.box .in img{display:block}
+.top .b{display:inline-flex;align-items:center;gap:10px}
+@media(prefers-reduced-motion:reduce){.box .in{transition:none}}
 </style>
+<link rel="stylesheet" href="../../assets/dr-ui.css">
 </head>
-<body>
-<div class="top"><a class="b" href="https://deekshith-r.github.io/#research"><img src="../../images/avatar.png" alt="" style="width:26px;height:26px;border-radius:50%;background:linear-gradient(110deg,#38bdf8,#c084fc)"> Deekshith R</a><button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></div>
+<body data-dr-site="paper">
+<div class="top"><a class="b" href="https://deekshith-r.github.io/#research"><span data-dr-avatar="nav" style="width:30px;height:30px"><img src="../../images/avatar.png" alt=""></span> Deekshith R</a><button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></div>
 <main>
  <span class="k"><i class="fa-solid fa-file-lines"></i> Journal article | IJERT | November 2026</span>
  <h1>Edge AI for Autonomous Agricultural Drone Data Processing: Onboard Real-Time MobileNetV3 Inference with RPLiDAR Sensor Fusion for Instant In-Flight Crop Health Monitoring</h1>
@@ -85,5 +93,11 @@ b.addEventListener('click',function(){var next=root.dataset.theme==='light'?'dar
 var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
 document.startViewTransition(function(){set(next)}).ready.then(function(){root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.2,.8,.2,1)',pseudoElement:'::view-transition-new(root)'})})})})();
 </script>
+<script>
+(function(){var b=document.querySelector('.box'),i=b&&b.querySelector('.in');if(!i||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;
+b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;i.style.transform='rotateY('+(x*14).toFixed(2)+'deg) rotateX('+(-y*10).toFixed(2)+'deg) translateZ(10px)'});
+b.addEventListener('pointerleave',function(){i.style.transform=''})})();
+</script>
+<script src="../../assets/dr-ui.js" defer></script>
 </body>
 </html>
