@@ -5,168 +5,322 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Deekshith R | Assistant Professor, Information Science &amp; Engineering, GM University</title>
 <meta name="description" content="Deekshith R, Assistant Professor in the Department of Information Science and Engineering at GM University, Davanagere. Teaching and research in Edge AI, deep learning, data engineering and computer networks.">
+<meta name="author" content="Deekshith R">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Deekshith R | Assistant Professor, GM University">
+<meta property="og:description" content="Teaching and research in Edge AI, deep learning, data engineering and computer networks.">
+<meta property="og:url" content="https://deekshith-r.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060d1b">
 <link rel="icon" href="images/DB.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--navy:#0d2440;--navy2:#16365c;--ink:#1d2733;--muted:#5b6776;--line:#e3e8ef;--bg:#f6f8fb;--accent:#c9973b;--white:#fff}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--bg:#060d1b;--bg2:#091427;--bg3:#0c1a33;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--line:rgba(148,163,184,.14);--text:#e7eef8;--muted:#9aa8bd;--cyan:#38bdf8;--indigo:#818cf8;--violet:#c084fc;--gold:#f5b544;--grad:linear-gradient(110deg,#38bdf8 0%,#818cf8 55%,#c084fc 100%);--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.65}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:50;background:rgba(13,36,64,.97);backdrop-filter:blur(6px)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;letter-spacing:.3px}
-.brand span{display:inline-grid;place-items:center;width:34px;height:34px;border:2px solid var(--accent);border-radius:8px;font-family:'Playfair Display',serif;color:var(--accent)}
-nav ul{display:flex;gap:26px;list-style:none}
-nav ul a{color:#cfd8e3;font-size:14px;font-weight:500}
-nav ul a:hover{color:#fff}
-.menu-btn{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
-.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:90px 0 80px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(201,151,59,.08)}
-.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
-.eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.1;margin:14px 0 10px}
-.hero .role{font-size:20px;color:#e6ecf3;font-weight:500}
-.hero p.lead{color:#b9c6d6;margin:18px 0 30px;max-width:560px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:14px;transition:.2s}
-.btn-primary{background:var(--accent);color:var(--navy)}
-.btn-primary:hover{background:#ddb15a}
-.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-.portrait{justify-self:center;width:260px;height:260px;border-radius:50%;border:6px solid rgba(201,151,59,.6);display:grid;place-items:center;background:var(--navy2);overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:cover}
-.portrait .mono{font-family:'Playfair Display',serif;font-size:96px;color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(13,36,64,.12);margin-top:-40px;position:relative;z-index:2}
-.stat{padding:22px;text-align:center;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat b{display:block;font-family:'Playfair Display',serif;font-size:22px;color:var(--navy)}
-.stat small{color:var(--muted);font-size:13px}
-section{padding:80px 0}
-section.alt{background:var(--bg)}
-.sec-head{margin-bottom:36px}
-.sec-head h2{font-family:'Playfair Display',serif;font-size:34px;color:var(--navy)}
-.sec-head h2:after{content:"";display:block;width:56px;height:3px;background:var(--accent);margin-top:12px}
-.sec-head p{color:var(--muted);margin-top:12px;max-width:700px}
-.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-.about-grid p{margin-bottom:14px;color:#34404d}
-.facts{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px}
-.facts div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.facts div:last-child{border-bottom:0}
-.facts i{color:var(--accent);width:18px;margin-top:4px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;transition:.2s}
-.card:hover{box-shadow:0 12px 28px rgba(13,36,64,.1);transform:translateY(-3px)}
-.card h3{font-size:18px;color:var(--navy);margin-bottom:8px;line-height:1.4}
-.card .meta{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:10px}
-.card p{font-size:14.5px;color:#46525f}
-.tag{display:inline-block;font-size:12px;padding:4px 10px;border-radius:20px;background:#eef2f7;color:var(--navy2);margin:8px 6px 0 0;font-weight:500}
-.pub{border-left:4px solid var(--accent)}
-.pub .links{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
-.pub .links a{font-size:14px;font-weight:600;color:var(--navy2)}
-.pub .links a:hover{color:var(--accent)}
-.timeline{position:relative;padding-left:28px}
-.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.t-item{position:relative;margin-bottom:28px}
-.t-item:before{content:"";position:absolute;left:-28px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
-.t-item h3{font-size:17px;color:var(--navy)}
-.t-item .meta{font-size:13px;color:var(--muted);margin:2px 0 6px}
-.t-item p{font-size:14.5px;color:#46525f}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.course-list{list-style:none}
-.course-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.course-list span{font-size:12px;font-weight:600;color:var(--navy2);background:#eef2f7;border-radius:20px;padding:3px 10px;white-space:nowrap;height:fit-content}
-.profiles{display:flex;flex-wrap:wrap;gap:12px}
-.profiles a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:14px;font-weight:500;background:#fff}
-.profiles a:hover{border-color:var(--accent);color:var(--navy)}
-.contact{background:var(--navy);color:#fff}
-.contact .sec-head h2{color:#fff}
-.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
-.contact p{color:#c3cfdd;margin-bottom:12px}
-.contact p i{color:var(--accent);width:22px}
-.social{display:flex;gap:12px;margin-top:20px}
-.social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);font-size:17px}
-.social a:hover{background:var(--accent);color:var(--navy);border-color:var(--accent)}
-form input,form textarea{width:100%;padding:13px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit;margin-bottom:12px}
-form input::placeholder,form textarea::placeholder{color:#9fb0c3}
-form button{border:0;cursor:pointer}
-#msg{display:block;margin-top:8px;color:var(--accent)}
-footer{background:#081a2f;color:#8fa1b6;text-align:center;padding:20px;font-size:13px}
-@media(max-width:860px){
- nav ul{position:fixed;top:64px;right:-100%;flex-direction:column;background:var(--navy);width:220px;padding:20px;gap:16px;height:calc(100vh - 64px);transition:.3s}
- nav ul.open{right:0}
+img{max-width:100%}
+h1,h2,h3,.display{font-family:Poppins,Inter,sans-serif;letter-spacing:-.02em}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+::selection{background:rgba(56,189,248,.35)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* ambient layers */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(56,189,248,.07),transparent 70%)}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100;box-shadow:0 0 12px rgba(56,189,248,.7)}
+
+/* nav */
+header{position:fixed;top:14px;left:0;right:0;z-index:90;transition:top .3s}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 18px;border:1px solid var(--line);background:rgba(8,16,32,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;transition:.3s}
+header.scrolled{top:8px}
+header.scrolled .nav{background:rgba(6,13,27,.85);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700;font-size:16px}
+.logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--grad);color:#05101f;font-weight:800;font-size:14px;box-shadow:0 6px 20px rgba(129,140,248,.45)}
+.links{display:flex;gap:4px;list-style:none}
+.links a{display:block;padding:8px 14px;border-radius:10px;font-size:14px;color:var(--muted);font-weight:500;transition:.25s}
+.links a:hover,.links a.active{color:var(--text);background:var(--card2)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:10px;font-size:17px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;z-index:2;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1;animation:float 18s ease-in-out infinite}
+.blob.b1{width:520px;height:520px;background:#1d4ed8;top:-120px;left:-140px}
+.blob.b2{width:460px;height:460px;background:#7c3aed;bottom:-160px;right:10%;animation-delay:-6s}
+.blob.b3{width:320px;height:320px;background:#0891b2;top:30%;right:-120px;animation-delay:-12s;opacity:.35}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border:1px solid var(--line);border-radius:40px;background:var(--card);font-size:13px;color:var(--muted)}
+.chip .dot{width:22px;height:22px;border-radius:50%;background:rgba(56,189,248,.15);display:grid;place-items:center}
+.chip .dot:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(56,189,248,.7);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(56,189,248,.6)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+.hero h1{font-size:clamp(44px,7vw,86px);line-height:1.02;margin:22px 0 14px;font-weight:800}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotateX(-70deg);transform-origin:bottom;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.typed{font-family:Poppins,sans-serif;font-size:clamp(18px,2.3vw,26px);font-weight:600;color:var(--text);min-height:1.5em}
+.typed .caret{display:inline-block;width:3px;height:1em;background:var(--cyan);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:560px;margin:18px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font-weight:600;font-size:15px;overflow:hidden;transition:transform .25s,box-shadow .25s,background .25s;will-change:transform}
+.btn-primary{background:var(--grad);color:#05101f;box-shadow:0 10px 30px rgba(99,102,241,.35)}
+.btn-primary:hover{box-shadow:0 14px 40px rgba(99,102,241,.55)}
+.btn-primary:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:140%}}
+.btn-ghost{border:1px solid var(--line);background:var(--card)}
+.btn-ghost:hover{background:var(--card2);border-color:rgba(56,189,248,.5)}
+.socials{display:flex;gap:10px;margin-top:34px}
+.socials a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--muted);transition:.25s}
+.socials a:hover{color:#fff;border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 10px 24px rgba(56,189,248,.25)}
+.globe-wrap{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+#globe{width:100%;height:100%;display:block}
+.globe-wrap .tag{position:absolute;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(9,20,39,.75);backdrop-filter:blur(10px);font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;animation:bob 6s ease-in-out infinite;white-space:nowrap}
+.globe-wrap .tag i{color:var(--cyan)}
+.tag.t1{top:12%;left:-2%}
+.tag.t2{bottom:18%;left:2%;animation-delay:-2s}
+.tag.t3{top:46%;right:-4%;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--line);border-radius:20px;z-index:3}
+.scroll-cue:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--cyan);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+
+/* marquee */
+.marquee{position:relative;z-index:2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.marquee .track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.marquee span{font-family:Poppins,sans-serif;font-size:20px;font-weight:600;color:#5d6b82;padding:0 34px;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.marquee span:after{content:"";width:8px;height:8px;border-radius:2px;background:var(--grad);transform:rotate(45deg)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative;z-index:2;padding:110px 0}
+.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.head{margin-bottom:54px;max-width:760px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.kicker:before{content:"";width:28px;height:2px;background:var(--grad)}
+.head h2{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin:14px 0 14px}
+.head p{color:var(--muted);font-size:17px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-60px;position:relative;z-index:3}
+.stat{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:rgba(12,26,51,.7);backdrop-filter:blur(12px)}
+.stat b{display:block;font-family:Poppins,sans-serif;font-size:42px;line-height:1;font-weight:700}
+.stat span{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+
+/* cards & tilt */
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:30px;transition:transform .2s ease-out,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
+.card:hover{border-color:rgba(129,140,248,.45);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+[data-tilt]:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.09),transparent 45%)}
+[data-tilt]:hover:after{opacity:1}
+.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,rgba(56,189,248,.25),rgba(192,132,252,.25));border:1px solid rgba(129,140,248,.35);margin-bottom:20px;transform:translateZ(30px)}
+.card h3{font-size:20px;line-height:1.35;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.meta{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:12.5px;padding:5px 12px;border-radius:30px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);color:#bfe6fb}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.idcard{position:relative;aspect-ratio:4/4.6;max-width:420px;width:100%;justify-self:center;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,#0f2141,#0a1428 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;transform-style:preserve-3d}
+.idcard:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(56,189,248,.18),transparent 30%,rgba(192,132,252,.18),transparent 60%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit{position:relative;width:210px;height:210px;transform:translateZ(50px)}
+.orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(129,140,248,.4)}
+.orbit .ring.r2{inset:-22px;border-color:rgba(56,189,248,.25);animation:spin 20s linear infinite}
+.orbit .ring.r2:before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.orbit .ring.r3{inset:-44px;border-style:dashed;border-color:rgba(192,132,252,.25);animation:spin 32s linear infinite reverse}
+.orbit .ring.r3:before{content:"";position:absolute;bottom:14%;right:4%;width:8px;height:8px;border-radius:50%;background:var(--violet);box-shadow:0 0 14px var(--violet)}
+.mono{position:absolute;inset:18px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:Poppins,sans-serif;font-size:62px;font-weight:800;color:#05101f;box-shadow:0 20px 60px rgba(99,102,241,.45)}
+.mono img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;z-index:1}
+.idcard .nm{position:relative;font-family:Poppins,sans-serif;font-size:24px;font-weight:700;margin-top:34px;transform:translateZ(40px)}
+.idcard .rl{position:relative;color:var(--muted);font-size:14px;text-align:center;transform:translateZ(30px)}
+.about-text p{color:#c3cede;font-size:16.5px;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.fact{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:14px}
+.fact i{color:var(--cyan);margin-top:4px}
+
+/* research */
+.pub{position:relative;border-radius:24px;padding:2px;margin-bottom:26px;background:var(--line)}
+.pub:before{content:"";position:absolute;inset:0;border-radius:24px;padding:2px;background:conic-gradient(from var(--ang),#38bdf8,#818cf8,#c084fc,#38bdf8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite}
+@keyframes rot{to{--ang:360deg}}
+.pub-in{position:relative;border-radius:22px;background:linear-gradient(140deg,#0d1d3a,#0a1426);padding:40px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.pub-badge{width:120px;height:150px;border-radius:14px;background:linear-gradient(160deg,#e2e8f0,#94a3b8);display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#0b1220;box-shadow:0 20px 40px rgba(0,0,0,.45);transform:rotate(-6deg);font-family:Poppins,sans-serif}
+.pub-badge b{font-size:22px;font-weight:800;letter-spacing:.02em}
+.pub-badge small{font-size:10px;font-weight:600;line-height:1.4}
+.pub-badge .ln{height:4px;border-radius:2px;background:#0b1220;opacity:.18;margin:3px 0}
+.pub h3{font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin:8px 0 12px}
+.pub .auth{color:var(--muted);font-size:15px}
+.pub .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pub .acts a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card2);transition:.25s}
+.pub .acts a:hover{border-color:var(--cyan);color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+
+/* teaching */
+.course{display:flex;flex-direction:column;justify-content:space-between;min-height:190px}
+.inst{align-self:flex-start;margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:30px;background:rgba(245,181,68,.12);border:1px solid rgba(245,181,68,.35);color:var(--gold)}
+.approach{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.approach div{flex:1 1 200px;display:flex;gap:12px;align-items:center;padding:16px 18px;border:1px dashed rgba(129,140,248,.35);border-radius:14px;font-size:14.5px;color:#c3cede}
+.approach i{color:var(--violet)}
+
+/* timeline */
+.tl{position:relative;max-width:900px;margin:0 auto}
+.tl:before,.tl .fill{content:"";position:absolute;left:50%;top:0;width:2px;margin-left:-1px;background:var(--line);height:100%}
+.tl .fill{background:var(--grad);height:calc(var(--p,0)*100%);box-shadow:0 0 14px rgba(56,189,248,.6)}
+.ti{position:relative;width:50%;padding:0 46px 46px}
+.ti:nth-child(odd){margin-left:50%}
+.ti:nth-child(even){text-align:right}
+.ti:before{content:"";position:absolute;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 0 6px rgba(56,189,248,.12)}
+.ti:nth-child(odd):before{left:-8px}
+.ti:nth-child(even):before{right:-8px}
+.ti .when{font-size:13px;font-weight:600;color:var(--cyan);letter-spacing:.04em}
+.ti h3{font-size:19px;margin:6px 0 4px}
+.ti p{color:var(--muted);font-size:14.5px}
+.ti .type{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:8px;background:rgba(192,132,252,.12);color:#e0c3fc;border:1px solid rgba(192,132,252,.3)}
+
+/* profiles */
+.profiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:60px}
+.profiles a{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:500;transition:.25s}
+.profiles a:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.profiles i{color:var(--cyan)}
+
+/* contact */
+.contact-box{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;padding:50px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(140deg,rgba(29,78,216,.18),rgba(124,58,237,.14));position:relative;overflow:hidden}
+.contact-box h2{font-size:clamp(30px,3.6vw,44px);line-height:1.15;margin:12px 0 16px}
+.contact-box p{color:#c3cede}
+.cline{display:flex;gap:14px;align-items:center;margin-top:18px;color:#dbe4f0}
+.cline i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--card2);color:var(--cyan)}
+.field{position:relative;margin-bottom:16px}
+.field input,.field textarea{width:100%;padding:20px 16px 8px;border-radius:12px;border:1px solid var(--line);background:rgba(6,13,27,.55);color:var(--text);font:inherit;font-size:15px;transition:.25s;resize:vertical}
+.field label{position:absolute;left:16px;top:15px;color:var(--muted);font-size:15px;pointer-events:none;transition:.2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(56,189,248,.12)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:5px;font-size:11.5px;color:var(--cyan)}
+form .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+#msg{display:block;margin-top:12px;color:var(--cyan);font-size:14px}
+footer{position:relative;z-index:2;padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.js .reveal{opacity:0;translate:0 40px;transition:opacity .9s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;translate:0 0}
+
+@media(max-width:980px){
+ .hero-grid,.about,.contact-box{grid-template-columns:1fr}
+ .globe-wrap{max-width:420px;order:-1;margin-top:-10px}
+ .stats{grid-template-columns:repeat(2,1fr);margin-top:0}
+ .grid3{grid-template-columns:1fr 1fr}
+ .pub-in{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .links{position:fixed;top:78px;left:4%;right:4%;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(6,13,27,.96);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+ .links.open{transform:none;opacity:1;pointer-events:auto}
  .menu-btn{display:block}
- .hero-grid,.about-grid,.two-col,.contact-grid{grid-template-columns:1fr}
- .hero h1{font-size:38px}
- .portrait{width:190px;height:190px;order:-1}
- .stats{grid-template-columns:repeat(2,1fr)}
- .stat:nth-child(2){border-right:0}
+ .grid3,.grid2,.facts{grid-template-columns:1fr}
+ .tl:before,.tl .fill{left:8px}
+ .ti,.ti:nth-child(odd){width:100%;margin-left:0;padding:0 0 40px 40px;text-align:left}
+ .ti:nth-child(even){text-align:left}
+ .ti:nth-child(odd):before,.ti:nth-child(even):before{left:0;right:auto}
+ .contact-box{padding:28px}
+ .scroll-cue{display:none}
+ .tag.t3{right:0}
+ section{padding:80px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .js .reveal{opacity:1;translate:none}
+ .hero h1 .ch{opacity:1;transform:none}
 }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header>
+<div class="progress" id="progress"></div>
+<div class="grid-bg"></div>
+<div class="spot" id="spot"></div>
+
+<header id="top">
  <div class="wrap">
-  <nav>
-   <a href="#home" class="brand"><span>D</span>Deekshith R</a>
-   <ul id="menu">
+  <nav class="nav">
+   <a href="#home" class="brand"><span class="logo">DR</span>Deekshith R</a>
+   <ul class="links" id="links">
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#teaching">Teaching</a></li>
     <li><a href="#leadership">Leadership</a></li>
-    <li><a href="#experience">Experience</a></li>
+    <li><a href="#journey">Journey</a></li>
     <li><a href="Projects/">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
    </ul>
-   <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+   <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
   </nav>
  </div>
 </header>
 
 <section class="hero" id="home">
+ <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
  <div class="wrap hero-grid">
   <div>
-   <div class="eyebrow">Educator &middot; Researcher</div>
-   <h1>Deekshith R</h1>
-   <div class="role">Assistant Professor, Department of Information Science &amp; Engineering<br>GM University, Davanagere</div>
-   <p class="lead">I teach computer networks, file structures and data-centric courses, and my research focuses on Edge AI: running deep learning models on low-power hardware where the data is collected.</p>
+   <span class="chip"><span class="dot"></span>Department of Information Science &amp; Engineering</span>
+   <h1 id="name" aria-label="Deekshith R">Deekshith <span class="grad-text">R</span></h1>
+   <div class="typed" aria-live="polite"><span id="typed">Assistant Professor, GM University</span><span class="caret"></span></div>
+   <p class="lead">I teach computer networks, file structures and data-centric courses, and research Edge AI: running deep learning on low-power hardware right where the data is collected.</p>
    <div class="btns">
-    <a class="btn btn-primary" href="#research"><i class="fa-solid fa-book-open"></i> View Research</a>
-    <a class="btn btn-ghost" href="https://www.linkedin.com/in/deekshith-r-008176207/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-    <a class="btn btn-ghost" href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+    <a href="#research" class="btn btn-primary magnetic"><i class="fa-solid fa-flask"></i> Explore Research</a>
+    <a href="Projects/" class="btn btn-ghost magnetic"><i class="fa-solid fa-layer-group"></i> View Projects</a>
+   </div>
+   <div class="socials">
+    <a href="https://www.linkedin.com/in/deekshith-r-008176207/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://github.com/deekshith-r" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="https://doi.org/10.5281/zenodo.24305974" target="_blank" rel="noopener" aria-label="Publication"><i class="fa-solid fa-book-open"></i></a>
+    <a href="mailto:deekshithr2002@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
    </div>
   </div>
-  <div class="portrait"><img src="images/profile.jpg" alt="Deekshith R" onerror="this.outerHTML='&lt;span class=&quot;mono&quot;&gt;DR&lt;/span&gt;'"></div>
+  <div class="globe-wrap" aria-hidden="true">
+   <canvas id="globe"></canvas>
+   <div class="tag t1"><i class="fa-solid fa-microchip"></i> Edge AI</div>
+   <div class="tag t2"><i class="fa-solid fa-database"></i> Data Engineering</div>
+   <div class="tag t3"><i class="fa-solid fa-network-wired"></i> Computer Networks</div>
+  </div>
  </div>
+ <div class="scroll-cue" aria-hidden="true"></div>
 </section>
 
-<div class="wrap">
- <div class="stats">
-  <div class="stat"><b>M.Tech</b><small>Data Engineering</small></div>
-  <div class="stat"><b>IJERT 2026</b><small>Journal publication</small></div>
-  <div class="stat"><b>5 Courses</b><small>Taught at GMU &amp; GMIT</small></div>
-  <div class="stat"><b>IGNITRON 2K26</b><small>Faculty Coordinator</small></div>
+<div class="marquee" aria-hidden="true">
+ <div class="track">
+  <span>Edge AI</span><span>Deep Learning</span><span>Data Engineering</span><span>Computer Networks</span><span>Big Data Analytics</span><span>Sensor Fusion</span><span>Computer Vision</span><span>Precision Agriculture</span><span>Outcome-Based Education</span>
+  <span>Edge AI</span><span>Deep Learning</span><span>Data Engineering</span><span>Computer Networks</span><span>Big Data Analytics</span><span>Sensor Fusion</span><span>Computer Vision</span><span>Precision Agriculture</span><span>Outcome-Based Education</span>
  </div>
 </div>
 
 <section id="about">
  <div class="wrap">
-  <div class="sec-head"><h2>About</h2></div>
-  <div class="about-grid">
-   <div>
-    <p>I am an Assistant Professor in the Department of Information Science and Engineering at GM University, Davanagere. I hold an M.Tech in Data Engineering from GM University and a B.E. in Artificial Intelligence and Machine Learning from Alva's Institute of Engineering and Technology.</p>
-    <p>My teaching builds every topic from first principles, supported by outcome-based course design, project-based learning and clear assessment. My research applies lightweight deep learning and sensor fusion to real-time crop health monitoring on agricultural drones.</p>
-    <p>Alongside teaching, I coordinate student professional chapters, industrial visits, alumni engagement and the LEAP programme, and I served as a Faculty Coordinator at IGNITRON 2K26, the national-level tech fest of GM University.</p>
+  <div class="stats">
+   <div class="stat reveal"><b class="grad-text" data-count="5">5</b><span>Courses taught at GMU and GMIT</span></div>
+   <div class="stat reveal" style="--d:.1s"><b class="grad-text" data-count="4">4</b><span>Coordinator roles held</span></div>
+   <div class="stat reveal" style="--d:.2s"><b class="grad-text" data-count="3">3</b><span>Student chapters: ACM, IEEE, CSI</span></div>
+   <div class="stat reveal" style="--d:.3s"><b class="grad-text" data-count="2026">2026</b><span>IJERT journal publication</span></div>
+  </div>
+  <div class="about" style="margin-top:100px">
+   <div class="idcard reveal" data-tilt="10">
+    <div class="orbit"><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono"><img src="images/profile.jpg" alt="Deekshith R" onerror="this.remove()"><span>DR</span></div></div>
+    <div class="nm">Deekshith R</div>
+    <div class="rl">Assistant Professor<br>Information Science &amp; Engineering</div>
    </div>
-   <div class="facts">
-    <div><i class="fa-solid fa-building-columns"></i><span>Department of ISE, GM University, Davanagere</span></div>
-    <div><i class="fa-solid fa-graduation-cap"></i><span>M.Tech, Data Engineering (GM University)</span></div>
-    <div><i class="fa-solid fa-microchip"></i><span>Edge AI, Deep Learning, Data Engineering</span></div>
-    <div><i class="fa-solid fa-network-wired"></i><span>Computer Networks, Big Data Analytics</span></div>
-    <div><i class="fa-solid fa-location-dot"></i><span>Karnataka, India</span></div>
+   <div class="about-text">
+    <div class="head reveal" style="margin-bottom:24px"><span class="kicker">About</span><h2>Teaching from first principles, researching at the <span class="grad-text">edge</span>.</h2></div>
+    <p class="reveal">I am an Assistant Professor in the Department of Information Science and Engineering at GM University, Davanagere. I hold an M.Tech in Data Engineering from GM University and a B.E. in Artificial Intelligence and Machine Learning from Alva's Institute of Engineering and Technology.</p>
+    <p class="reveal">My research applies lightweight deep learning and sensor fusion to real-time crop health monitoring on agricultural drones. In the classroom, I build every topic from the basics up, with outcome-based course design and project-based learning.</p>
+    <div class="facts">
+     <div class="fact reveal"><i class="fa-solid fa-building-columns"></i>Department of ISE, GM University</div>
+     <div class="fact reveal" style="--d:.05s"><i class="fa-solid fa-graduation-cap"></i>M.Tech, Data Engineering</div>
+     <div class="fact reveal" style="--d:.1s"><i class="fa-solid fa-microchip"></i>Edge AI and Deep Learning</div>
+     <div class="fact reveal" style="--d:.15s"><i class="fa-solid fa-location-dot"></i>Davanagere, Karnataka</div>
+    </div>
    </div>
   </div>
  </div>
@@ -174,137 +328,191 @@ footer{background:#081a2f;color:#8fa1b6;text-align:center;padding:20px;font-size
 
 <section id="research" class="alt">
  <div class="wrap">
-  <div class="sec-head"><h2>Research</h2><p>Edge AI for precision agriculture: onboard inference, LiDAR-camera sensor fusion and real-time crop health assessment on UAVs.</p></div>
-  <div class="cards">
-   <div class="card pub" style="grid-column:1/-1">
-    <div class="meta">Journal Article &middot; IJERT, Vol. 15, Issue 11, November 2026</div>
-    <h3>Edge AI for Autonomous Agricultural Drone Data Processing: Onboard Real-Time MobileNetV3 Inference with RPLiDAR Sensor Fusion for Instant In-Flight Crop Health Monitoring</h3>
-    <p>Deekshith R, Pooja M V. International Journal of Engineering Research &amp; Technology (IJERT), ISSN 2278-0181. Paper ID IJERTV15IS110602.</p>
-    <div class="links">
-     <a href="https://www.ijert.org/edge-ai-for-autonomous-agricultural-drone-data-processing-onboard-real-time-mobilenetv3-inference-with-rplidar-sensor-fusion-for-instant-in-flight-crop-health-monitoring-ijertv15is110602" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Read article</a>
-     <a href="https://doi.org/10.5281/zenodo.24305974" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI: 10.5281/zenodo.24305974</a>
+  <div class="head reveal"><span class="kicker">Research</span><h2>Edge AI for <span class="grad-text">precision agriculture</span></h2><p>Onboard inference, LiDAR-camera sensor fusion and real-time crop health assessment on UAVs.</p></div>
+  <div class="pub reveal">
+   <div class="pub-in" data-tilt="4">
+    <div class="pub-badge" aria-hidden="true"><b>IJERT</b><div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><small>Vol. 15, Issue 11<br>Nov 2026</small></div>
+    <div>
+     <div class="meta">Journal Article &nbsp;|&nbsp; IJERT &nbsp;|&nbsp; November 2026</div>
+     <h3>Edge AI for Autonomous Agricultural Drone Data Processing: Onboard Real-Time MobileNetV3 Inference with RPLiDAR Sensor Fusion for Instant In-Flight Crop Health Monitoring</h3>
+     <div class="auth">Deekshith R, Pooja M V &nbsp;|&nbsp; International Journal of Engineering Research &amp; Technology, ISSN 2278-0181</div>
+     <div class="acts">
+      <a href="https://www.ijert.org/edge-ai-for-autonomous-agricultural-drone-data-processing-onboard-real-time-mobilenetv3-inference-with-rplidar-sensor-fusion-for-instant-in-flight-crop-health-monitoring-ijertv15is110602" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Read on IJERT</a>
+      <a href="https://doi.org/10.5281/zenodo.24305974" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI 10.5281/zenodo.24305974</a>
+     </div>
     </div>
    </div>
-   <div class="card">
-    <div class="meta">M.Tech Project &middot; GM University</div>
-    <h3>Autonomous Agricultural Drone for Real-Time Crop Health Assessment</h3>
-    <p>Deep learning and sensor fusion for crop health and disease classification of paddy, maize, coconut, sugarcane and arecanut.</p>
-    <span class="tag">MobileNetV3</span><span class="tag">RPLiDAR</span><span class="tag">Flask</span><span class="tag">Three.js</span>
-   </div>
-   <div class="card">
-    <div class="meta">Industry Internship &middot; SGTB Solutions Pvt. Ltd.</div>
-    <h3>VisionRouteX: AI-Powered Smart Mobility Platform</h3>
-    <p>Phase 1 of an AI-powered smart mobility platform, completed as the M.Tech internship project.</p>
-    <span class="tag">Artificial Intelligence</span><span class="tag">Smart Mobility</span>
-   </div>
+  </div>
+  <div class="grid3">
+   <article class="card reveal" data-tilt="8"><div class="icon"><i class="fa-solid fa-microchip"></i></div><h3>Onboard Inference</h3><p>MobileNetV3 crop health and disease classification running on the drone itself, with no round trip to a ground station.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:.1s"><div class="icon"><i class="fa-solid fa-satellite-dish"></i></div><h3>Sensor Fusion</h3><p>RPLiDAR structural measurements fused with camera-based classification for a richer view of plant health.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:.2s"><div class="icon"><i class="fa-solid fa-chart-line"></i></div><h3>In-Flight Insight</h3><p>Crop health reporting while the drone is still flying, so decisions do not wait hours for offline processing.</p></article>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+   <article class="card reveal" data-tilt="6"><div class="meta">M.Tech Project &nbsp;|&nbsp; GM University</div><h3>Autonomous Agricultural Drone for Real-Time Crop Health Assessment</h3><p>Deep learning and sensor fusion for paddy, maize, coconut, sugarcane and arecanut.</p><div class="tags"><span>MobileNetV3</span><span>RPLiDAR</span><span>Flask</span><span>Three.js</span></div></article>
+   <article class="card reveal" data-tilt="6" style="--d:.1s"><div class="meta">Industry Internship &nbsp;|&nbsp; SGTB Solutions Pvt. Ltd.</div><h3>VisionRouteX: AI-Powered Smart Mobility Platform</h3><p>Phase 1 of an AI-powered smart mobility platform, completed as the M.Tech internship project.</p><div class="tags"><span>Artificial Intelligence</span><span>Smart Mobility</span></div></article>
   </div>
  </div>
 </section>
 
 <section id="teaching">
  <div class="wrap">
-  <div class="sec-head"><h2>Teaching</h2><p>Undergraduate engineering courses taught at GM University (GMU) and GM Institute of Technology (GMIT), Davanagere.</p></div>
-  <div class="two-col">
-   <ul class="course-list">
-    <li>Computer Networks (Theory and Lab)<span>GMIT</span></li>
-    <li>File Structures<span>GMU</span></li>
-    <li>Fundamentals of Computer Networks<span>GMU</span></li>
-    <li>Big Data Analytics<span>GMU</span></li>
-    <li>Real-Time Data Processing<span>GMU</span></li>
-   </ul>
-   <div class="cards" style="grid-template-columns:1fr">
-    <div class="card">
-     <h3>Approach</h3>
-     <p>Outcome-based course design with CO-PO mapping and Bloom's taxonomy (RBT) levels, project-based learning reviews, and structured rubrics for internal assessment.</p>
-     <span class="tag">OBE</span><span class="tag">PBL</span><span class="tag">Lesson Planning</span><span class="tag">Assessment Design</span>
-    </div>
-   </div>
+  <div class="head reveal"><span class="kicker">Teaching</span><h2>Courses I <span class="grad-text">teach</span></h2><p>Undergraduate engineering courses at GM University (GMU) and GM Institute of Technology (GMIT), Davanagere.</p></div>
+  <div class="grid3">
+   <article class="card course reveal" data-tilt="8"><div><div class="icon"><i class="fa-solid fa-network-wired"></i></div><h3>Computer Networks</h3><p>Theory and lab, with network simulation.</p></div><span class="inst">GMIT</span></article>
+   <article class="card course reveal" data-tilt="8" style="--d:.08s"><div><div class="icon"><i class="fa-solid fa-folder-tree"></i></div><h3>File Structures</h3><p>File organisation, indexing, B-Trees and B+ Trees.</p></div><span class="inst">GMU</span></article>
+   <article class="card course reveal" data-tilt="8" style="--d:.16s"><div><div class="icon"><i class="fa-solid fa-tower-broadcast"></i></div><h3>Fundamentals of Computer Networks</h3><p>Layered models, transmission media and protocols.</p></div><span class="inst">GMU</span></article>
+   <article class="card course reveal" data-tilt="8"><div><div class="icon"><i class="fa-solid fa-database"></i></div><h3>Big Data Analytics</h3><p>Data mining, text and web mining, link analysis.</p></div><span class="inst">GMU</span></article>
+   <article class="card course reveal" data-tilt="8" style="--d:.08s"><div><div class="icon"><i class="fa-solid fa-bolt"></i></div><h3>Real-Time Data Processing</h3><p>Streaming data pipelines and processing systems.</p></div><span class="inst">GMU</span></article>
+   <article class="card course reveal" data-tilt="8" style="--d:.16s"><div><div class="icon"><i class="fa-solid fa-bullseye"></i></div><h3>Teaching Approach</h3><p>Outcome-based design with CO-PO mapping, Bloom's levels and project-based learning.</p></div><span class="inst">OBE</span></article>
+  </div>
+  <div class="approach">
+   <div class="reveal"><i class="fa-solid fa-diagram-project"></i>CO-PO mapping and RBT levels</div>
+   <div class="reveal" style="--d:.08s"><i class="fa-solid fa-people-group"></i>Project-based learning reviews</div>
+   <div class="reveal" style="--d:.16s"><i class="fa-solid fa-list-check"></i>Structured assessment rubrics</div>
   </div>
  </div>
 </section>
 
 <section id="leadership" class="alt">
  <div class="wrap">
-  <div class="sec-head"><h2>Leadership &amp; Service</h2></div>
-  <div class="cards">
-   <div class="card">
-    <div class="meta">December 3 to 5, 2026</div>
-    <h3>Faculty Coordinator, IGNITRON 2K26</h3>
-    <p>Coordinated the Hackathon on AI for Education &amp; Smart Learning at IGNITRON 2K26, the national-level tech fest of GM University. Recognised with a Letter of Appreciation from the Directorate of Student Affairs.</p>
-   </div>
-   <div class="card">
-    <div class="meta">GM University</div>
-    <h3>Coordinator Roles</h3>
-    <p>Student Chapters (ACM, IEEE, CSI), LEAP, Industrial Visits and Alumni Relations.</p>
-   </div>
-   <div class="card">
-    <div class="meta">AICTE ATAL Academy &middot; December 8 to 13, 2025</div>
-    <h3>Faculty Development Programme</h3>
-    <p>Empowering Educators: A Deep Dive into Artificial Intelligence for Teaching, Research &amp; Innovation, held at Vidya Vikas Institute of Engineering &amp; Technology.</p>
-   </div>
+  <div class="head reveal"><span class="kicker">Leadership &amp; Service</span><h2>Beyond the <span class="grad-text">classroom</span></h2></div>
+  <div class="grid3">
+   <article class="card reveal" data-tilt="8"><div class="icon"><i class="fa-solid fa-trophy"></i></div><div class="meta">December 3 to 5, 2026</div><h3>Faculty Coordinator, IGNITRON 2K26</h3><p>Coordinated the Hackathon on AI for Education &amp; Smart Learning at the national-level tech fest of GM University. Recognised with a Letter of Appreciation from the Directorate of Student Affairs.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:.1s"><div class="icon"><i class="fa-solid fa-users"></i></div><div class="meta">GM University</div><h3>Student Chapters</h3><p>Faculty Coordinator for the ACM, IEEE and CSI student chapters.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:.2s"><div class="icon"><i class="fa-solid fa-route"></i></div><div class="meta">GM University</div><h3>LEAP, Industrial Visits and Alumni</h3><p>Coordinator for LEAP, industrial visits and alumni relations.</p></article>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+   <article class="card reveal" data-tilt="6"><div class="icon"><i class="fa-solid fa-award"></i></div><div class="meta">AICTE ATAL Academy &nbsp;|&nbsp; December 8 to 13, 2025</div><h3>Faculty Development Programme</h3><p>Empowering Educators: A Deep Dive into Artificial Intelligence for Teaching, Research &amp; Innovation, at Vidya Vikas Institute of Engineering &amp; Technology.</p></article>
+   <article class="card reveal" data-tilt="6" style="--d:.1s"><div class="icon"><i class="fa-solid fa-file-lines"></i></div><div class="meta">IJERT &nbsp;|&nbsp; November 2026</div><h3>Journal Publication</h3><p>Edge AI framework for autonomous agricultural drones with onboard MobileNetV3 inference and RPLiDAR sensor fusion.</p></article>
   </div>
  </div>
 </section>
 
-<section id="experience">
+<section id="journey">
  <div class="wrap">
-  <div class="sec-head"><h2>Experience &amp; Education</h2></div>
-  <div class="two-col">
-   <div class="timeline">
-    <div class="t-item"><h3>Assistant Professor</h3><div class="meta">GM University &middot; Dec 2026 to present</div><p>Department of Information Science and Engineering.</p></div>
-    <div class="t-item"><h3>Faculty</h3><div class="meta">GM University &middot; Aug 2025 to Dec 2026</div><p>Undergraduate teaching in ISE at GMU and GMIT.</p></div>
-    <div class="t-item"><h3>Intern, VisionRouteX</h3><div class="meta">SGTB Solutions Pvt. Ltd. &middot; M.Tech internship</div><p>AI-powered smart mobility platform.</p></div>
-    <div class="t-item"><h3>Business Development Specialist</h3><div class="meta">Certvalue, Bengaluru &middot; Sep 2024 to Dec 2024</div></div>
-    <div class="t-item"><h3>Internships</h3><div class="meta">2023</div><p>Machine Learning and Data Analytics (YBI Foundation); Web Development (Oasis Infobyte).</p></div>
-   </div>
-   <div class="timeline">
-    <div class="t-item"><h3>M.Tech, Data Engineering</h3><div class="meta">GM University, Davanagere &middot; 2024 to 2026</div><p>Project: Autonomous agricultural drone for real-time crop health assessment.</p></div>
-    <div class="t-item"><h3>B.E., Artificial Intelligence and Machine Learning</h3><div class="meta">Alva's Institute of Engineering and Technology &middot; 2020 to 2024</div></div>
-    <div class="t-item"><h3>Pre-University (PCMC)</h3><div class="meta">Mahesh PU College, Chitradurga &middot; 2018 to 2020</div></div>
-   </div>
+  <div class="head reveal" style="margin-left:auto;margin-right:auto;text-align:center"><span class="kicker">Journey</span><h2>Experience &amp; <span class="grad-text">education</span></h2></div>
+  <div class="tl" id="tl"><div class="fill"></div>
+   <div class="ti reveal"><span class="type">Experience</span><div class="when">Dec 2026 to present</div><h3>Assistant Professor</h3><p>Department of Information Science and Engineering, GM University</p></div>
+   <div class="ti reveal"><span class="type">Education</span><div class="when">2024 to 2026</div><h3>M.Tech, Data Engineering</h3><p>GM University, Davanagere</p></div>
+   <div class="ti reveal"><span class="type">Experience</span><div class="when">Aug 2025 to Dec 2026</div><h3>Faculty</h3><p>Undergraduate teaching in ISE at GMU and GMIT</p></div>
+   <div class="ti reveal"><span class="type">Internship</span><div class="when">M.Tech internship</div><h3>VisionRouteX</h3><p>SGTB Solutions Pvt. Ltd., AI-powered smart mobility platform</p></div>
+   <div class="ti reveal"><span class="type">Experience</span><div class="when">Sep 2024 to Dec 2024</div><h3>Business Development Specialist</h3><p>Certvalue, Bengaluru</p></div>
+   <div class="ti reveal"><span class="type">Education</span><div class="when">2020 to 2024</div><h3>B.E., Artificial Intelligence and Machine Learning</h3><p>Alva's Institute of Engineering and Technology</p></div>
+   <div class="ti reveal"><span class="type">Internships</span><div class="when">2023</div><h3>Machine Learning, Data Analytics, Web Development</h3><p>YBI Foundation and Oasis Infobyte</p></div>
   </div>
-  <div class="sec-head" style="margin:40px 0 20px"><h2 style="font-size:24px">Coding Profiles</h2></div>
   <div class="profiles">
-   <a href="https://github.com/deekshith-r" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-   <a href="https://leetcode.com/Deekshith_R/" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> LeetCode</a>
-   <a href="https://www.codechef.com/users/deekshith_r" target="_blank" rel="noopener"><i class="fa-solid fa-utensils"></i> CodeChef</a>
-   <a href="https://www.hackerrank.com/deekshithr2002" target="_blank" rel="noopener"><i class="fa-brands fa-hackerrank"></i> HackerRank</a>
-   <a href="https://auth.geeksforgeeks.org/user/deekshithr2002/" target="_blank" rel="noopener"><i class="fa-solid fa-laptop-code"></i> GeeksforGeeks</a>
-   <a href="https://www.hackerearth.com/@deekshith-r" target="_blank" rel="noopener"><i class="fa-solid fa-terminal"></i> HackerEarth</a>
+   <a href="https://github.com/deekshith-r" target="_blank" rel="noopener" class="reveal"><i class="fa-brands fa-github"></i> GitHub</a>
+   <a href="https://leetcode.com/Deekshith_R/" target="_blank" rel="noopener" class="reveal"><i class="fa-solid fa-code"></i> LeetCode</a>
+   <a href="https://www.codechef.com/users/deekshith_r" target="_blank" rel="noopener" class="reveal"><i class="fa-solid fa-terminal"></i> CodeChef</a>
+   <a href="https://www.hackerrank.com/deekshithr2002" target="_blank" rel="noopener" class="reveal"><i class="fa-brands fa-hackerrank"></i> HackerRank</a>
+   <a href="https://auth.geeksforgeeks.org/user/deekshithr2002/" target="_blank" rel="noopener" class="reveal"><i class="fa-solid fa-laptop-code"></i> GeeksforGeeks</a>
   </div>
  </div>
 </section>
 
-<section id="contact" class="contact">
- <div class="wrap contact-grid">
-  <div>
-   <div class="sec-head"><h2>Contact</h2></div>
-   <p><i class="fa-solid fa-envelope"></i> deekshithr2002@gmail.com</p>
-   <p><i class="fa-solid fa-building-columns"></i> Department of ISE, GM University, Davanagere, Karnataka</p>
-   <div class="social">
-    <a href="https://www.linkedin.com/in/deekshith-r-008176207/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-    <a href="https://github.com/deekshith-r" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-    <a href="mailto:deekshithr2002@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+<section id="contact">
+ <div class="wrap">
+  <div class="contact-box reveal">
+   <div>
+    <span class="kicker">Contact</span>
+    <h2>Let's <span class="grad-text">collaborate</span></h2>
+    <p>Open to research collaborations, academic partnerships and conversations about Edge AI and engineering education.</p>
+    <div class="cline"><i class="fa-solid fa-envelope"></i><a href="mailto:deekshithr2002@gmail.com">deekshithr2002@gmail.com</a></div>
+    <div class="cline"><i class="fa-solid fa-building-columns"></i>Department of ISE, GM University, Davanagere</div>
+    <div class="cline"><i class="fa-brands fa-linkedin-in"></i><a href="https://www.linkedin.com/in/deekshith-r-008176207/" target="_blank" rel="noopener">linkedin.com/in/deekshith-r-008176207</a></div>
    </div>
+   <form name="submit-to-google-sheet">
+    <div class="field"><input type="text" name="Name" id="f1" placeholder=" " required><label for="f1">Your name</label></div>
+    <div class="field"><input type="email" name="Email" id="f2" placeholder=" " required><label for="f2">Your email</label></div>
+    <div class="field"><textarea name="Message" id="f3" rows="5" placeholder=" "></textarea><label for="f3">Your message</label></div>
+    <button type="submit" class="btn btn-primary magnetic"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+    <span id="msg"></span>
+   </form>
   </div>
-  <form name="submit-to-google-sheet">
-   <input type="text" name="Name" placeholder="Your name" required>
-   <input type="email" name="Email" placeholder="Your email" required>
-   <textarea name="Message" rows="5" placeholder="Your message"></textarea>
-   <button type="submit" class="btn btn-primary">Send Message</button>
-   <span id="msg"></span>
-  </form>
  </div>
 </section>
 
-<footer>&copy; <span id="yr"></span> Deekshith R &middot; Department of Information Science &amp; Engineering, GM University</footer>
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> Deekshith R</span><span>Department of Information Science &amp; Engineering, GM University</span></div></footer>
 
 <script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 document.getElementById('yr').textContent=new Date().getFullYear();
-document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
+
+/* name letters */
+var nameEl=document.getElementById('name');
+if(!reduce){var html='',i=0;nameEl.childNodes.forEach(function(n){var txt=n.textContent,wrapGrad=n.nodeType===1;for(var k=0;k<txt.length;k++){var c=txt[k];if(c===' '){html+=' ';continue}html+='<span class="ch'+(wrapGrad?' grad-text':'')+'" style="animation-delay:'+(0.15+i*0.05)+'s">'+c+'</span>';i++}});nameEl.innerHTML=html}
+
+/* typewriter */
+var roles=['Assistant Professor, GM University','Edge AI and Deep Learning Researcher','M.Tech in Data Engineering','Faculty Coordinator, IGNITRON 2K26'];
+var tEl=document.getElementById('typed');
+if(!reduce){var ri=0,ci=roles[0].length,del=true;setTimeout(function tick(){var r=roles[ri];if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length){del=true;tEl.textContent=roles[ri];return setTimeout(tick,2200)}}tEl.textContent=roles[ri].slice(0,ci);setTimeout(tick,del?28:55)},2600)}
+
+/* nav, progress, active links */
+var header=document.querySelector('header'),bar=document.getElementById('progress');
+var links=[].slice.call(document.querySelectorAll('.links a[href^="#"]'));
+function onScroll(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';header.classList.toggle('scrolled',h.scrollTop>40);
+ var tl=document.getElementById('tl');if(tl){var r=tl.getBoundingClientRect();var v=Math.min(1,Math.max(0,(window.innerHeight*0.7-r.top)/r.height));tl.style.setProperty('--p',v)}}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+var secObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){secObs.observe(s)});
+var menu=document.getElementById('links');document.getElementById('menuBtn').addEventListener('click',function(){menu.classList.toggle('open')});
+links.forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+
+/* reveal + counters */
+function count(el){var to=+el.dataset.count,from=to>100?to-26:0,t0=null;function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+var rObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var c=e.target.querySelector('[data-count]');if(c&&!reduce)count(c);rObs.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){rObs.observe(el)});
+
+/* spotlight, tilt, magnetic */
+if(fine&&!reduce){
+ var spot=document.getElementById('spot'),raf=0,mx=0,my=0;
+ window.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(function(){spot.style.setProperty('--mx',mx+'px');spot.style.setProperty('--my',my+'px');raf=0})},{passive:true});
+ document.querySelectorAll('[data-tilt]').forEach(function(el){var m=+el.dataset.tilt||8;
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;el.style.transform='perspective(1000px) rotateX('+((.5-py)*m)+'deg) rotateY('+((px-.5)*m)+'deg)';el.style.setProperty('--gx',px*100+'%');el.style.setProperty('--gy',py*100+'%')});
+  el.addEventListener('pointerleave',function(){el.style.transform=''})});
+ document.querySelectorAll('.magnetic').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
+}
+
+/* 3D network globe */
+var cv=document.getElementById('globe');
+if(cv&&cv.getContext){
+ var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,R=0;
+ var small=window.innerWidth<700,N=small?240:430,pts=[],edges=[],pulses=[];
+ for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,rr=Math.sqrt(1-y*y),th=Math.PI*(3-Math.sqrt(5))*i;pts.push([Math.cos(th)*rr,y,Math.sin(th)*rr])}
+ var lim=small?0.29:0.215;
+ for(i=0;i<N;i++)for(var j=i+1;j<N;j++){var dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1],dz=pts[i][2]-pts[j][2];if(dx*dx+dy*dy+dz*dz<lim*lim&&Math.random()<.62)edges.push([i,j])}
+ var orbits=[{r:1.32,tilt:1.1,spd:.55,ph:0},{r:1.5,tilt:-.55,spd:-.35,ph:2}];
+ var rotY=0,tx=0,ty=0,tgx=0,tgy=0,proj=new Array(N),running=true,visible=true;
+ function size(){var b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*0.3}
+ size();window.addEventListener('resize',size);
+ if(fine)window.addEventListener('pointermove',function(e){tgx=(e.clientY/window.innerHeight-.5)*.7;tgy=(e.clientX/window.innerWidth-.5)*.9},{passive:true});
+ function P(x,y,z){var cy=Math.cos(rotY+ty),sy=Math.sin(rotY+ty),cx=Math.cos(.35+tx),sx=Math.sin(.35+tx);var X=x*cy-z*sy,Z=x*sy+z*cy;var Y=y*cx-Z*sx;Z=y*sx+Z*cx;var s=2.8/(2.8-Z);return[W/2+X*R*s,H/2+Y*R*s,Z,s]}
+ function draw(t){
+  ctx.clearRect(0,0,W,H);
+  var g=ctx.createRadialGradient(W/2,H/2,R*.2,W/2,H/2,R*1.6);g.addColorStop(0,'rgba(56,189,248,.16)');g.addColorStop(.5,'rgba(99,102,241,.06)');g.addColorStop(1,'rgba(6,13,27,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(var i=0;i<N;i++)proj[i]=P(pts[i][0],pts[i][1],pts[i][2]);
+  ctx.lineWidth=.7;
+  for(var e=0;e<edges.length;e++){var a=proj[edges[e][0]],b=proj[edges[e][1]],d=(a[2]+b[2])/2;var al=.05+.30*((d+1)/2);ctx.strokeStyle='rgba(129,170,248,'+al.toFixed(3)+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+  for(i=0;i<N;i++){var p=proj[i],k=(p[2]+1)/2;ctx.fillStyle=k>.55?'rgba(125,211,252,'+(.35+.65*k).toFixed(3)+')':'rgba(167,139,250,'+(.2+.5*k).toFixed(3)+')';ctx.beginPath();ctx.arc(p[0],p[1],(.7+1.6*k)*p[3]*.9,0,6.283);ctx.fill()}
+  for(var o=0;o<orbits.length;o++){var ob=orbits[o];ctx.beginPath();for(var a2=0;a2<=64;a2++){var an=a2/64*6.283;var q=P(Math.cos(an)*ob.r,Math.sin(an)*ob.r*Math.sin(ob.tilt),Math.sin(an)*ob.r*Math.cos(ob.tilt));if(a2===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1])}ctx.strokeStyle=o?'rgba(192,132,252,.22)':'rgba(56,189,248,.28)';ctx.lineWidth=1;ctx.stroke();
+   var sa=t/1000*ob.spd+ob.ph,sq=P(Math.cos(sa)*ob.r,Math.sin(sa)*ob.r*Math.sin(ob.tilt),Math.sin(sa)*ob.r*Math.cos(ob.tilt));ctx.shadowBlur=18;ctx.shadowColor=o?'#c084fc':'#38bdf8';ctx.fillStyle=o?'#e9d5ff':'#e0f2fe';ctx.beginPath();ctx.arc(sq[0],sq[1],3.2*sq[3],0,6.283);ctx.fill();ctx.shadowBlur=0}
+  if(Math.random()<.12&&pulses.length<22)pulses.push({e:edges[(Math.random()*edges.length)|0],t0:t,d:700+Math.random()*700});
+  for(var u=pulses.length-1;u>=0;u--){var pu=pulses[u],k2=(t-pu.t0)/pu.d;if(k2>=1){pulses.splice(u,1);continue}var A=proj[pu.e[0]],B=proj[pu.e[1]];if((A[2]+B[2])<-.2)continue;var x=A[0]+(B[0]-A[0])*k2,y=A[1]+(B[1]-A[1])*k2;var gg=ctx.createRadialGradient(x,y,0,x,y,7);gg.addColorStop(0,'rgba(224,242,254,.95)');gg.addColorStop(1,'rgba(56,189,248,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(x,y,7,0,6.283);ctx.fill()}
+ }
+ function loop(t){if(!running)return;if(visible){rotY+=.0022;tx+=(tgx-tx)*.04;ty+=(tgy-ty)*.04;draw(t)}requestAnimationFrame(loop)}
+ if(reduce){draw(0)}else{requestAnimationFrame(loop);
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv);
+  document.addEventListener('visibilitychange',function(){if(document.hidden){running=false}else if(!running){running=true;requestAnimationFrame(loop)}})}
+}
+
+/* contact form */
 var scriptURL='https://script.google.com/macros/s/AKfycby04zvGPf2NWNoe8RHpjfyKIJxwJZvGIyvPmNs72CHlVztEAA0NxGU2q9pLuMjcwomuUA/exec';
 var form=document.forms['submit-to-google-sheet'],msg=document.getElementById('msg');
-form.addEventListener('submit',function(e){e.preventDefault();fetch(scriptURL,{method:'POST',body:new FormData(form)}).then(function(){msg.textContent='Message sent successfully.';setTimeout(function(){msg.textContent=''},5000);form.reset()}).catch(function(err){console.error(err.message)})});
+form.addEventListener('submit',function(e){e.preventDefault();msg.textContent='Sending...';fetch(scriptURL,{method:'POST',body:new FormData(form)}).then(function(){msg.textContent='Message sent successfully. Thank you.';form.reset();setTimeout(function(){msg.textContent=''},5000)}).catch(function(){msg.textContent='Could not send right now. Please email directly.'})});
+})();
 </script>
 </body>
 </html>
