@@ -1,318 +1,310 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale.o">
-    <title>Personal Website</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet">
-    <link href="images/DB.png" rel="icon">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>  
-    <div id="header">   
-        <div class="container">
-            <nav>
-                <img src="images/DB.png" class="logo">
-                <ul id="sidemenu">
-                    <li><a href="#header">HOME</a></li>
-                    <li><a href="#about">ABOUT</a></li>
-                    <li><a href="#services">SERVICES</a></li>
-                    <li><a href="#certification">CERTIFICATIONS</a></li>
-                    <li><a href="#portfolio">PROJECTS</a></li>
-                    <li><a href="#coding">CODING PROFILES</a></li>
-                    <li><a href="#contact">CONTACT</a></li>
-                    <i class="fas fa-times" onclick="closemenu()"></i>
-                </ul>
-                <i class="fas fa-bars" onclick="openmenu()"></i>
-            </nav>
-            <div class="header-text">
-            <h3><p>UI/UX Designer | AIML Enthusiast</p></h3>
-            <h1>Hi,I'm <span>Deekshith R</span><h1>
-                <h6>Enthusiastic Artificial Intelligence and Machine Learning Engineer, Seeking to deliver solutions.</h6>
-        </div>
-    </div>
-</div>
-
-<!---------------------------------------------------------------------about---------------------------------------------------------------------->
-<div id="about">
-    <div class="container">
-        <div class="row">
-            <div class="about-col-1">
-                <img src="images/fr.png">
-            </div>
-            <div class="about-col-2">
-                <h1 class="subtitle">ABOUT ME</h1>
-                <h3>I'm Deekshith R</h3>
-                <p style="text-align:justify">Currently enrolled in Alvas Institute of Engineering and Technology, 
-                    pursuing a Bachelor's degree in Artificial Intelligence and Machine Learning. 
-                    My objective is to secure a challenging position as a front-end developer that allows me to utilize my technical expertise 
-                    in developing interactive and responsive web applications. I aspire to use my skills in HTML, CSS, and various
-                    front-end frameworks to create innovative and engaging user experiences that contribute to business growth.
-                    My strong attention to detail and passion for staying up-to-date with emerging technologies enable me to deliver 
-                    high-quality work that meets the needs of both clients and users. Overall, I am committed to utilizing my skills 
-                    and knowledge to create front-end designs that enhance user engagement and satisfaction.</p>
-
-                    <div class="tab-titles">
-                        <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                        <p class="tab-links" onclick="opentab('Experience')">Experience</p>
-                        <p class="tab-links" onclick="opentab('Education')">Education</p>
-                        <p class="tab-links" onclick="opentab('Interests')">Interests</p>
-                    </div>
-                    <div class="tab-contents active-tab" id="skills">
-                        <ul>
-                            <li><span><h2>User Interface</span></h2></li>
-                            <div class="skill-per" per="65%" style="max-width:75%"></div>
-                            <li><span><h2>HTML</h2></span></li>
-                            <div class="skill-per" per="60%" style="max-width:60%"></div>
-                            <li><span><h2>CSS</h2></span></li>
-                            <div class="skill-per" per="50%" style="max-width:50%"></div>
-                            <li><span><h2>Python</h2></span></li>
-                            <div class="skill-per" per="60%" style="max-width:60%"></div>
-                            <li><span><h2>DBMS</h2></span></li>
-                            <div class="skill-per" per="50%" style="max-width:50%"></div>
-                        </ul>
-                    </div>
-
-                    <div class="tab-contents" id="Experience">
-                        <ul>
-                            
-                            <li><span><h2>Web Development Intern</h2></span><h5>Intern @ Oasis Infobyte</h5></li>
-                            <li><span><h2>Data Analytics Intern</h2></span><h5>Intern @ YBI Foundation</h5></li>
-    
-                        </ul>
-                    </div>
-
-                    <div class="tab-contents" id="Education">
-                        <ul>
-                            <li><span><h2>BTech in Artificial Intelligence and Machine Learning</h2></span><h5>Pursuing in Alvas Institute of Engineering and Technology</h5></li>
-                            <li><span><h2>Class 12</h2></span><h5>Mahesh Pre University College</h5></h2></li>
-                            <li><span><h2>Class 10</h2></span><h5>Parshwanatha Education Society    </h5></li>
-                        </ul>
-                    </div>
-                    
-                    <div class="tab-contents" id="Interests">
-                        <ul>
-                            <li><span><h2>Cloud-Computing <i class="fa-solid fa-cloud"></i></h2></span></li>
-                            <li><span><h2>Figma <i class="fa-brands fa-figma"></i></h2></span></li>
-                            <li><span><h2>React-JS <i class="fa-brands fa-react"></i></h2></span></li>
-                        </ul>
-                    </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!----------------------------------------------------------------------services---------------------------------------------------------------------->
-
-<div id="services">
-    <div class="container">
-        <h1 class="subtitle">MY SERVICES</h1>
-        <div class="services-list">
-            <div>
-                <h2>UI Design</h2>
-                <p> "UI designer creating intuitive interfaces with a focus on user experience and visual appeal"</p>
-                <!--<a href="#">Learn More</a>-->
-            </div>
-            <div>
-                <h2>Python Developer</h2>
-                <p> "Python developer with good problem solving, Passionate about open-source technologies and continuous learning"</p>
-                <!--<a href="#">Learn More</a>-->
-            </div>
-            <div>
-                <h2>User Experience</h2>
-                <p> "Dedicated to Elevating User Experiences through Intuitive Design Solutions"</p>
-                <!--<a href="#">Learn More</a>-->
-            </div>
-        </div>
-    </div>
-</div>
-<!----------------------------------------------------------------certifcate-------------------------------------------------------------------------->
-
-<div id="certification">
-    <div class="container">
-        <h1 class="subtitle">CERTIFICATIONS</h1>
-        <div class="work-list">
-            
-            <div class="work">
-                <img src="images/tech.png">
-                <div class="layer">
-                    <h3>Internship on Machine Learning with python</h3>
-                    <p style="text-align:justify"> Completed my Internship from YBI Foundation on Machine Learning with Python for Data Analytics.
-                        Emerged with a deep understanding of New Python frameworks and libraries.</p>
-                    <a href="https://www.linkedin.com/in/deekshith-r-008176207/recent-activity/all/" ><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/FE.png">
-                <div class="layer">
-                    <h3>Front-End Tools</h3>
-                    <p style="text-align:justify">Completed Front-End course. Skilled in HTML, CSS, and JavaScript,
-                         With Strong design sense. Committed to crafting and compelling user experiences.</p>
-                    <a href="https://www.coursera.org/account/accomplishments/verify/3HMNZ79EDTJM" ><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/UX.png">
-                <div class="layer">
-                    <h3>Foundation of user experience</h3>
-                    <p style="text-align:justify">User experience course offered by Google.</p>
-                    <a href="https://www.linkedin.com/in/deekshith-r-008176207/recent-activity/all/" ><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>        
-        </div>
-        <a href="https://www.linkedin.com/in/deekshith-r-008176207/details/certifications/" class="btn">Click here to view Certifications <i class="fa-solid fa-up-right-from-square"></i> </a>   
-    </div>
-</div>
-<!--------------------------------------------------------------portfolio------------------------------------------------------------------------------>
-
-<div id="portfolio">
-    <div class="container">
-        <h1 class="subtitle">MY WORK</h1>
-        <div class="work-list">
-            <div class="work">
-                <img src="images/calc.png">
-                <div class="layer">
-                    <h3>Simple Calculator"</h3>
-                    <p style="text-align:justify">Developed an Simple Calculator using HTML/CSS.</p>
-                    <a href="https://deekshith-r.github.io/Calculator/"><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/lib.png">
-                <div class="layer">
-                    <h3>Library Management System</h3>
-                    <p style="text-align:justify">Developed an Python automates library operations, 
-                        Including book borrowing and returning management to enhance efficiency and access to information.</p>
-                    <a href="https://github.com/deekshith-r/Library-Management-System   "><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>        
-        </div>
-        <a href="https://deekshith-r.github.io/Projects/" class="btn">Click here to View/Use Projects <i class="fa-solid fa-up-right-from-square"></i> </a>     
-    </div>
-</div>
-<!----------------------------------------------------------------------coding profile--------------------------------------------------------------------->
-<div id="coding">
-    <div class="container">
-        <h1 class="subtitle">CODING PROFILES</h1>
-        <div class="row">
-            <div class="right-col">
-                    <div class="socil-icon">
-                        <div class="icon">
-                            <img src="images/codechef.png">
-                            <a href="https://www.codechef.com/users/deekshith_r">
-                            <img src="images/lin.png">
-                             </a>
-                        </div>
-                        <div class="icon">
-                            <img src="images/hr.png">
-                            <a href="https://www.hackerrank.com/deekshithr2002">
-                            <img src="images/lin.png">
-                             </a>
-                        </div>
-                        <div class="icon">
-                            <img src="images/he.png">
-                            <a href="https://www.hackerearth.com/@deekshith-r">
-                            <img src="images/lin.png">
-                             </a>
-                        </div>
-                        <div class="icon">
-                            <img src="images/gk.png">
-                            <a href="https://auth.geeksforgeeks.org/user/deekshithr2002/">
-                            <img src="images/lin.png">
-                             </a>
-                        </div>
-                        <div class="icon">
-                            <img src="images/lc.png">
-                            <a href="https://leetcode.com/Deekshith_R/">
-                            <img src="images/lin.png">
-                             </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-<!------------------------------------------------------------------------contact--------------------------------------------------------------------------->
-<div id="contact">
-    <div class="container">
-        <div class="row">
-            <div class="contact-left">
-                <h1 class="sub-title">CONTACT ME</h1>
-                <p><i class="fas fa-paper-plane"></i>deekshithr2002@gmail.com</p>
-                <p> <i class="fa-solid fa-location-dot"></i> Chitradurga,Karnataka</p>
-                <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/deekshith-r-008176207/"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/deekshith-r"><i class="fab fa-github"></i></a>
-                    <a href="https://www.facebook.com/deekshith.r.90/"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/d_b__official/"><i class="fab fa-instagram"></i></a>
-                </div>
-                <a href="images/Deekshith's Resume (7).pdf" download="" class="btn btn2">Download CV</a>
-                
-                <div class="contact-right">
-                    <h1 class="sub-title">GET IN TOUCH</h1>
-                    <form name="submit-to-google-sheet">
-                        <input type="text" name="Name" placeholder="Your Name" required>
-                        <input type="email" name="Email" placeholder="Your Email" required>
-                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                        <button type="submit" class="btn btn2">Submit</button>
-                    </form>
-                    <span id="msg"></span>
-
-                </div>
-            </div>
-        </div>
-    </div>  
-    <div class="copyright">
-        <p>Copyright <i class="fa-regular fa-copyright"></i>  Designed by <a href="https://www.linkedin.com/in/deekshith-r-008176207/">Deekshith R</a>
-    </div>
-</div>
-
-<script>
-    var tablinks = document.getElementsByClassName("tab-links");
-    var tabcontents = document.getElementsByClassName("tab-contents");
-
-    function opentab(tabname){
-    for(tablink of tablinks){
-        tablink.classList.remove("active-link");
-    }
-    for(tabcontent of tabcontents){
-        tabcontent.classList.remove("active-tab");
-    }
-    document.getElementById(tabname).classList.add("active-tab");
-    event.currentTarget.classList.add("active-link");
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deekshith R | Assistant Professor, Information Science &amp; Engineering, GM University</title>
+<meta name="description" content="Deekshith R, Assistant Professor in the Department of Information Science and Engineering at GM University, Davanagere. Teaching and research in Edge AI, deep learning, data engineering and computer networks.">
+<link rel="icon" href="images/DB.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--navy:#0d2440;--navy2:#16365c;--ink:#1d2733;--muted:#5b6776;--line:#e3e8ef;--bg:#f6f8fb;--accent:#c9973b;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:50;background:rgba(13,36,64,.97);backdrop-filter:blur(6px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;letter-spacing:.3px}
+.brand span{display:inline-grid;place-items:center;width:34px;height:34px;border:2px solid var(--accent);border-radius:8px;font-family:'Playfair Display',serif;color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{color:#cfd8e3;font-size:14px;font-weight:500}
+nav ul a:hover{color:#fff}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:90px 0 80px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(201,151,59,.08)}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+.eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.1;margin:14px 0 10px}
+.hero .role{font-size:20px;color:#e6ecf3;font-weight:500}
+.hero p.lead{color:#b9c6d6;margin:18px 0 30px;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:14px;transition:.2s}
+.btn-primary{background:var(--accent);color:var(--navy)}
+.btn-primary:hover{background:#ddb15a}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.portrait{justify-self:center;width:260px;height:260px;border-radius:50%;border:6px solid rgba(201,151,59,.6);display:grid;place-items:center;background:var(--navy2);overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .mono{font-family:'Playfair Display',serif;font-size:96px;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(13,36,64,.12);margin-top:-40px;position:relative;z-index:2}
+.stat{padding:22px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:22px;color:var(--navy)}
+.stat small{color:var(--muted);font-size:13px}
+section{padding:80px 0}
+section.alt{background:var(--bg)}
+.sec-head{margin-bottom:36px}
+.sec-head h2{font-family:'Playfair Display',serif;font-size:34px;color:var(--navy)}
+.sec-head h2:after{content:"";display:block;width:56px;height:3px;background:var(--accent);margin-top:12px}
+.sec-head p{color:var(--muted);margin-top:12px;max-width:700px}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about-grid p{margin-bottom:14px;color:#34404d}
+.facts{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px}
+.facts div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts div:last-child{border-bottom:0}
+.facts i{color:var(--accent);width:18px;margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;transition:.2s}
+.card:hover{box-shadow:0 12px 28px rgba(13,36,64,.1);transform:translateY(-3px)}
+.card h3{font-size:18px;color:var(--navy);margin-bottom:8px;line-height:1.4}
+.card .meta{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.card p{font-size:14.5px;color:#46525f}
+.tag{display:inline-block;font-size:12px;padding:4px 10px;border-radius:20px;background:#eef2f7;color:var(--navy2);margin:8px 6px 0 0;font-weight:500}
+.pub{border-left:4px solid var(--accent)}
+.pub .links{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
+.pub .links a{font-size:14px;font-weight:600;color:var(--navy2)}
+.pub .links a:hover{color:var(--accent)}
+.timeline{position:relative;padding-left:28px}
+.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.t-item{position:relative;margin-bottom:28px}
+.t-item:before{content:"";position:absolute;left:-28px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.t-item h3{font-size:17px;color:var(--navy)}
+.t-item .meta{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.t-item p{font-size:14.5px;color:#46525f}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.course-list{list-style:none}
+.course-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.course-list span{font-size:12px;font-weight:600;color:var(--navy2);background:#eef2f7;border-radius:20px;padding:3px 10px;white-space:nowrap;height:fit-content}
+.profiles{display:flex;flex-wrap:wrap;gap:12px}
+.profiles a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:14px;font-weight:500;background:#fff}
+.profiles a:hover{border-color:var(--accent);color:var(--navy)}
+.contact{background:var(--navy);color:#fff}
+.contact .sec-head h2{color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.contact p{color:#c3cfdd;margin-bottom:12px}
+.contact p i{color:var(--accent);width:22px}
+.social{display:flex;gap:12px;margin-top:20px}
+.social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);font-size:17px}
+.social a:hover{background:var(--accent);color:var(--navy);border-color:var(--accent)}
+form input,form textarea{width:100%;padding:13px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit;margin-bottom:12px}
+form input::placeholder,form textarea::placeholder{color:#9fb0c3}
+form button{border:0;cursor:pointer}
+#msg{display:block;margin-top:8px;color:var(--accent)}
+footer{background:#081a2f;color:#8fa1b6;text-align:center;padding:20px;font-size:13px}
+@media(max-width:860px){
+ nav ul{position:fixed;top:64px;right:-100%;flex-direction:column;background:var(--navy);width:220px;padding:20px;gap:16px;height:calc(100vh - 64px);transition:.3s}
+ nav ul.open{right:0}
+ .menu-btn{display:block}
+ .hero-grid,.about-grid,.two-col,.contact-grid{grid-template-columns:1fr}
+ .hero h1{font-size:38px}
+ .portrait{width:190px;height:190px;order:-1}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
 }
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav>
+   <a href="#home" class="brand"><span>D</span>Deekshith R</a>
+   <ul id="menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="Projects/">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+   <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+ </div>
+</header>
 
-</script>
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Educator &middot; Researcher</div>
+   <h1>Deekshith R</h1>
+   <div class="role">Assistant Professor, Department of Information Science &amp; Engineering<br>GM University, Davanagere</div>
+   <p class="lead">I teach computer networks, file structures and data-centric courses, and my research focuses on Edge AI: running deep learning models on low-power hardware where the data is collected.</p>
+   <div class="btns">
+    <a class="btn btn-primary" href="#research"><i class="fa-solid fa-book-open"></i> View Research</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/deekshith-r-008176207/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    <a class="btn btn-ghost" href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+   </div>
+  </div>
+  <div class="portrait"><img src="images/profile.jpg" alt="Deekshith R" onerror="this.outerHTML='&lt;span class=&quot;mono&quot;&gt;DR&lt;/span&gt;'"></div>
+ </div>
+</section>
+
+<div class="wrap">
+ <div class="stats">
+  <div class="stat"><b>M.Tech</b><small>Data Engineering</small></div>
+  <div class="stat"><b>IJERT 2026</b><small>Journal publication</small></div>
+  <div class="stat"><b>5 Courses</b><small>Taught at GMU &amp; GMIT</small></div>
+  <div class="stat"><b>IGNITRON 2K26</b><small>Faculty Coordinator</small></div>
+ </div>
+</div>
+
+<section id="about">
+ <div class="wrap">
+  <div class="sec-head"><h2>About</h2></div>
+  <div class="about-grid">
+   <div>
+    <p>I am an Assistant Professor in the Department of Information Science and Engineering at GM University, Davanagere. I hold an M.Tech in Data Engineering from GM University and a B.E. in Artificial Intelligence and Machine Learning from Alva's Institute of Engineering and Technology.</p>
+    <p>My teaching builds every topic from first principles, supported by outcome-based course design, project-based learning and clear assessment. My research applies lightweight deep learning and sensor fusion to real-time crop health monitoring on agricultural drones.</p>
+    <p>Alongside teaching, I coordinate student professional chapters, industrial visits, alumni engagement and the LEAP programme, and I served as a Faculty Coordinator at IGNITRON 2K26, the national-level tech fest of GM University.</p>
+   </div>
+   <div class="facts">
+    <div><i class="fa-solid fa-building-columns"></i><span>Department of ISE, GM University, Davanagere</span></div>
+    <div><i class="fa-solid fa-graduation-cap"></i><span>M.Tech, Data Engineering (GM University)</span></div>
+    <div><i class="fa-solid fa-microchip"></i><span>Edge AI, Deep Learning, Data Engineering</span></div>
+    <div><i class="fa-solid fa-network-wired"></i><span>Computer Networks, Big Data Analytics</span></div>
+    <div><i class="fa-solid fa-location-dot"></i><span>Karnataka, India</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="research" class="alt">
+ <div class="wrap">
+  <div class="sec-head"><h2>Research</h2><p>Edge AI for precision agriculture: onboard inference, LiDAR-camera sensor fusion and real-time crop health assessment on UAVs.</p></div>
+  <div class="cards">
+   <div class="card pub" style="grid-column:1/-1">
+    <div class="meta">Journal Article &middot; IJERT, Vol. 15, Issue 11, November 2026</div>
+    <h3>Edge AI for Autonomous Agricultural Drone Data Processing: Onboard Real-Time MobileNetV3 Inference with RPLiDAR Sensor Fusion for Instant In-Flight Crop Health Monitoring</h3>
+    <p>Deekshith R, Pooja M V. International Journal of Engineering Research &amp; Technology (IJERT), ISSN 2278-0181. Paper ID IJERTV15IS110602.</p>
+    <div class="links">
+     <a href="https://www.ijert.org/edge-ai-for-autonomous-agricultural-drone-data-processing-onboard-real-time-mobilenetv3-inference-with-rplidar-sensor-fusion-for-instant-in-flight-crop-health-monitoring-ijertv15is110602" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Read article</a>
+     <a href="https://doi.org/10.5281/zenodo.24305974" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI: 10.5281/zenodo.24305974</a>
+    </div>
+   </div>
+   <div class="card">
+    <div class="meta">M.Tech Project &middot; GM University</div>
+    <h3>Autonomous Agricultural Drone for Real-Time Crop Health Assessment</h3>
+    <p>Deep learning and sensor fusion for crop health and disease classification of paddy, maize, coconut, sugarcane and arecanut.</p>
+    <span class="tag">MobileNetV3</span><span class="tag">RPLiDAR</span><span class="tag">Flask</span><span class="tag">Three.js</span>
+   </div>
+   <div class="card">
+    <div class="meta">Industry Internship &middot; SGTB Solutions Pvt. Ltd.</div>
+    <h3>VisionRouteX: AI-Powered Smart Mobility Platform</h3>
+    <p>Phase 1 of an AI-powered smart mobility platform, completed as the M.Tech internship project.</p>
+    <span class="tag">Artificial Intelligence</span><span class="tag">Smart Mobility</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="teaching">
+ <div class="wrap">
+  <div class="sec-head"><h2>Teaching</h2><p>Undergraduate engineering courses taught at GM University (GMU) and GM Institute of Technology (GMIT), Davanagere.</p></div>
+  <div class="two-col">
+   <ul class="course-list">
+    <li>Computer Networks (Theory and Lab)<span>GMIT</span></li>
+    <li>File Structures<span>GMU</span></li>
+    <li>Fundamentals of Computer Networks<span>GMU</span></li>
+    <li>Big Data Analytics<span>GMU</span></li>
+    <li>Real-Time Data Processing<span>GMU</span></li>
+   </ul>
+   <div class="cards" style="grid-template-columns:1fr">
+    <div class="card">
+     <h3>Approach</h3>
+     <p>Outcome-based course design with CO-PO mapping and Bloom's taxonomy (RBT) levels, project-based learning reviews, and structured rubrics for internal assessment.</p>
+     <span class="tag">OBE</span><span class="tag">PBL</span><span class="tag">Lesson Planning</span><span class="tag">Assessment Design</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="leadership" class="alt">
+ <div class="wrap">
+  <div class="sec-head"><h2>Leadership &amp; Service</h2></div>
+  <div class="cards">
+   <div class="card">
+    <div class="meta">December 3 to 5, 2026</div>
+    <h3>Faculty Coordinator, IGNITRON 2K26</h3>
+    <p>Coordinated the Hackathon on AI for Education &amp; Smart Learning at IGNITRON 2K26, the national-level tech fest of GM University. Recognised with a Letter of Appreciation from the Directorate of Student Affairs.</p>
+   </div>
+   <div class="card">
+    <div class="meta">GM University</div>
+    <h3>Coordinator Roles</h3>
+    <p>Student Chapters (ACM, IEEE, CSI), LEAP, Industrial Visits and Alumni Relations.</p>
+   </div>
+   <div class="card">
+    <div class="meta">AICTE ATAL Academy &middot; December 8 to 13, 2025</div>
+    <h3>Faculty Development Programme</h3>
+    <p>Empowering Educators: A Deep Dive into Artificial Intelligence for Teaching, Research &amp; Innovation, held at Vidya Vikas Institute of Engineering &amp; Technology.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="experience">
+ <div class="wrap">
+  <div class="sec-head"><h2>Experience &amp; Education</h2></div>
+  <div class="two-col">
+   <div class="timeline">
+    <div class="t-item"><h3>Assistant Professor</h3><div class="meta">GM University &middot; Dec 2026 to present</div><p>Department of Information Science and Engineering.</p></div>
+    <div class="t-item"><h3>Faculty</h3><div class="meta">GM University &middot; Aug 2025 to Dec 2026</div><p>Undergraduate teaching in ISE at GMU and GMIT.</p></div>
+    <div class="t-item"><h3>Intern, VisionRouteX</h3><div class="meta">SGTB Solutions Pvt. Ltd. &middot; M.Tech internship</div><p>AI-powered smart mobility platform.</p></div>
+    <div class="t-item"><h3>Business Development Specialist</h3><div class="meta">Certvalue, Bengaluru &middot; Sep 2024 to Dec 2024</div></div>
+    <div class="t-item"><h3>Internships</h3><div class="meta">2023</div><p>Machine Learning and Data Analytics (YBI Foundation); Web Development (Oasis Infobyte).</p></div>
+   </div>
+   <div class="timeline">
+    <div class="t-item"><h3>M.Tech, Data Engineering</h3><div class="meta">GM University, Davanagere &middot; 2024 to 2026</div><p>Project: Autonomous agricultural drone for real-time crop health assessment.</p></div>
+    <div class="t-item"><h3>B.E., Artificial Intelligence and Machine Learning</h3><div class="meta">Alva's Institute of Engineering and Technology &middot; 2020 to 2024</div></div>
+    <div class="t-item"><h3>Pre-University (PCMC)</h3><div class="meta">Mahesh PU College, Chitradurga &middot; 2018 to 2020</div></div>
+   </div>
+  </div>
+  <div class="sec-head" style="margin:40px 0 20px"><h2 style="font-size:24px">Coding Profiles</h2></div>
+  <div class="profiles">
+   <a href="https://github.com/deekshith-r" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+   <a href="https://leetcode.com/Deekshith_R/" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> LeetCode</a>
+   <a href="https://www.codechef.com/users/deekshith_r" target="_blank" rel="noopener"><i class="fa-solid fa-utensils"></i> CodeChef</a>
+   <a href="https://www.hackerrank.com/deekshithr2002" target="_blank" rel="noopener"><i class="fa-brands fa-hackerrank"></i> HackerRank</a>
+   <a href="https://auth.geeksforgeeks.org/user/deekshithr2002/" target="_blank" rel="noopener"><i class="fa-solid fa-laptop-code"></i> GeeksforGeeks</a>
+   <a href="https://www.hackerearth.com/@deekshith-r" target="_blank" rel="noopener"><i class="fa-solid fa-terminal"></i> HackerEarth</a>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="wrap contact-grid">
+  <div>
+   <div class="sec-head"><h2>Contact</h2></div>
+   <p><i class="fa-solid fa-envelope"></i> deekshithr2002@gmail.com</p>
+   <p><i class="fa-solid fa-building-columns"></i> Department of ISE, GM University, Davanagere, Karnataka</p>
+   <div class="social">
+    <a href="https://www.linkedin.com/in/deekshith-r-008176207/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://github.com/deekshith-r" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="mailto:deekshithr2002@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+   </div>
+  </div>
+  <form name="submit-to-google-sheet">
+   <input type="text" name="Name" placeholder="Your name" required>
+   <input type="email" name="Email" placeholder="Your email" required>
+   <textarea name="Message" rows="5" placeholder="Your message"></textarea>
+   <button type="submit" class="btn btn-primary">Send Message</button>
+   <span id="msg"></span>
+  </form>
+ </div>
+</section>
+
+<footer>&copy; <span id="yr"></span> Deekshith R &middot; Department of Information Science &amp; Engineering, GM University</footer>
+
 <script>
-    const scriptURL = 'https://script.google.com/macros/s/AKfycby04zvGPf2NWNoe8RHpjfyKIJxwJZvGIyvPmNs72CHlVztEAA0NxGU2q9pLuMjcwomuUA/exec'
-    const form = document.forms['submit-to-google-sheet']
-    const msg= document.getElementById("msg")
-  
-    form.addEventListener('submit', e => {
-      e.preventDefault()
-      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-        .then(response => {
-            msg.innerHTML="Message Sent successfully"
-            setTimeout(function(){
-                msg.innerHTML=''
-         },5000)
-         form.reset()
-        })
-        .catch(error => console.error('Error!', error.message))
-    })
-  </script>
-
-  <script>
-    var sidemenu =document.getElementById("sidemenu")
-    function openmenu(){
-        sidemenu.style.right="0";
-    }
-    function closemenu(){
-        sidemenu.style.right="-200px";
-    }
-  </script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
+var scriptURL='https://script.google.com/macros/s/AKfycby04zvGPf2NWNoe8RHpjfyKIJxwJZvGIyvPmNs72CHlVztEAA0NxGU2q9pLuMjcwomuUA/exec';
+var form=document.forms['submit-to-google-sheet'],msg=document.getElementById('msg');
+form.addEventListener('submit',function(e){e.preventDefault();fetch(scriptURL,{method:'POST',body:new FormData(form)}).then(function(){msg.textContent='Message sent successfully.';setTimeout(function(){msg.textContent=''},5000);form.reset()}).catch(function(err){console.error(err.message)})});
+</script>
 </body>
 </html>
