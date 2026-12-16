@@ -435,7 +435,7 @@ html[data-theme="light"] .chat{background:#fff}
    <div class="about-text">
     <div class="head reveal" style="margin-bottom:24px"><span class="kicker">About</span><h2>Teaching from first principles, researching at the <span class="grad-text">edge</span>.</h2></div>
     <p class="reveal">I am an Assistant Professor in the Department of Information Science and Engineering at GM University, Davanagere. I hold an M.Tech in Data Engineering from GM University and a B.E. in Artificial Intelligence and Machine Learning from Alva's Institute of Engineering and Technology.</p>
-    <p class="reveal">My research applies lightweight deep learning and sensor fusion to real-time crop health monitoring on agricultural drones, published in IJERT (2026). Earlier, I co-authored an IEEE HORA 2024 conference paper on stock price forecasting with LSTM, linear regression and sentiment analysis. In the classroom, I build every topic from the basics up, with outcome-based course design and project-based learning.</p>
+    <p class="reveal">My research applies lightweight deep learning and sensor fusion to real-time crop health monitoring on agricultural drones, published in IJERT (2026). Earlier, I co-authored an IEEE ICHORA 2024 conference paper on stock price forecasting with LSTM, linear regression and sentiment analysis. In the classroom, I build every topic from the basics up, with outcome-based course design and project-based learning.</p>
     <div class="facts">
      <div class="fact reveal"><i class="fa-solid fa-building-columns"></i>Department of ISE, GM University</div>
      <div class="fact reveal" style="--d:.05s"><i class="fa-solid fa-graduation-cap"></i>M.Tech, Data Engineering (Outstanding)</div>
@@ -470,9 +470,9 @@ html[data-theme="light"] .chat{background:#fff}
   </div>
   <div class="pub reveal">
    <div class="pub-in" data-tilt="4">
-    <div class="pub-badge ieee" aria-hidden="true"><b>IEEE</b><div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><small>HORA 2024<br>Istanbul</small></div>
+    <div class="pub-badge ieee" aria-hidden="true"><b>IEEE</b><div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><small>ICHORA 2024<br>Istanbul</small></div>
     <div>
-     <div class="meta"><span class="badge2">Conference</span>IEEE HORA 2024 &nbsp;|&nbsp; Istanbul, Turkey &nbsp;|&nbsp; May 2024</div>
+     <div class="meta"><span class="badge2">Conference</span>IEEE ICHORA 2024 &nbsp;|&nbsp; Istanbul, Turkey &nbsp;|&nbsp; May 2024</div>
      <h3>Forecasting Financial Frontiers: Real-time Insights in Stock Price Prediction through LSTM, Linear Regression, and Sentiment Analysis</h3>
      <div class="auth">Ahmed A. Khalifa, G. Ramesh, Deekshith R, K. Harsha, J. Shreyas &nbsp;|&nbsp; 6th International Congress on Human-Computer Interaction, Optimization and Robotic Applications</div>
      <div class="acts">
@@ -533,7 +533,7 @@ html[data-theme="light"] .chat{background:#fff}
   </div>
   <div class="grid2" style="margin-top:22px">
    <article class="card reveal" data-tilt="6"><div class="icon"><i class="fa-solid fa-award"></i></div><div class="meta">AICTE ATAL Academy &nbsp;|&nbsp; December 8 to 13, 2025</div><h3>Faculty Development Programme</h3><p>Empowering Educators: A Deep Dive into Artificial Intelligence for Teaching, Research &amp; Innovation, at Vidya Vikas Institute of Engineering &amp; Technology.</p></article>
-   <article class="card reveal" data-tilt="6" style="--d:.1s"><div class="icon"><i class="fa-solid fa-file-lines"></i></div><div class="meta">IJERT 2026 &nbsp;|&nbsp; IEEE HORA 2024</div><h3>Publications</h3><p>A journal paper on Edge AI for agricultural drones and an IEEE conference paper on LSTM-based stock price forecasting.</p></article>
+   <article class="card reveal" data-tilt="6" style="--d:.1s"><div class="icon"><i class="fa-solid fa-file-lines"></i></div><div class="meta">IJERT 2026 &nbsp;|&nbsp; IEEE ICHORA 2024</div><h3>Publications</h3><p>A journal paper on Edge AI for agricultural drones and an IEEE conference paper on LSTM-based stock price forecasting.</p></article>
    <article class="card reveal" data-tilt="6"><div class="icon"><i class="fa-solid fa-id-badge"></i></div><div class="meta">Since April 2023</div><h3>Member, IAENG</h3><p>Member of the International Association of Engineers.</p></article>
    <article class="card reveal" data-tilt="6" style="--d:.1s"><div class="icon"><i class="fa-solid fa-people-roof"></i></div><div class="meta">Alva's Institute of Engineering and Technology</div><h3>Secretary, AI&sup2; Forum</h3><p>Secretary of the Department of Artificial Intelligence and Machine Learning AI&sup2; Forum during my B.E.</p></article>
   </div>
@@ -659,7 +659,7 @@ var nameEl=document.getElementById('name');
 if(!reduce){var html='',i=0;nameEl.childNodes.forEach(function(n){var txt=n.textContent,wrapGrad=n.nodeType===1;for(var k=0;k<txt.length;k++){var c=txt[k];if(c===' '){html+=' ';continue}html+='<span class="ch'+(wrapGrad?' grad-text':'')+'" style="animation-delay:'+(0.15+i*0.05)+'s">'+c+'</span>';i++}});nameEl.innerHTML=html}
 
 /* typewriter */
-var roles=['Assistant Professor, GM University','Edge AI and Deep Learning Researcher','Author, IJERT 2026 and IEEE HORA 2024','M.Tech in Data Engineering','Faculty Coordinator, IGNITRON 2K26'];
+var roles=['Assistant Professor, GM University','Edge AI and Deep Learning Researcher','Author, IJERT 2026 and IEEE ICHORA 2024','M.Tech in Data Engineering','Faculty Coordinator, IGNITRON 2K26'];
 var tEl=document.getElementById('typed');
 if(!reduce){var ri=0,ci=roles[0].length,del=true;setTimeout(function tick(){var r=roles[ri];if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length){del=true;tEl.textContent=roles[ri];return setTimeout(tick,2200)}}tEl.textContent=roles[ri].slice(0,ci);setTimeout(tick,del?28:55)},2600)}
 
