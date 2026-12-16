@@ -253,7 +253,7 @@ html[data-theme="light"] .ti:before{background:var(--bg)}
 html[data-theme="light"] .spot{background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(79,70,229,.06),transparent 70%)}
 .logo img{width:100%;height:100%;border-radius:inherit;object-fit:cover;background:var(--grad)}
 /* publications list */
-.pubs{display:grid;gap:24px;margin-bottom:26px}
+.pubs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:26px}.pub,.pub-in>*{min-width:0}.pub a,.pub .meta{overflow-wrap:anywhere}
 .pub .badge2{display:inline-flex;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:20px;background:rgba(192,132,252,.14);color:var(--violet);border:1px solid rgba(192,132,252,.35);margin-right:8px;vertical-align:1px}
 .pub-badge.ieee{background:linear-gradient(160deg,#dbeafe,#93c5fd)}
 .card .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:10px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(99,102,241,.25);transition:transform .25s}
@@ -326,7 +326,10 @@ html[data-theme="light"] .chat{background:#fff}
 @keyframes tp{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
 .opts{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
 .opts button{border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.08);color:var(--text);padding:8px 13px;border-radius:20px;font:600 13px Inter,sans-serif;cursor:pointer;transition:.2s;animation:bin .35s both}
-.opts button:hover{background:var(--grad);color:#fff;border-color:transparent}
+.opts button.go{background:var(--grad);color:#fff;border-color:transparent}
+@media(hover:hover){.opts button:hover{background:var(--grad);color:#fff;border-color:transparent}}
+.opts button i{margin-right:6px}
+.bub small{opacity:.75;font-size:12.5px}
 .inrow{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .inrow input,.inrow textarea{flex:1;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:14.5px;resize:none}
 .inrow input:focus,.inrow textarea:focus{outline:none;border-color:var(--cyan)}
@@ -340,7 +343,7 @@ html[data-theme="light"] .chat{background:#fff}
  .globe-wrap{max-width:420px;order:-1;margin-top:-10px}
  .stats{grid-template-columns:repeat(2,1fr);margin-top:0}
  .grid3{grid-template-columns:1fr 1fr}
- .pub-in{grid-template-columns:1fr}
+ .pub-in{grid-template-columns:minmax(0,1fr);padding:26px 20px}
 }
 @media(max-width:760px){
  .links{position:fixed;top:78px;left:4%;right:4%;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(6,13,27,.96);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
@@ -632,7 +635,7 @@ html[data-theme="light"] .chat{background:#fff}
     <div class="top"><span class="av"><img src="images/avatar.png" alt=""></span><div><b>Message Deekshith</b><small>Usually replies within a day</small></div></div>
     <div class="msgs" id="msgs"></div>
     <div class="opts" id="opts"></div>
-    <form class="inrow" id="chatForm" autocomplete="on" novalidate><input id="chatIn" placeholder="Type your answer..." aria-label="Your answer"><button id="chatSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form>
+    <form class="inrow" id="chatForm" autocomplete="on" novalidate hidden><input id="chatIn" placeholder="Type your answer..." aria-label="Your answer"><button id="chatSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form>
    </div>
   </div>
  </div>
@@ -733,17 +736,26 @@ var steps=[
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function bubble(t,me){var b=document.createElement('div');b.className='bub '+(me?'me':'you');b.innerHTML=t;msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight}
 function say(t,cb){var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;setTimeout(function(){ty.remove();bubble(t,true);if(cb)cb()},reduce?0:650)}
-function ask(){var st=steps[stepI];opts.innerHTML='';say(typeof st.ask==='function'?st.ask():st.ask,function(){if(st.choices){cform.hidden=true;opts.innerHTML=st.choices.map(function(c,i){return'<button type="button" style="animation-delay:'+i*.06+'s">'+c+'</button>'}).join('')}else{cform.hidden=false;cin.placeholder=st.ph;cin.type=st.key==='Email'?'email':'text';cin.focus({preventScroll:true})}})}
+function ask(){var st=steps[stepI];opts.innerHTML='';say(typeof st.ask==='function'?st.ask():st.ask,function(){if(st.choices){cform.hidden=true;opts.innerHTML=st.choices.map(function(c,i){return'<button type="button" style="animation-delay:'+i*.06+'s">'+c+'</button>'}).join('')}else{cform.hidden=false;cin.placeholder=st.ph;cin.type=st.key==='Email'?'email':'text';cin.enterKeyHint=st.key==='Email'?'send':'next';cin.autocomplete=st.key==='Email'?'email':(st.key==='Name'?'name':'off');if(fine)cin.focus({preventScroll:true})}})}
 function answer(v){var st=steps[stepI];v=v.trim();if(st.ok&&!st.ok(v)){say(st.err||'Could you add a bit more?');return}data[st.key]=v;bubble(esc(v),false);cin.value='';stepI++;if(stepI<steps.length)ask();else finish()}
-function finish(){cform.hidden=true;say('Thanks, '+esc(data.Name.split(' ')[0])+'! Here is your message: <br><b>'+esc(data.Topic)+'</b>: '+esc(data.Message),function(){opts.innerHTML='<button type="button" data-act="send">Send it</button><button type="button" data-act="gmail">Send with Gmail</button><button type="button" data-act="mail">Other email app</button><button type="button" data-act="restart">Start over</button>'})}
+function finish(){cform.hidden=true;say('Thanks, '+esc(data.Name.split(' ')[0])+'! Here is your message:<br><b>'+esc(data.Topic)+'</b>: '+esc(data.Message)+'<br><small>I will reply to '+esc(data.Email)+'</small>',function(){opts.innerHTML='<button type="button" data-act="send" class="go"><i class="fa-solid fa-paper-plane"></i> Send message</button><button type="button" data-act="restart">Start over</button>'})}
+var W3KEY='8d432b41-d578-4eaa-b029-18a8e093935a',INBOX='deekshithr2002@gmail.com';
+function mailBody(){return data.Message+'\n\nFrom: '+data.Name+' ('+data.Email+')\nTopic: '+data.Topic}
+function deliver(){var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},15000);
+ return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl?ctl.signal:undefined,
+  body:JSON.stringify({access_key:W3KEY,subject:'Website message: '+data.Topic+' from '+data.Name,from_name:'Deekshith R website',name:data.Name,email:data.Email,topic:data.Topic,message:data.Message,page:location.href,botcheck:false})})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){clearTimeout(tm);if(!r.ok||j.success!==true)throw new Error(j.message||('HTTP '+r.status));return j})},function(e){clearTimeout(tm);throw e})}
+function copyText(t,btn){function done(){btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';setTimeout(function(){btn.innerHTML='<i class="fa-regular fa-copy"></i> Copy message'},1800)}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
+function send(){opts.innerHTML='';say('Sending your message...',function(){deliver().then(function(){say('Delivered! I usually reply within a day at '+esc(data.Email)+'.');opts.innerHTML='<button type="button" data-act="restart">Send another message</button>'}).catch(function(){say('Sorry, the message could not be sent right now. You can try again, or send it by email: it is already written for you.');opts.innerHTML='<button type="button" data-act="send" class="go"><i class="fa-solid fa-rotate-right"></i> Try again</button><button type="button" data-act="mail"><i class="fa-solid fa-envelope"></i> Email instead</button><button type="button" data-act="copy"><i class="fa-regular fa-copy"></i> Copy message</button>'})})}
 opts.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var act=b.dataset.act;
  if(!act){answer(b.textContent);return}
  if(act==='restart'){data={};stepI=0;msgs.innerHTML='';ask();return}
- var body=data.Message+'\n\nFrom: '+data.Name+' ('+data.Email+')';
- if(act==='mail'){location.href='mailto:deekshithr2002@gmail.com?cc=deekshithr.fet.scst@gmu.ac.in&subject='+encodeURIComponent(data.Topic+' - '+data.Name)+'&body='+encodeURIComponent(body);return}
- if(act==='gmail'){window.open('https://mail.google.com/mail/?view=cm&fs=1&to=deekshithr2002@gmail.com&cc=deekshithr.fet.scst@gmu.ac.in&su='+encodeURIComponent(data.Topic+' - '+data.Name)+'&body='+encodeURIComponent(body),'_blank','noopener');return}
- opts.innerHTML='';
- say('Sending...',function(){fetch('https://formsubmit.co/ajax/deekshithr2002@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:data.Name,email:data.Email,topic:data.Topic,message:data.Message,_subject:'Portfolio message: '+data.Topic+' from '+data.Name,_cc:'deekshithr.fet.scst@gmu.ac.in',_replyto:data.Email,_template:'table',_captcha:'false'})}).then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true')throw new Error(j.message||'not delivered');say('Delivered. I will get back to you at '+esc(data.Email)+' soon.');opts.innerHTML='<button type="button" data-act="restart">Send another message</button>'}).catch(function(){say('The message could not be delivered right now. Please send it by email instead; it is already written for you.');opts.innerHTML='<button type="button" data-act="gmail">Open in Gmail</button><button type="button" data-act="mail">Other email app</button>'})})});
+ if(act==='send'){send();return}
+ if(act==='mail'){location.href='mailto:'+INBOX+'?cc=deekshithr.fet.scst@gmu.ac.in&subject='+encodeURIComponent(data.Topic+' - '+data.Name)+'&body='+encodeURIComponent(mailBody());return}
+ if(act==='copy'){copyText('To: '+INBOX+'\nSubject: '+data.Topic+' - '+data.Name+'\n\n'+mailBody(),b);return}
+});
 cform.addEventListener('submit',function(e){e.preventDefault();if(cin.value.trim())answer(cin.value)});
 new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;ask()}},{threshold:.35}).observe(document.querySelector('.chat'));
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){b.innerHTML='<i class="fa-solid fa-check"></i>';setTimeout(function(){b.innerHTML='<i class="fa-regular fa-copy"></i>'},1500)}).catch(function(){prompt('Copy this email:',v)})})});
