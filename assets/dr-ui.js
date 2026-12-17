@@ -12,22 +12,7 @@
   var AVATAR = SITE + '/images/avatar.png';
 
   /* ---------- shared bits ---------- */
-  var DEFS = '<svg class="dr-svg-defs" aria-hidden="true" focusable="false"><defs>' +
-    '<linearGradient id="drSkin" gradientUnits="userSpaceOnUse" x1="6" y1="4" x2="52" y2="70"><stop offset="0" stop-color="#ffdcc2"/><stop offset=".55" stop-color="#f4b48c"/><stop offset="1" stop-color="#dc8f62"/></linearGradient>' +
-    '<radialGradient id="drPalm" cx=".45" cy=".55" r=".6"><stop offset="0" stop-color="#ffe6d3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe6d3" stop-opacity="0"/></radialGradient>' +
-    '<linearGradient id="drTopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient>' +
-    '</defs><symbol id="dr-hand-sym" viewBox="0 0 64 72">' +
-    '<g fill="url(#drSkin)" stroke="#b9714b" stroke-width="1.1" stroke-linejoin="round">' +
-    '<path d="M13.5 41.5c-4.3-3.6-8.9-5.2-10.6-2.9-1.8 2.4 1 5.9 5.3 9.8l9.6 8.6z"/>' +
-    '<rect x="16.5" y="12" width="7.6" height="30" rx="3.8" transform="rotate(-9 20 27)"/>' +
-    '<rect x="25.5" y="6" width="7.8" height="34" rx="3.9" transform="rotate(-3 29 23)"/>' +
-    '<rect x="34.6" y="7.5" width="7.6" height="33" rx="3.8" transform="rotate(4 38 24)"/>' +
-    '<rect x="43" y="14" width="7" height="27" rx="3.5" transform="rotate(11 46 27)"/></g>' +
-    '<path d="M15 36c0-3.2 2.3-5 5.5-5h21.2c4.3 0 7.8 3.4 7.8 7.7v8.8c0 11-8.1 19.5-18.3 19.5-9.4 0-16.2-7.1-16.2-16.6z" fill="url(#drSkin)"/>' +
-    '<path d="M49.5 38.7v8.8c0 11-8.1 19.5-18.3 19.5-9.4 0-16.2-7.1-16.2-16.6V37" fill="none" stroke="#b9714b" stroke-width="1.1"/>' +
-    '<path d="M19 41c5-2 17-2 25 1" fill="none" stroke="#c98560" stroke-width="1" stroke-linecap="round" opacity=".5"/>' +
-    '<ellipse cx="31" cy="51" rx="11" ry="9" fill="url(#drPalm)"/></symbol></svg>';
-  function hand(cls) { return '<svg class="dr-hand' + (cls ? ' ' + cls : '') + '" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><use href="#dr-hand-sym"/></svg>'; }
+  var DEFS = '<svg class="dr-svg-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="drTopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs></svg>';
   function replay(el, cls) { if (!el) return; cls = cls || 'go'; el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function once(key) { try { if (sessionStorage.getItem(key)) return false; sessionStorage.setItem(key, '1'); } catch (e) {} return true; }
@@ -47,68 +32,128 @@
     return out;
   }
 
-  /* ---------- 1. Navbar avatar: 3D coin that flips to wave Hi ---------- */
-  function navAvatar(el) {
-    if (el.classList.contains('dr-nav-av')) return;
-    var img = el.querySelector('img'), alt = img ? (img.getAttribute('alt') || '') : '';
-    el.classList.add('dr-nav-av');
-    el.innerHTML = '<span class="dr-coin"><span class="dr-face dr-front"><img src="' + srcOf(el) + '" alt="' + esc(alt) + '"></span><span class="dr-face dr-back" aria-hidden="true">' + hand() + 'Hi!</span></span>';
-    if (reduce) return;
-    el.drHi = function () { replay(el, 'dr-hi'); setTimeout(function () { el.classList.remove('dr-hi'); }, 1900); };
-    if (once('dr-nav-hi')) setTimeout(el.drHi, 1300);
-  }
-
-  /* ---------- 2a. Main page hero: avatar in a glass orb, pops out and says Hi ---------- */
-  function heroAvatar(el) {
-    var src = el.getAttribute('data-src') || AVATAR;
-    el.innerHTML = '<div class="dr-hero-tilt"><div class="dr-orb"></div><div class="dr-hring r2"></div><div class="dr-popclip"><img src="' + src + '" alt=""></div><div class="dr-hring"><i></i></div><div class="dr-gloss"></div></div>' +
-      '<div class="dr-bubble">' + hand() + '<div class="dr-btext"><span class="dr-bt"></span><small class="dr-bs"></small></div></div>';
-    var bt = el.querySelector('.dr-bt'), bs = el.querySelector('.dr-bs'), h = el.querySelector('.dr-bubble .dr-hand'), t1 = 0, t2 = 0;
-    var L1 = el.getAttribute('data-hi') || "Hi, I'm Deekshith!", L2 = el.getAttribute('data-sub') || 'Welcome to my portfolio';
-    function greet() {
-      clearTimeout(t1); clearInterval(t2); el.classList.add('dr-popped'); replay(h); bs.textContent = '';
-      if (reduce) { bt.textContent = L1; bs.textContent = L2; }
-      else { var i = 0; bt.textContent = ''; bt.classList.add('dr-caret'); t2 = setInterval(function () { i++; bt.textContent = L1.slice(0, i); if (i >= L1.length) { clearInterval(t2); bt.classList.remove('dr-caret'); bs.textContent = L2; } }, 42); }
-      t1 = setTimeout(function () { el.classList.remove('dr-popped'); }, 4600);
-    }
-    el.addEventListener('click', greet);
-    if (fine) el.addEventListener('pointerenter', greet);
-    var host = el.closest('section') || doc.body;
-    if (fine && !reduce) {
-      host.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-        el.style.setProperty('--ry', Math.max(-18, Math.min(18, dx * 36)).toFixed(2) + 'deg');
-        el.style.setProperty('--rx', Math.max(-14, Math.min(14, -dy * 28)).toFixed(2) + 'deg');
+  /* ---------- 1. 3D avatar: the whole avatar is a lit 3D relief that turns, floats and greets ---------- */
+  var VS = 'attribute vec2 aUv;attribute float aZ;attribute vec3 aN;uniform mat3 uR;uniform vec3 uT;uniform vec2 uS;uniform float uAmp,uAsp,uD;uniform vec4 uP;varying vec2 vUv;varying vec3 vN;' +
+    'void main(){vUv=aUv;vec3 p=vec3((aUv.x-.5)*2.*uAsp*uS.x,(.5-aUv.y)*2.*uS.y,(aZ-.45)*uAmp);p=uR*p+uT;vN=uR*aN;float w=uD-p.z;gl_Position=vec4(p.x*uP.x+uP.z*w,p.y*uP.y+uP.w*w,-p.z*.2*w,w);}';
+  var FS = 'precision mediump float;uniform sampler2D uTex;uniform vec4 uM;uniform float uH;varying vec2 vUv;varying vec3 vN;' +
+    'void main(){vec4 c=texture2D(uTex,vUv);if(c.a<.03)discard;' +
+    'if(uM.w>.5){vec2 f=vec2(gl_FragCoord.x,uH-gl_FragCoord.y);float k=step(distance(f,uM.xy),uM.z);if(uM.w>1.5)k=max(k,step(f.y,uM.y));if(k<.5)discard;}' +
+    'vec3 n=normalize(vN);float d=max(dot(n,normalize(vec3(-.35,.55,.75))),0.);float r=pow(1.-clamp(n.z,0.,1.),2.4);' +
+    'gl_FragColor=vec4(c.rgb*(.82+.3*d)+vec3(.35,.62,1.)*r*.3*c.a,c.a);}';
+  function loadImg(src) { return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
+  function avatar3d(box) {
+    var mode = box.getAttribute('data-dr-3d'), fb = box.querySelector('img');
+    var src = box.getAttribute('data-img') || (fb && fb.getAttribute('src')), dsrc = box.getAttribute('data-depth');
+    if (!src || !dsrc || reduce) return;
+    var cv = doc.createElement('canvas'); cv.className = 'dr-3d-cv'; cv.setAttribute('aria-hidden', 'true');
+    var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+    if (!gl) return;
+    /* canvas margins around the box, as fractions of the box (left, right, top, bottom) */
+    var M = mode === 'full' ? [0.16, 0.16, 0.07, 0.07] : mode === 'pop' ? [0.12, 0.12, 0.55, 0] : [0, 0, 0, 0];
+    cv.style.cssText = 'position:absolute;pointer-events:none;left:' + (-M[0] * 100) + '%;width:' + ((1 + M[0] + M[1]) * 100) + '%;top:' + (-M[2] * 100) + '%;height:' + ((1 + M[2] + M[3]) * 100) + '%';
+    var amp = +(box.getAttribute('data-amp') || (mode === 'full' ? 0.3 : 0.46)), base = mode === 'circle' ? 0.93 : 1;
+    var host = box.closest(box.getAttribute('data-host') || 'section') || box;
+    Promise.all([loadImg(src), loadImg(dsrc)]).then(function (im) {
+      var img = im[0], dep = im[1], asp = img.naturalWidth / img.naturalHeight;
+      /* depth from the height map, sampled on the CPU (works on every GPU) */
+      var dc = doc.createElement('canvas'); dc.width = dep.naturalWidth; dc.height = dep.naturalHeight;
+      var dx = dc.getContext('2d'); dx.drawImage(dep, 0, 0); var dd = dx.getImageData(0, 0, dc.width, dc.height).data, DW = dc.width, DH = dc.height;
+      function zAt(u, v) { var x = Math.min(DW - 1, Math.max(0, Math.round(u * (DW - 1)))), y = Math.min(DH - 1, Math.max(0, Math.round(v * (DH - 1)))); return dd[(y * DW + x) * 4] / 255; }
+      var NX = Math.round(Math.min(140, Math.max(48, 120 * Math.sqrt(asp)))), NY = Math.min(Math.floor(60000 / NX), Math.round(NX / asp));
+      var n = NX * NY, uv = new Float32Array(n * 2), zz = new Float32Array(n), nn = new Float32Array(n * 3), i, j, k = 0;
+      for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) { var u = i / (NX - 1), v = j / (NY - 1); uv[k * 2] = u; uv[k * 2 + 1] = v; zz[k] = zAt(u, v); k++; }
+      var du = 1 / (NX - 1), dv = 1 / (NY - 1);
+      for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) {
+        k = j * NX + i;
+        var zl = zz[j * NX + Math.max(0, i - 1)], zr = zz[j * NX + Math.min(NX - 1, i + 1)], zu = zz[Math.max(0, j - 1) * NX + i], zd = zz[Math.min(NY - 1, j + 1) * NX + i];
+        var gx = (zr - zl) * amp / (2 * du * 2 * asp), gy = (zu - zd) * amp / (2 * dv * 2), L = Math.sqrt(gx * gx + gy * gy + 1);
+        nn[k * 3] = -gx / L; nn[k * 3 + 1] = -gy / L; nn[k * 3 + 2] = 1 / L;
+      }
+      var idx = new Uint16Array((NX - 1) * (NY - 1) * 6), q = 0;
+      for (j = 0; j < NY - 1; j++) for (i = 0; i < NX - 1; i++) { var a = j * NX + i; idx[q++] = a; idx[q++] = a + 1; idx[q++] = a + NX; idx[q++] = a + 1; idx[q++] = a + NX + 1; idx[q++] = a + NX; }
+      function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+      gl.useProgram(pr);
+      function buf(data, name, size) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); var l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); }
+      buf(uv, 'aUv', 2); buf(zz, 'aZ', 1); buf(nn, 'aN', 3);
+      var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+      var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      var U = {}; ['uR', 'uT', 'uS', 'uAmp', 'uAsp', 'uD', 'uP', 'uM', 'uH', 'uTex'].forEach(function (nm) { U[nm] = gl.getUniformLocation(pr, nm); });
+      gl.uniform1f(U.uAmp, amp); gl.uniform1f(U.uAsp, asp); gl.uniform1i(U.uTex, 0);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      var D = 6, W = 0, H = 0;
+      function size() {
+        var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = Math.max(2, Math.round(r.width * dpr)); H = Math.max(2, Math.round(r.height * dpr)); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+        var hw = 1 / (1 + M[0] + M[1]), hh = 1 / (1 + M[2] + M[3]), ox = (M[0] - M[1]) / (1 + M[0] + M[1]), oy = (M[3] - M[2]) / (1 + M[2] + M[3]);
+        gl.uniform4f(U.uP, hw * D / asp, hh * D, ox, oy); gl.uniform1f(U.uD, D); gl.uniform1f(U.uH, H);
+        var bw = W / (1 + M[0] + M[1]), bh = H / (1 + M[2] + M[3]), cx = W * M[0] / (1 + M[0] + M[1]) + bw / 2, cy = H - bh / 2;
+        if (mode === 'circle') gl.uniform4f(U.uM, W / 2, H / 2, Math.min(W, H) / 2 - 1, 1);
+        else if (mode === 'pop') gl.uniform4f(U.uM, cx, cy, bw / 2 - 1, 2);
+        else gl.uniform4f(U.uM, 0, 0, 0, 0);
+      }
+      box.appendChild(cv); size(); box.classList.add('dr-3d-on');
+      if (window.ResizeObserver) new ResizeObserver(size).observe(box); else addEventListener('resize', size);
+      /* motion: springs toward a target pose; idle sway, look at the pointer, whole-body greeting */
+      var st = { yaw: 0, pitch: 0, vy: 0, vp: 0 }, tgt = { yaw: 0, pitch: 0 }, lastPtr = -1e9, gStart = -1e9, t0 = performance.now(), last = t0, vis = true, raf = 0;
+      var yawMax = mode === 'full' ? 0.55 : 0.5, pitchMax = 0.22;
+      if (fine) host.addEventListener('pointermove', function (e) {
+        var r = box.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / Math.max(320, innerWidth / 2), dy = (e.clientY - (r.top + r.height / 2)) / Math.max(320, innerHeight / 2);
+        tgt.yaw = Math.max(-1, Math.min(1, dx)) * yawMax; tgt.pitch = Math.max(-1, Math.min(1, dy)) * pitchMax; lastPtr = performance.now();
       }, { passive: true });
-      host.addEventListener('pointerleave', function () { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
-    }
-    setTimeout(greet, 1800);
-    /* when the visitor scrolls past the hero, the navbar avatar waves once */
-    if ('IntersectionObserver' in window) {
-      var waved = false;
-      new IntersectionObserver(function (es) { if (!es[0].isIntersecting && !waved) { waved = true; var n = doc.querySelector('.dr-nav-av'); if (n && n.drHi) n.drHi(); } }, { threshold: 0 }).observe(host);
-    }
+      if (!fine && window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+        var b0 = null; addEventListener('deviceorientation', function (e) { if (e.gamma == null) return; if (b0 === null) b0 = e.beta || 45; tgt.yaw = Math.max(-1, Math.min(1, e.gamma / 30)) * yawMax; tgt.pitch = Math.max(-1, Math.min(1, ((e.beta || 0) - b0) / 30)) * pitchMax; lastPtr = performance.now(); });
+      }
+      function greet() { var now = performance.now(); if (now - gStart > 1300) gStart = now; }
+      box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') greet(); });
+      box.addEventListener('click', function () { greet(); st.vy += 3; });
+      box.style.pointerEvents = 'auto'; box.style.cursor = 'pointer';
+      function bump(g, a, b) { var x = (g - a) / (b - a); return x <= 0 || x >= 1 ? 0 : Math.sin(x * Math.PI); }
+      function frame(now) {
+        raf = 0; if (!vis) return;
+        var dt = Math.min(0.05, (now - last) / 1000), t = (now - t0) / 1000; last = now;
+        var idle = now - lastPtr > 2500, ty = idle ? Math.sin(t * 0.42) * 0.2 : tgt.yaw, tp = idle ? Math.sin(t * 0.63 + 1) * 0.045 : tgt.pitch;
+        var g = (now - gStart) / 1100, hop = 0, sq = 0, nod = 0, wig = 0;
+        if (g >= 0 && g <= 1) { hop = g < 0.55 ? Math.sin(g / 0.55 * Math.PI) : 0; sq = 0.05 * bump(g, 0, 0.14) + 0.07 * bump(g, 0.52, 0.7); nod = 0.24 * bump(g, 0.58, 1); wig = 0.16 * Math.sin(g * Math.PI * 2) * (1 - g); }
+        st.vy += ((ty + wig) - st.yaw) * 38 * dt; st.vy *= Math.pow(0.0018, dt); st.yaw += st.vy * dt;
+        st.vp += ((tp + nod) - st.pitch) * 38 * dt; st.vp *= Math.pow(0.0018, dt); st.pitch += st.vp * dt;
+        st.yaw = Math.max(-0.7, Math.min(0.7, st.yaw));
+        var fl = (mode === 'full' ? 0.035 : 0.018) * Math.sin(t * 1.15), br = 0.007 * Math.sin(t * 1.8), up = hop * (mode === 'pop' ? 0.46 : mode === 'circle' ? 0.08 : 0.13);
+        var cyw = Math.cos(st.yaw), syw = Math.sin(st.yaw), cp = Math.cos(st.pitch), sp = Math.sin(st.pitch), rl = 0.025 * Math.sin(t * 0.5), cr = Math.cos(rl), sr = Math.sin(rl);
+        /* R = Ry(yaw) * Rx(pitch) * Rz(roll), column-major */
+        var a00 = cyw * cr + syw * sp * sr, a01 = -cyw * sr + syw * sp * cr, a02 = syw * cp;
+        var a10 = cp * sr, a11 = cp * cr, a12 = -sp;
+        var a20 = -syw * cr + cyw * sp * sr, a21 = syw * sr + cyw * sp * cr, a22 = cyw * cp;
+        gl.uniformMatrix3fv(U.uR, false, [a00, a10, a20, a01, a11, a21, a02, a12, a22]);
+        gl.uniform3f(U.uT, 0, fl + up - sq * 0.6, 0);
+        gl.uniform2f(U.uS, base * (1 + sq * 0.6), base * (1 + br - sq));
+        if (box.drShadow) { var s = 1 - (fl + up) * 1.6; box.drShadow.style.transform = 'translateX(-50%) scale(' + s.toFixed(3) + ')'; box.drShadow.style.opacity = (0.55 * s).toFixed(2); }
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+        raf = requestAnimationFrame(frame);
+      }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(box);
+      doc.addEventListener('visibilitychange', function () { vis = !doc.hidden; if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } });
+      raf = requestAnimationFrame(frame);
+      if (mode !== 'circle') setTimeout(greet, 900);
+    }).catch(function () { if (cv.parentNode) cv.remove(); box.classList.remove('dr-3d-on'); });
   }
-
-  /* ---------- 2b. Profile card: avatar pops out of the ring and says Hi ---------- */
-  function cardAvatar(el) {
-    var span = el.querySelector('span'), src = srcOf(el);
-    if (!span) return;
-    el.classList.add('dr-card-av');
-    span.innerHTML = '<div class="dr-popclip"><img src="' + src + '" alt="Deekshith R avatar"></div>';
-    el.insertAdjacentHTML('beforeend', '<div class="dr-bubble">' + hand() + '<div class="dr-btext">Hi there!<small>Nice to meet you</small></div></div>');
-    var h = el.querySelector('.dr-bubble .dr-hand'), t = 0;
-    function greet() { clearTimeout(t); el.classList.add('dr-popped'); replay(h); t = setTimeout(function () { el.classList.remove('dr-popped'); }, 3400); }
-    el.addEventListener('click', greet);
-    if (fine) el.addEventListener('pointerenter', greet);
-    setTimeout(greet, 1500);
+  function stage(box) {
+    if (box.getAttribute('data-dr-3d') !== 'full') return;
+    var pad = doc.createElement('div'); pad.className = 'dr-pad'; pad.setAttribute('aria-hidden', 'true'); pad.innerHTML = '<i></i>';
+    var shd = doc.createElement('div'); shd.className = 'dr-shadow'; shd.setAttribute('aria-hidden', 'true');
+    box.appendChild(pad); box.appendChild(shd); box.drShadow = shd;
   }
 
   /* ---------- 3. About: skills orbit the avatar in 3D ---------- */
   function skillsOrbit(el) {
     var skills = [['fa-microchip', 'Edge AI'], ['fa-brain', 'Deep Learning'], ['fa-database', 'Data Engineering'], ['fa-network-wired', 'Computer Networks'], ['fa-eye', 'Computer Vision'], ['fa-satellite-dish', 'Sensor Fusion']];
     var chips = skills.map(function (s) { var c = doc.createElement('span'); c.className = 'dr-skill'; c.title = s[1]; c.innerHTML = '<i class="fa-solid ' + s[0] + '" aria-hidden="true"></i><span class="lb">' + s[1] + '</span>'; el.appendChild(c); return c; });
-    var mono = el.querySelector('.mono'); if (mono) { mono.style.zIndex = 2; mono.insertAdjacentHTML('beforeend', '<span class="dr-scan"></span>'); }
+    var mono = el.querySelector('.mono'); if (mono) mono.style.zIndex = 2;
     var card = el.closest('.idcard') || el.parentElement, rx = 150, ry = 48, cx = 0, cy = 0, ang = 0, speed = 1, target = 1, last = 0, visible = true, raf = 0;
     function layout() {
       var cw = card.getBoundingClientRect().width, ow = el.offsetWidth, maxw = 0;
@@ -131,18 +176,17 @@
     layout(); place();
     addEventListener('resize', function () { layout(); place(); });
     if (reduce) return;
-    card.addEventListener('pointerenter', function () { target = 3; replay(el, 'dr-sweep'); });
+    card.addEventListener('pointerenter', function () { target = 3; });
     card.addEventListener('pointerleave', function () { target = 1; });
-    card.addEventListener('click', function () { replay(el, 'dr-sweep'); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !raf) { last = 0; raf = requestAnimationFrame(frame); } }).observe(card);
     else raf = requestAnimationFrame(frame);
   }
 
-  /* ---------- 4. Chat avatars: talk while typing, nod at replies, wave on hover ---------- */
+  /* ---------- 4. Chat avatars: gentle bob while typing, nod when a reply arrives ---------- */
   function chatAvatar(av, list, typingSel, userSel) {
     if (!av || !list || av.classList.contains('dr-chat-av')) return;
     av.classList.add('dr-chat-av');
-    av.insertAdjacentHTML('beforeend', '<span class="dr-ping" aria-hidden="true"></span><span class="dr-mini-hand" aria-hidden="true">' + hand() + '</span>');
+    av.insertAdjacentHTML('beforeend', '<span class="dr-ping" aria-hidden="true"></span>');
     if (reduce) return;
     new MutationObserver(function (ms) {
       av.classList.toggle('dr-talking', !!list.querySelector(typingSel));
@@ -163,7 +207,7 @@
     doc.body.classList.add('dr-has-launcher');
     if (!once('dr-greeted')) return;
     var g = doc.createElement('div'); g.className = 'dr-greet'; g.setAttribute('role', 'status');
-    g.innerHTML = '<div class="msg"><button class="x" type="button" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button><b>Hi, I\'m Deekshith</b>Questions about my research, teaching or projects? I\'m one message away.<div class="row"><button class="yes" type="button">Message me</button><button class="no" type="button">Maybe later</button></div></div><div class="peek" aria-hidden="true"><img src="' + srcOf(L) + '" alt="">' + hand() + '</div>';
+    g.innerHTML = '<div class="msg"><button class="x" type="button" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button><b>Hi, I\'m Deekshith</b>Questions about my research, teaching or projects? I\'m one message away.<div class="row"><button class="yes" type="button">Message me</button><button class="no" type="button">Maybe later</button></div></div><div class="peek" aria-hidden="true"><img src="' + srcOf(L) + '" alt=""></div>';
     var hideT = 0;
     function hide() { clearTimeout(hideT); g.classList.remove('on'); doc.body.classList.remove('dr-greeting'); setTimeout(function () { g.remove(); }, 450); }
     g.querySelector('.yes').addEventListener('click', function () { hide(); L.click(); });
@@ -398,9 +442,7 @@
   /* ---------- start ---------- */
   function init() {
     doc.body.insertAdjacentHTML('afterbegin', DEFS);
-    doc.querySelectorAll('[data-dr-avatar="nav"]').forEach(navAvatar);
-    doc.querySelectorAll('[data-dr-avatar="hero"]').forEach(heroAvatar);
-    doc.querySelectorAll('[data-dr-avatar="card"]').forEach(cardAvatar);
+    doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); avatar3d(b); });
     doc.querySelectorAll('[data-dr-orbit]').forEach(skillsOrbit);
     var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav, doc.getElementById('msgs'), '.typing', '.bub.you');
     widgetChat(); launcherGreeting(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt();

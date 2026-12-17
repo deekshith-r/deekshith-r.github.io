@@ -376,7 +376,6 @@ html[data-theme="light"] .chat{background:#fff}
 .cert:hover{transform:perspective(700px) translateY(-4px) rotateX(6deg)}
 .cert:hover .lg{transform:rotateY(360deg)}
 .globe-wrap .tag{z-index:4}
-@media(max-width:600px){.globe-wrap .tag.t2{display:none}}
 @media(prefers-reduced-motion:reduce){.pub-badge,.cert,.cert .lg{transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/dr-ui.css">
@@ -390,7 +389,7 @@ html[data-theme="light"] .chat{background:#fff}
 <header id="top">
  <div class="wrap">
   <nav class="nav">
-   <a href="#home" class="brand"><span class="logo" data-dr-avatar="nav"><img src="images/avatar.png" alt="Deekshith R avatar"></span>Deekshith R</a>
+   <a href="#home" class="brand"><span class="logo"><img src="images/avatar.png" alt="Deekshith R avatar"></span>Deekshith R</a>
    <ul class="links" id="links">
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
@@ -427,7 +426,7 @@ html[data-theme="light"] .chat{background:#fff}
   </div>
   <div class="globe-wrap" aria-hidden="true">
    <canvas id="globe"></canvas>
-   <div class="dr-hero" data-dr-avatar="hero" data-src="images/avatar.png"></div>
+   <div class="dr-stage" data-dr-3d="full" data-img="images/avatar-full.png" data-depth="images/avatar-full-depth.png"><img src="images/avatar-full.png" alt="Deekshith R, full avatar"></div>
    <div class="tag t1"><i class="fa-solid fa-microchip"></i> Edge AI</div>
    <div class="tag t2"><i class="fa-solid fa-database"></i> Data Engineering</div>
    <div class="tag t3"><i class="fa-solid fa-network-wired"></i> Computer Networks</div>
@@ -447,7 +446,7 @@ html[data-theme="light"] .chat{background:#fff}
  <div class="wrap">
   <div class="about">
    <div class="idcard reveal" data-tilt="10">
-    <div class="orbit" data-dr-orbit><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono"><img src="images/avatar.png" alt="Deekshith R avatar" onerror="this.remove()"><span>DR</span></div></div>
+    <div class="orbit" data-dr-orbit><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono" data-dr-3d="circle" data-img="images/avatar-bust.png" data-depth="images/avatar-bust-depth.png" data-host=".idcard"><img src="images/avatar.png" alt="Deekshith R avatar" onerror="this.remove()"><span>DR</span></div></div>
     <div class="nm">Deekshith R</div>
     <div class="rl">Assistant Professor<br>Information Science &amp; Engineering</div>
    </div>
