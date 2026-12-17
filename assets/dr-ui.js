@@ -15,7 +15,6 @@
   var DEFS = '<svg class="dr-svg-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="drTopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs></svg>';
   function replay(el, cls) { if (!el) return; cls = cls || 'go'; el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function once(key) { try { if (sessionStorage.getItem(key)) return false; sessionStorage.setItem(key, '1'); } catch (e) {} return true; }
   var toastEl, toastT;
   function toast(msg) {
     if (!toastEl) { toastEl = doc.createElement('div'); toastEl.className = 'dr-toast'; toastEl.setAttribute('role', 'status'); doc.body.appendChild(toastEl); }
@@ -182,43 +181,23 @@
     else raf = requestAnimationFrame(frame);
   }
 
-  /* ---------- 4. Chat avatars: gentle bob while typing, nod when a reply arrives ---------- */
-  function chatAvatar(av, list, typingSel, userSel) {
-    if (!av || !list || av.classList.contains('dr-chat-av')) return;
+  /* ---------- 4. Chat avatars: static picture with an online status dot ---------- */
+  function chatAvatar(av) {
+    if (!av || av.classList.contains('dr-chat-av')) return;
     av.classList.add('dr-chat-av');
     av.insertAdjacentHTML('beforeend', '<span class="dr-ping" aria-hidden="true"></span>');
-    if (reduce) return;
-    new MutationObserver(function (ms) {
-      av.classList.toggle('dr-talking', !!list.querySelector(typingSel));
-      ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.matches && n.matches(userSel)) { av.classList.remove('dr-nod'); void av.offsetWidth; av.classList.add('dr-nod'); } }); });
-    }).observe(list, { childList: true });
   }
   function widgetChat() {
     var P = doc.getElementById('drc-panel'); if (!P) return;
     var img = P.querySelector('.hd img'); if (!img || img.parentElement.classList.contains('dr-chat-av')) return;
     var w = doc.createElement('span'); w.style.cssText = 'display:inline-block;width:42px;height:42px;flex:none;border-radius:50%';
     img.parentNode.insertBefore(w, img); w.appendChild(img);
-    chatAvatar(w, P.querySelector('.ms'), '.ty', '.b.me');
+    chatAvatar(w);
   }
 
-  /* ---------- 5. Launcher greeting: the avatar peeks up next to the chat button ---------- */
-  function launcherGreeting() {
-    var L = doc.getElementById('drc-launch'); if (!L) return;
-    doc.body.classList.add('dr-has-launcher');
-    if (!once('dr-greeted')) return;
-    var g = doc.createElement('div'); g.className = 'dr-greet'; g.setAttribute('role', 'status');
-    g.innerHTML = '<div class="msg"><button class="x" type="button" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button><b>Hi, I\'m Deekshith</b>Questions about my research, teaching or projects? I\'m one message away.<div class="row"><button class="yes" type="button">Message me</button><button class="no" type="button">Maybe later</button></div></div><div class="peek" aria-hidden="true"><img src="' + srcOf(L) + '" alt=""></div>';
-    var hideT = 0;
-    function hide() { clearTimeout(hideT); g.classList.remove('on'); doc.body.classList.remove('dr-greeting'); setTimeout(function () { g.remove(); }, 450); }
-    g.querySelector('.yes').addEventListener('click', function () { hide(); L.click(); });
-    g.querySelector('.no').addEventListener('click', hide);
-    g.querySelector('.x').addEventListener('click', hide);
-    L.addEventListener('click', hide);
-    setTimeout(function () {
-      var P = doc.getElementById('drc-panel'); if (P && P.classList.contains('open')) return;
-      doc.body.appendChild(g); doc.body.classList.add('dr-greeting'); requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add('on'); }); });
-      hideT = setTimeout(hide, 12000);
-    }, 4500);
+  /* ---------- 5. Chat button: keep the back-to-top button clear of it ---------- */
+  function launcherOffset() {
+    if (doc.getElementById('drc-launch')) doc.body.classList.add('dr-has-launcher');
   }
 
   /* ---------- 6. Citations (exact data from the published papers) ---------- */
@@ -444,8 +423,8 @@
     doc.body.insertAdjacentHTML('afterbegin', DEFS);
     doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); avatar3d(b); });
     doc.querySelectorAll('[data-dr-orbit]').forEach(skillsOrbit);
-    var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav, doc.getElementById('msgs'), '.typing', '.bub.you');
-    widgetChat(); launcherGreeting(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt();
+    var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav);
+    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt();
   }
   window.DRUI = { palette: palette, cite: cite, toast: toast };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
