@@ -6,8 +6,8 @@
 html[data-theme="light"]{--dr-panel:#ffffff;--dr-text:#0f1b2d;--dr-muted:#55657d;--dr-line:rgba(15,23,42,.12);--dr-shadow:0 24px 70px rgba(15,23,42,.18)}
 @property --dr-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes dr-spin{to{transform:rotate(360deg)}}
-@keyframes dr-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes dr-nod{0%,100%{transform:none}35%{transform:rotate(-7deg) translateY(1px)}70%{transform:rotate(4deg)}}
+
+
 @keyframes dr-ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
 
 
@@ -32,25 +32,9 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
 .dr-skill.on .lb,.dr-skill:hover .lb{max-width:160px;opacity:1;margin-left:7px}
 .dr-skill.on{border-color:rgba(56,189,248,.6);box-shadow:0 0 0 3px rgba(56,189,248,.14),0 10px 26px rgba(2,6,23,.4)}
 .dr-skill:hover{border-color:var(--dr-c1);box-shadow:0 0 0 3px rgba(56,189,248,.18),0 8px 22px rgba(2,6,23,.35)}
-/* ---------- 4. Chat avatars: gentle bob while typing, nod when a reply arrives ---------- */
+/* ---------- 4. Chat avatars: static picture with an online status dot ---------- */
 .dr-chat-av{position:relative}
-.dr-chat-av.dr-talking{animation:dr-bob .6s ease-in-out infinite}
-.dr-chat-av.dr-nod{animation:dr-nod .6s ease-in-out 1}
 
-/* ---------- 5. Launcher greeting: the avatar peeks up and says Hi ---------- */
-.dr-greet{position:fixed;right:18px;bottom:84px;z-index:9989;display:flex;align-items:flex-end;gap:0;pointer-events:none}
-.dr-greet .peek{position:relative;width:86px;height:86px;flex:none;overflow:hidden;border-radius:0 0 43px 43px;margin-right:-6px}
-.dr-greet .peek img{position:absolute;left:0;bottom:0;width:100%;transform:translateY(105%);transition:transform .55s cubic-bezier(.3,1.35,.45,1)}
-.dr-greet .peek .dr-greet .msg{max-width:min(250px,calc(100vw - 130px));padding:12px 14px;border-radius:16px 16px 4px 16px;background:var(--dr-panel);color:var(--dr-text);border:1px solid var(--dr-line);box-shadow:var(--dr-shadow);font:500 13.5px/1.45 Inter,system-ui,sans-serif;opacity:0;transform:translateY(10px) scale(.9);transform-origin:100% 100%;transition:opacity .25s .2s,transform .4s cubic-bezier(.3,1.4,.45,1) .2s;pointer-events:auto;position:relative}
-.dr-greet .msg b{display:block;font:700 14px Poppins,Inter,sans-serif;margin-bottom:2px}
-.dr-greet .msg .row{display:flex;gap:8px;margin-top:10px}
-.dr-greet .msg button{border:0;border-radius:10px;padding:8px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer}
-.dr-greet .msg .yes{background:var(--dr-grad);color:#fff}
-.dr-greet .msg .no{background:transparent;color:var(--dr-muted);border:1px solid var(--dr-line)}
-.dr-greet .msg .x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:8px;border:0;background:transparent;color:var(--dr-muted);cursor:pointer;padding:0;font-size:13px}
-.dr-greet.on .peek img{transform:translateY(8%)}
-.dr-greet.on .peek .dr-greet.on .msg{opacity:1;transform:none}
-@media(max-width:520px){.dr-greet{right:10px;bottom:72px}.dr-greet .peek{width:70px;height:70px;border-radius:0 0 35px 35px}}
 
 /* ---------- 6. Command palette ---------- */
 .dr-search-btn i{position:static!important;transform:none!important;opacity:1!important}
@@ -98,7 +82,6 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
 .dr-top .fg{stroke:url(#drTopGrad);stroke-linecap:round;transition:stroke-dashoffset .1s linear}
 .dr-top i{font-size:15px}
 .dr-has-launcher .dr-top{bottom:86px;right:24px;width:44px;height:44px}
-.dr-greeting .dr-top{opacity:0!important;visibility:hidden!important}
 @media(max-width:520px){.dr-top{right:14px;bottom:14px}.dr-has-launcher .dr-top{right:18px;bottom:76px}}
 
 /* ---------- 9. Small helpers ---------- */
@@ -111,6 +94,5 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
 .dr-toast.on{opacity:1;transform:translateX(-50%)}
 @media (prefers-reduced-motion:reduce){
  .dr-pad i,.dr-chat-av .dr-ping{animation:none!important}
- .dr-greet *{transition:none!important}
  }
-@media print{.dr-top,.dr-greet,.dr-overlay,.dr-toast{display:none!important}}
+@media print{.dr-top,.dr-overlay,.dr-toast{display:none!important}}
