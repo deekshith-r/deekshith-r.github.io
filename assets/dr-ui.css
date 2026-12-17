@@ -6,68 +6,24 @@
 html[data-theme="light"]{--dr-panel:#ffffff;--dr-text:#0f1b2d;--dr-muted:#55657d;--dr-line:rgba(15,23,42,.12);--dr-shadow:0 24px 70px rgba(15,23,42,.18)}
 @property --dr-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes dr-spin{to{transform:rotate(360deg)}}
-@keyframes dr-wave{0%{transform:rotate(0)}12%{transform:rotate(18deg)}24%{transform:rotate(-8deg)}36%{transform:rotate(18deg)}48%{transform:rotate(-5deg)}60%{transform:rotate(12deg)}72%,100%{transform:rotate(0)}}
-@keyframes dr-pop-in{0%{opacity:0;transform:translateY(8px) scale(.85)}60%{opacity:1;transform:translateY(-2px) scale(1.03)}100%{opacity:1;transform:none}}
 @keyframes dr-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes dr-nod{0%,100%{transform:none}35%{transform:rotate(-7deg) translateY(1px)}70%{transform:rotate(4deg)}}
 @keyframes dr-ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
-@keyframes dr-sheen{from{transform:translateX(-130%) rotate(20deg)}to{transform:translateX(230%) rotate(20deg)}}
-.dr-hand{display:block;transform-origin:62% 88%;overflow:visible}
-.dr-hand.go,.dr-hi .dr-hand,.dr-greet.on .dr-hand{animation:dr-wave 1.5s ease-in-out 1}
-.dr-svg-defs{position:absolute;width:0;height:0;overflow:hidden}
 
-/* ---------- 1. Navbar avatar: 3D coin that flips to say Hi (same on every site) ---------- */
-.dr-nav-av{position:relative;display:inline-block;flex:none;perspective:420px;background:none!important;box-shadow:none!important;overflow:visible!important;border-radius:50%!important;isolation:isolate}
-.dr-nav-av:before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,var(--dr-c1),var(--dr-c3),transparent 55%,var(--dr-c1));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:dr-spin 5s linear infinite;z-index:-1}
-.dr-coin{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.35,.4,1)}
-.dr-coin:after{content:"";position:absolute;inset:1px;border-radius:50%;background:#1e1b4b;transform:translateZ(-2.5px)}
-.dr-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;z-index:1}
-.dr-front{background:radial-gradient(circle at 35% 30%,#7dd3fc,#6366f1 60%,#4c1d95)}
-.dr-front img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block;border-radius:0!important;background:none!important}
-.dr-back{transform:translateZ(-5px) rotateY(180deg);background:var(--dr-grad);display:flex;align-items:center;justify-content:center;gap:1px;color:#fff;font:800 9.5px/1 Poppins,Inter,sans-serif;letter-spacing:.02em}
-.dr-back .dr-hand{width:58%;height:auto;margin:0 -2px 0 -4px}
-.dr-nav-av.dr-hi .dr-coin{transform:rotateY(180deg)}
-@media (hover:hover){a:hover>.dr-nav-av .dr-coin,a:focus-visible>.dr-nav-av .dr-coin,.dr-nav-av:hover .dr-coin{transform:rotateY(180deg)}a:hover>.dr-nav-av .dr-hand,.dr-nav-av:hover .dr-hand{animation:dr-wave 1.4s ease-in-out .25s 1}}
 
-/* ---------- 2. Pop-out avatar (hero orb and profile card) ---------- */
-.dr-popclip{position:absolute;left:0;right:0;bottom:0;height:150%;pointer-events:none;
- -webkit-mask:linear-gradient(#000 0 0) top/100% 66.7% no-repeat,radial-gradient(circle closest-side,#000 98.5%,transparent 100%) bottom/100% 66.7% no-repeat;
- mask:linear-gradient(#000 0 0) top/100% 66.7% no-repeat,radial-gradient(circle closest-side,#000 98.5%,transparent 100%) bottom/100% 66.7% no-repeat}
-.dr-popclip img{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:1;object-fit:contain;transform-origin:50% 100%;transform:translateY(5%) scale(.95);transition:transform .6s cubic-bezier(.3,1.4,.45,1);will-change:transform}
-.dr-popped .dr-popclip img{transform:translateY(-3%) scale(1.13)}
-.dr-bubble{position:absolute;z-index:6;display:flex;align-items:center;gap:8px;padding:9px 13px 9px 9px;border-radius:16px 16px 16px 4px;background:var(--dr-panel);color:var(--dr-text);border:1px solid var(--dr-line);box-shadow:var(--dr-shadow);font:600 13px/1.35 Inter,system-ui,sans-serif;white-space:nowrap;opacity:0;transform:translateY(8px) scale(.85);transform-origin:0 100%;transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.45,1);pointer-events:none}
-.dr-bubble small{display:block;font-weight:500;color:var(--dr-muted);font-size:11.5px}
-.dr-bubble .dr-hand{width:28px;height:auto;flex:none}
-.dr-popped .dr-bubble{opacity:1;transform:none}
-.dr-caret:after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--dr-c1);animation:dr-blink 1s steps(1) infinite}
-@keyframes dr-blink{50%{opacity:0}}
-
-/* Hero orb on the main page */
-.dr-hero{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);perspective:900px;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.dr-hero-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.dr-orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(186,230,253,.95),rgba(56,189,248,.75) 22%,#4f46e5 58%,#312e81 82%,#1e1b4b);box-shadow:inset -14px -20px 40px rgba(15,23,42,.55),inset 10px 12px 30px rgba(255,255,255,.18),0 30px 80px rgba(79,70,229,.5),0 0 0 1px rgba(255,255,255,.12)}
-.dr-orb:after{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.35),transparent 65%);z-index:-1;filter:blur(6px)}
-.dr-hero .dr-popclip{transform:translateZ(46px)}
-.dr-gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;transform:translateZ(60px);background:radial-gradient(ellipse 45% 28% at 36% 18%,rgba(255,255,255,.35),transparent 70%);mix-blend-mode:screen;opacity:.75}
-.dr-hring{position:absolute;inset:-13%;border-radius:50%;border:1.5px solid rgba(125,211,252,.55);transform:rotateX(74deg) rotateZ(0deg);animation:dr-ring 12s linear infinite;transform-style:preserve-3d;pointer-events:none}
-.dr-hring i{position:absolute;top:50%;left:-5px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#e0f2fe;box-shadow:0 0 14px #38bdf8,0 0 4px #fff}
-.dr-hring.r2{inset:-24%;border-color:rgba(192,132,252,.4);border-style:dashed;animation-duration:20s;animation-direction:reverse;transform:rotateX(68deg) rotateY(18deg)}
-@keyframes dr-ring{from{transform:rotateX(74deg) rotateZ(0deg)}to{transform:rotateX(74deg) rotateZ(360deg)}}
-.dr-hero .dr-bubble{left:58%;top:-6%}
-@media(max-width:600px){.dr-hero .dr-bubble{left:50%;top:auto;bottom:-30%;translate:-50% 0;transform-origin:50% 0}}
-.dr-hero:focus-visible{outline:none}
-.dr-hero:focus-visible .dr-orb{box-shadow:0 0 0 3px #38bdf8,0 30px 80px rgba(79,70,229,.5)}
-
-/* Profile card avatar */
-.dr-card-av{position:relative}
-.dr-card-av>span{position:relative;overflow:visible!important;background:radial-gradient(circle at 35% 28%,#bae6fd,#6366f1 60%,#312e81)!important}
-.dr-card-av .dr-popclip{display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;height:150%!important;overflow:visible!important;border-radius:0!important;background:none!important;font-size:inherit!important}
-.dr-card-av .dr-popclip img{border-radius:0!important;object-fit:contain!important;object-position:50% 100%!important}
-.dr-btext{display:block;text-align:left;font:600 13px/1.35 Inter,system-ui,sans-serif;color:var(--dr-text)}
-.dr-card-av .dr-btext{font-size:13px!important}
-@media(max-width:420px){.dr-card-av .dr-btext small{display:none}.dr-card-av .dr-bubble{left:66%}}
-.dr-card-av .dr-bubble{left:72%;top:-18%}
-.dr-card-av{cursor:pointer}
+/* ---------- 1. 3D avatar (WebGL relief of the whole avatar) ---------- */
+.dr-3d-cv{display:block;z-index:2}
+[data-dr-3d].dr-3d-on>img{opacity:0}
+.dr-stage{position:absolute;left:50%;top:47%;height:80%;aspect-ratio:176/539;transform:translate(-50%,-50%);z-index:3;-webkit-tap-highlight-color:transparent}
+.dr-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:dr-float 5s ease-in-out infinite}
+@keyframes dr-float{50%{transform:translateY(-8px)}}
+.dr-pad{position:absolute;left:50%;top:66%;width:210%;aspect-ratio:1;transform:translateX(-50%) rotateX(76deg);border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.34),rgba(99,102,241,.14) 46%,transparent 68%);z-index:-1;pointer-events:none}
+.dr-pad:before{content:"";position:absolute;inset:15%;border-radius:50%;border:2px solid rgba(125,211,252,.6);box-shadow:0 0 34px rgba(56,189,248,.45),inset 0 0 28px rgba(56,189,248,.3)}
+.dr-pad i{position:absolute;inset:5%;border-radius:50%;border:2px dashed rgba(192,132,252,.5);animation:dr-spin 18s linear infinite}
+.dr-shadow{position:absolute;left:50%;top:95.5%;width:92%;height:6%;border-radius:50%;background:radial-gradient(ellipse,rgba(2,6,23,.7),transparent 70%);transform:translateX(-50%);z-index:-1;pointer-events:none}
+html[data-theme="light"] .dr-shadow{background:radial-gradient(ellipse,rgba(15,23,42,.35),transparent 70%)}
+html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,233,.28),rgba(99,102,241,.12) 46%,transparent 68%)}
+@media(prefers-reduced-motion:reduce){.dr-stage>img{animation:none}}
 
 /* ---------- 3. About: skills orbiting the avatar in 3D ---------- */
 .dr-skill{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:0;padding:8px;border-radius:30px;font:600 12px/1 Inter,system-ui,sans-serif;color:var(--dr-text);background:color-mix(in srgb,var(--dr-panel) 82%,transparent);border:1px solid var(--dr-line);box-shadow:0 8px 22px rgba(2,6,23,.35);white-space:nowrap;will-change:transform,opacity;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:auto;transition:border-color .25s,box-shadow .25s}
@@ -76,25 +32,16 @@ html[data-theme="light"]{--dr-panel:#ffffff;--dr-text:#0f1b2d;--dr-muted:#55657d
 .dr-skill.on .lb,.dr-skill:hover .lb{max-width:160px;opacity:1;margin-left:7px}
 .dr-skill.on{border-color:rgba(56,189,248,.6);box-shadow:0 0 0 3px rgba(56,189,248,.14),0 10px 26px rgba(2,6,23,.4)}
 .dr-skill:hover{border-color:var(--dr-c1);box-shadow:0 0 0 3px rgba(56,189,248,.18),0 8px 22px rgba(2,6,23,.35)}
-.dr-scan{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none;z-index:2}
-.dr-scan:before{content:"";position:absolute;top:-20%;left:0;width:45%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transform:translateX(-130%) rotate(20deg)}
-.dr-sweep .dr-scan:before{animation:dr-sheen 1.1s cubic-bezier(.4,0,.2,1) 1}
-
-/* ---------- 4. Chat avatars: talk while typing, nod on reply, wave on hover ---------- */
+/* ---------- 4. Chat avatars: gentle bob while typing, nod when a reply arrives ---------- */
 .dr-chat-av{position:relative}
 .dr-chat-av.dr-talking{animation:dr-bob .6s ease-in-out infinite}
 .dr-chat-av.dr-nod{animation:dr-nod .6s ease-in-out 1}
-.dr-chat-av .dr-mini-hand{position:absolute;right:-12px;top:-10px;width:20px;opacity:0;transform:scale(.6);transition:.25s;pointer-events:none;z-index:3}
-.dr-chat-av:hover .dr-mini-hand,.dr-chat-av.dr-hi .dr-mini-hand{opacity:1;transform:none}
-.dr-chat-av:hover .dr-mini-hand .dr-hand,.dr-chat-av.dr-hi .dr-mini-hand .dr-hand{animation:dr-wave 1.4s ease-in-out 1}
-.dr-chat-av .dr-ping{position:absolute;inset:0;border-radius:50%;border:2px solid #34d399;animation:dr-ping 2.2s ease-out infinite;pointer-events:none}
 
 /* ---------- 5. Launcher greeting: the avatar peeks up and says Hi ---------- */
 .dr-greet{position:fixed;right:18px;bottom:84px;z-index:9989;display:flex;align-items:flex-end;gap:0;pointer-events:none}
 .dr-greet .peek{position:relative;width:86px;height:86px;flex:none;overflow:hidden;border-radius:0 0 43px 43px;margin-right:-6px}
 .dr-greet .peek img{position:absolute;left:0;bottom:0;width:100%;transform:translateY(105%);transition:transform .55s cubic-bezier(.3,1.35,.45,1)}
-.dr-greet .peek .dr-hand{position:absolute;right:2px;top:6px;width:26px;opacity:0;transition:opacity .2s .45s}
-.dr-greet .msg{max-width:min(250px,calc(100vw - 130px));padding:12px 14px;border-radius:16px 16px 4px 16px;background:var(--dr-panel);color:var(--dr-text);border:1px solid var(--dr-line);box-shadow:var(--dr-shadow);font:500 13.5px/1.45 Inter,system-ui,sans-serif;opacity:0;transform:translateY(10px) scale(.9);transform-origin:100% 100%;transition:opacity .25s .2s,transform .4s cubic-bezier(.3,1.4,.45,1) .2s;pointer-events:auto;position:relative}
+.dr-greet .peek .dr-greet .msg{max-width:min(250px,calc(100vw - 130px));padding:12px 14px;border-radius:16px 16px 4px 16px;background:var(--dr-panel);color:var(--dr-text);border:1px solid var(--dr-line);box-shadow:var(--dr-shadow);font:500 13.5px/1.45 Inter,system-ui,sans-serif;opacity:0;transform:translateY(10px) scale(.9);transform-origin:100% 100%;transition:opacity .25s .2s,transform .4s cubic-bezier(.3,1.4,.45,1) .2s;pointer-events:auto;position:relative}
 .dr-greet .msg b{display:block;font:700 14px Poppins,Inter,sans-serif;margin-bottom:2px}
 .dr-greet .msg .row{display:flex;gap:8px;margin-top:10px}
 .dr-greet .msg button{border:0;border-radius:10px;padding:8px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer}
@@ -102,8 +49,7 @@ html[data-theme="light"]{--dr-panel:#ffffff;--dr-text:#0f1b2d;--dr-muted:#55657d
 .dr-greet .msg .no{background:transparent;color:var(--dr-muted);border:1px solid var(--dr-line)}
 .dr-greet .msg .x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:8px;border:0;background:transparent;color:var(--dr-muted);cursor:pointer;padding:0;font-size:13px}
 .dr-greet.on .peek img{transform:translateY(8%)}
-.dr-greet.on .peek .dr-hand{opacity:1}
-.dr-greet.on .msg{opacity:1;transform:none}
+.dr-greet.on .peek .dr-greet.on .msg{opacity:1;transform:none}
 @media(max-width:520px){.dr-greet{right:10px;bottom:72px}.dr-greet .peek{width:70px;height:70px;border-radius:0 0 35px 35px}}
 
 /* ---------- 6. Command palette ---------- */
@@ -164,8 +110,7 @@ html[data-theme="light"]{--dr-panel:#ffffff;--dr-text:#0f1b2d;--dr-muted:#55657d
 .dr-toast{position:fixed;left:50%;bottom:26px;z-index:10001;transform:translateX(-50%) translateY(20px);opacity:0;padding:10px 16px;border-radius:12px;background:var(--dr-text);color:var(--dr-panel);font:600 13.5px Inter,sans-serif;transition:.3s;pointer-events:none;max-width:calc(100vw - 30px)}
 .dr-toast.on{opacity:1;transform:translateX(-50%)}
 @media (prefers-reduced-motion:reduce){
- .dr-nav-av:before,.dr-hring,.dr-chat-av .dr-ping{animation:none!important}
- .dr-coin,.dr-popclip img,.dr-bubble,.dr-greet *,.dr-hero-tilt{transition:none!important}
- .dr-hand{animation:none!important}
-}
+ .dr-pad i,.dr-chat-av .dr-ping{animation:none!important}
+ .dr-greet *{transition:none!important}
+ }
 @media print{.dr-top,.dr-greet,.dr-overlay,.dr-toast{display:none!important}}
