@@ -507,16 +507,34 @@
     makeCube(box.firstChild, { drag: drag, size: drag ? .185 : site === 'main' ? .2 : .155 });
   }
 
-  /* ---------- 12. Certificate viewer: shows the certificate on the page; the link still works without it ---------- */
+  /* ---------- 12. Certificate viewer: a protected, watermarked preview on the page ----------
+     A web page cannot fully block screenshots. This deters copying: no link or image element to save, no right-click,
+     drag, print or save, and the preview hides when the window loses focus or a capture key is pressed. */
   function certificates() {
+    if (!doc.querySelector('[data-cert]')) return;
+    function box() { return doc.querySelector('.dr-cert'); }
+    function hide(on) { var b = box(); if (b) b.classList.toggle('hid', on); }
     doc.addEventListener('click', function (e) {
-      var a = e.target.closest('a[data-cert]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      var t = a.querySelector('b').textContent, by = a.querySelector('b + span').textContent, u = a.getAttribute('href');
-      openOverlay('<div class="dr-modal dr-cert" role="dialog" aria-modal="true" aria-label="' + esc(t) + '"><div class="hd"><div><b>' + esc(t) + '</b><small>' + esc(by) + '</small></div><button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="pic"><img src="' + esc(u) + '" alt="Certificate: ' + esc(t) + ', ' + esc(by) + '"></div></div>', function (o) {
-        var x = o.querySelector('.x'); x.addEventListener('click', function () { closeOverlay(); a.focus(); }); x.focus();
+      var a = e.target.closest('[data-cert]'); if (!a) return;
+      var t = a.querySelector('b').textContent, by = a.querySelector('b + span').textContent;
+      openOverlay('<div class="dr-modal dr-cert" role="dialog" aria-modal="true" aria-label="' + esc(t) + '"><div class="hd"><div><b>' + esc(t) + '</b><small>' + esc(by) + '</small></div><button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="pic"><canvas role="img" aria-label="Certificate: ' + esc(t) + ', ' + esc(by) + '"></canvas><button type="button" class="cover">Preview hidden. Select to show it again.</button></div><div class="nt">Preview only. Please do not copy or share.</div></div>', function (o) {
+        var x = o.querySelector('.x'), cv = o.querySelector('canvas'), im = new Image();
+        x.addEventListener('click', function () { closeOverlay(); a.focus(); }); x.focus();
+        o.querySelector('.cover').addEventListener('click', function () { hide(false); });
+        im.onload = function () { cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.getContext('2d').drawImage(im, 0, 0); };
+        im.onerror = function () { o.querySelector('.nt').textContent = 'The preview could not load. Please check your connection and try again.'; };
+        im.src = '/images/certs/' + a.getAttribute('data-cert') + '-preview.webp';
       });
     });
+    ['contextmenu', 'dragstart', 'copy', 'selectstart'].forEach(function (n) { doc.addEventListener(n, function (e) { if (box()) e.preventDefault(); }); });
+    addEventListener('blur', function () { hide(true); });
+    doc.addEventListener('visibilitychange', function () { if (doc.hidden) hide(true); });
+    doc.addEventListener('keydown', function (e) {
+      if (!box()) return; var k = (e.key || '').toLowerCase();
+      if (k === 'printscreen' || k === 'meta' || k === 'os') hide(true);
+      if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p' || k === 'c')) { e.preventDefault(); e.stopPropagation(); hide(true); }
+    }, true);
+    doc.addEventListener('keyup', function (e) { if (box() && (e.key || '').toLowerCase() === 'printscreen') { hide(true); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(function () {}); } }, true);
   }
 
   /* ---------- 13. Hero layers: text, tags and avatar sit at different depths and shift with the pointer ---------- */

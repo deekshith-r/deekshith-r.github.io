@@ -143,7 +143,11 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
 }
 
 /* ---------- 13. Certificate viewer ---------- */
-.dr-modal.dr-cert{width:min(980px,100%);max-height:88vh}
-.dr-overlay:has(.dr-cert){padding-top:5vh}
-.dr-cert .pic{padding:14px;overflow:auto;text-align:center}
-.dr-cert img{display:inline-block;max-width:100%;max-height:calc(88vh - 120px);width:auto;height:auto;border-radius:10px}
+.dr-modal.dr-cert{width:min(980px,100%);max-height:90vh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dr-overlay:has(.dr-cert){padding-top:4vh}
+.dr-cert .pic{position:relative;padding:14px 14px 6px;text-align:center;overflow:hidden}
+.dr-cert canvas{display:inline-block;max-width:100%;max-height:calc(90vh - 150px);border-radius:10px;transition:filter .12s}
+.dr-cert .cover{position:absolute;inset:0;display:none;place-items:center;width:100%;border:0;background:var(--dr-panel);color:var(--dr-text);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.dr-cert.hid .cover{display:grid}.dr-cert.hid canvas{visibility:hidden}
+.dr-cert .nt{padding:0 18px 14px;text-align:center;font-size:12.5px;color:var(--dr-muted)}
+@media print{.dr-cert{display:none!important}}
