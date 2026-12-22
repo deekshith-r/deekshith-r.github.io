@@ -447,6 +447,8 @@
     add('Papers', 'Stock Price Forecasting with LSTM', 'IEEE ICHORA 2024 conference paper', P + '/publications/ieee-hora-2024/', 'fa-file-lines', 'ieee ichora stock lstm paper conference sentiment');
     add('Actions', 'Send me a message', 'Opens the chat', '', 'fa-comments', 'message chat contact talk', 'chat');
     add('Actions', 'Take the guided tour', 'My avatar shows you around', P + '/?tour=1', 'fa-circle-play', 'tour avatar guide voice talk');
+    add('Stories', 'VisionRouteX', '3D story, about a minute', P + '/stories/visionroutex/', 'fa-film', '3d story film animation voice visionroutex');
+    add('Stories', 'All 3D stories', 'My projects, one minute each', P + '/stories/', 'fa-film', '3d stories films projects');
     add('Papers', 'The drone paper as a 3D story', 'One minute, scroll to fly', P + '/publications/ijert-2026/story/', 'fa-helicopter', 'drone story 3d ijert coconut animation');
     add('Actions', 'Switch light or dark theme', 'Shortcut: T', '', 'fa-circle-half-stroke', 'theme dark light mode', 'theme');
     add('Actions', 'Cite the IJERT 2026 paper', 'APA, BibTeX or plain text', '', 'fa-quote-left', 'cite citation bibtex apa ijert drone', 'cite:ijert');
