@@ -66,6 +66,6 @@
     A.run(function (p, t, dt) {
       A.view(p, t); var a = Math.max(0, Math.min(8, Math.floor(p + 1e-4))), f = p - a, A1 = PART[a], B1 = PART[a + 1]; lm.uniforms.a.value = get(A1); lm.uniforms.b.value = get(B1); lm.uniforms.m.value = A1 === B1 ? 0 : ss(.32, .68, f); if (next < PIC.length && dt > 0 && (A.n = (A.n || 0) + 1) % 25 === 0) { var nt = get(next++); A.R.initTexture(nt); }
       rt.offset.x = t * .012; rt2.offset.x = -t * .012; sets.forEach(function (q) { var k = ss(q.a + .02, q.a + .42, p) * (1 - ss(q.b - .30, q.b - .02, p)); if (q.a < 0) k = 1 - ss(q.b - .3, q.b, p); if (q.b === 8.5 || q.a > 8) k = ss(q.a + .02, q.a + .42, p) * (1 - ss(8.4, 8.7, p)); q.g.visible = k > .004; if (q.g.visible) { q.f(k, t, p); q.g.position.y = (k - 1) * .05; } });
-    });
+    }, PIC.map(function (q, n) { return function () { A.R.initTexture(get(n)); }; }));
   }).catch(function (e) { if (window.console) console.warn(e); });
 })();

@@ -53,7 +53,7 @@
       PTS.visible = LN.visible = lm > .01; if (PTS.visible) { X.fig.pts.forEach(function (q, n) { var k = ss(n / 68 * .6, n / 68 * .6 + .3, lm); O.position.set(q[0], q[1], q[2] + .004); O.rotation.set(0, 0, 0); O.scale.setScalar(k * (1 + .12 * Math.sin(t * 3 + n)) + 1e-4); O.updateMatrix(); PTS.setMatrixAt(n, O.matrix); }); PTS.instanceMatrix.needsUpdate = true; LN.material.opacity = ss(.5, 1, lm) * .75; }
       RG[0].visible = e1 > .01; RG[1].visible = e2 > .01; if (e1 > .01) ring(RG[0], EMB, mix(HY + .02, HY + .30, e2), .56, e1, t); if (e2 > .01) ring(RG[1], LIVE, HY - .20, .56, e2, t);
       if (kn > .3) FC.forEach(function (q, n) { A.tag(n, q[0], q[1] + .27, q[2], n === STR ? 'Unknown' : NAMES[n], n === STR ? NEW : OK, kn); }); else if (fnd > .5 && p < 3.5) { A.untag(1); A.tag(0, FC[1][0], FC[1][1] + .27, FC[1][2], 'face', NEW, 0); } else if (e2 > .3) { A.untag(2); A.tag(0, HX, HY + .60, HZ + .56, 'registered face', '#fff', e2); A.tag(1, HX, HY - .30, HZ + .56, 'live face: distance 0.31', OK, e2); } else if (e1 > .4) { A.untag(1); A.tag(0, HX, HY + .47, HZ + .1, '128 numbers', '#fff', e1); } else if (lm > .4) { A.untag(1); A.tag(0, HX, HY + .46, HZ + .3, Math.round(68 * ss(0, .95, lm)) + ' points', OK, lm); } else A.untag(0);
-    });
+    }, PIC.map(function (q, n) { return function () { A.R.initTexture(get(n)); }; }));
     function asp() { return A.w / A.h; }
   }).catch(function (e) { if (window.console) console.warn(e); });
 })();
