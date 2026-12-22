@@ -98,35 +98,6 @@
     }).catch(function (e) { el.classList.add('still'); if (window.console) console.warn('desk', e); });
   }
 
-  /* ---------- the skills as a real object: glazed balls on steel rods, on a wooden stand ---------- */
-  var KIND = [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 2, 2, 1, 3, 2, 2], GLAZE = [0x1d4fb8, 0x0f7d5c, 0xd08a1e, 0xa8233a];
-  function balls(host, P, L) {
-    return image('desk/mirror.webp').then(function (im) {
-      var cv = doc.createElement('canvas'), R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }), S = new T.Scene(), C = new T.PerspectiveCamera(27, 1, .5, 40), W = 0, H = 0, light = function () { return html.getAttribute('data-theme') === 'light'; }; cv.className = 'sk-cv'; cv.setAttribute('aria-hidden', 'true');
-      R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; S.environment = room(R, im);
-      var sun = new T.DirectionalLight(0xffe2bd, 2.6), sh = sun.shadow; sun.position.set(-3.4, 5.2, 3.6); sun.castShadow = true; sh.mapSize.set(2048, 2048); sh.camera.left = -2.2; sh.camera.right = 2.2; sh.camera.top = 2.2; sh.camera.bottom = -2.2; sh.camera.near = 2; sh.camera.far = 12; sh.radius = 9; sh.bias = -.0006; sh.normalBias = .012; S.add(sun);
-      var FL = -1.36, rx = 1.22, ry = .92, root = new T.Group(); S.add(root); root.position.y = .06; var Q = P.map(function (p) { return new T.Vector3(p[0] * rx, p[1] * ry, p[2] * rx); });
-      var steel = new T.MeshStandardMaterial({ color: 0xc4c9d0, metalness: 1, roughness: .24 }), brass = new T.MeshStandardMaterial({ color: 0xd9a441, metalness: 1, roughness: .2 }), up = new T.Vector3(0, 1, 0), d = new T.Vector3(), M4 = new T.Matrix4(), qt = new T.Quaternion(), sc = new T.Vector3();
-      function rod(mesh, i, a, b, r) { d.subVectors(b, a); var l = d.length(); qt.setFromUnitVectors(up, d.normalize()); sc.set(r, l, r); M4.compose(a.clone().add(b).multiplyScalar(.5), qt, sc); mesh.setMatrixAt(i, M4); }
-      var cy = new T.CylinderGeometry(1, 1, 1, 14, 1, true), Z = new T.Vector3(), sp = new T.InstancedMesh(cy, steel, P.length), ln = new T.InstancedMesh(cy, steel, L.length), hi = new T.InstancedMesh(cy, brass, L.length); Q.forEach(function (q, i) { rod(sp, i, Z, q, .0085); }); L.forEach(function (l, i) { rod(ln, i, Q[l[0]], Q[l[1]], l[2] > 1 ? .0055 : .0036); }); [sp, ln, hi].forEach(function (m) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; root.add(m); });
-      var sg = new T.SphereGeometry(1, 56, 40), B = Q.map(function (q, i) { var m = new T.Mesh(sg, new T.MeshPhysicalMaterial({ color: GLAZE[KIND[i]], roughness: .42, metalness: 0, clearcoat: 1, clearcoatRoughness: .035 })); m.position.copy(q); m.castShadow = m.receiveShadow = true; m.userData = { r: .112, v: 0, c: new T.Color(GLAZE[KIND[i]]) }; m.scale.setScalar(.112); root.add(m); return m; }), hub = new T.Mesh(sg, steel); hub.scale.setScalar(.066); hub.castShadow = true; root.add(hub);
-      /* the stand: turned walnut, a brass ring and a steel post */
-      function wood() { var c = doc.createElement('canvas'); c.width = 512; c.height = 256; var x = c.getContext('2d'), i; x.fillStyle = '#5b3620'; x.fillRect(0, 0, 512, 256); for (i = 0; i < 260; i++) { x.strokeStyle = 'rgba(' + (i % 3 ? '30,15,7' : '150,98,58') + ',' + (.05 + Math.random() * .13) + ')'; x.lineWidth = .6 + Math.random() * 2.4; var y = Math.random() * 256; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(170, y + Math.random() * 14 - 7, 340, y + Math.random() * 14 - 7, 512, y); x.stroke(); } var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }
-      var pf = [[0, .112], [.30, .110], [.355, .100], [.385, .080], [.40, .056], [.425, .046], [.445, .030], [.448, .012], [.44, 0]].map(function (p) { return new T.Vector2(p[0], p[1]); }).reverse(), base = new T.Mesh(new T.LatheGeometry(pf, 96), new T.MeshPhysicalMaterial({ map: wood(), roughness: .5, clearcoat: .6, clearcoatRoughness: .22 })); base.position.y = FL; base.castShadow = base.receiveShadow = true; S.add(base);
-      var ps = new T.Mesh(cy, steel); ps.scale.set(.021, .06 - FL - .1, .021); ps.position.y = (FL + .1 + .06) / 2; ps.castShadow = true; S.add(ps); var rg = new T.Mesh(new T.TorusGeometry(.036, .014, 16, 40), brass); rg.rotation.x = PI / 2; rg.position.y = FL + .118; rg.castShadow = true; S.add(rg);
-      var fl = new T.Mesh(new T.PlaneGeometry(9, 9), new T.ShadowMaterial({ color: 0x05070d, opacity: .5 })); fl.rotation.x = -PI / 2; fl.position.y = FL; fl.receiveShadow = true; S.add(fl); var gc = doc.createElement('canvas'); gc.width = gc.height = 256; var g2 = gc.getContext('2d'), gg = g2.createRadialGradient(128, 128, 0, 128, 128, 128); gg.addColorStop(0, 'rgba(255,236,208,.36)'); gg.addColorStop(.5, 'rgba(210,214,228,.13)'); gg.addColorStop(1, 'rgba(200,210,230,0)'); g2.fillStyle = gg; g2.fillRect(0, 0, 256, 256); var pool = new T.Mesh(new T.PlaneGeometry(5.2, 5.2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(gc), transparent: true, depthWrite: false, toneMapped: false })); pool.rotation.x = -PI / 2; pool.position.y = FL - .004; pool.renderOrder = -1; S.add(pool);
-      var gold = new T.Color(0xe0a93f), V = new T.Vector3(), was = -1, zero = new T.Matrix4().makeScale(0, 0, 0), api = { cv: cv, busy: false };
-      api.size = function (w, h) { W = w; H = h; R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); var tn = Math.tan(27 * PI / 360); api.d = Math.max(1.52 / tn, 1.52 / (tn * C.aspect)) + .75; };
-      api.draw = function (yaw, pit, sel, dt) {
-        var e = Math.max(-.06, Math.min(.8, .16 + pit * .8)), k = dt ? Math.min(1, dt * 7) : 1; root.rotation.y = yaw; base.rotation.y = 0; C.position.set(0, -.10 + Math.sin(e) * api.d, Math.cos(e) * api.d); C.lookAt(0, -.13, 0); fl.material.opacity = light() ? .24 : .46; pool.visible = !light();
-        if (sel !== was) { L.forEach(function (l, i) { var on = l[0] === sel || l[1] === sel; if (on) rod(hi, i, Q[l[0]], Q[l[1]], .0125); else hi.setMatrixAt(i, zero); }); hi.instanceMatrix.needsUpdate = true; was = sel; }
-        api.busy = false; B.forEach(function (b, i) { var u = b.userData, to = i === sel ? 1 : 0; u.v += (to - u.v) * k; if (Math.abs(to - u.v) > .01) api.busy = true; else u.v = to; b.scale.setScalar(u.r * (1 + .32 * u.v)); b.material.color.copy(u.c).lerp(gold, u.v); b.material.metalness = u.v; b.material.roughness = .42 - .24 * u.v; }); R.render(S, C);
-        return B.map(function (b) { V.copy(b.position); root.localToWorld(V); var z = V.distanceTo(C.position), px = b.scale.x / (z * Math.tan(27 * PI / 360)) * H / 2; V.project(C); return [(V.x + 1) / 2 * W, (1 - V.y) / 2 * H, Math.max(-1, Math.min(1, (api.d - z) / rx)), 1, px]; });
-      };
-      api.info = function () { return R.info.render; }; return api;
-    });
-  }
-
   /* ---------- the journey on a carved relief map ---------- */
   var STOPS = [
     { k: 'chitradurga', n: 'Chitradurga', w: 'Up to 2020', t: 'Where it started', c: 0x38bdf8, l: [['school', 'Schooling', 'Sri Parshwanatha Education Society and National Public School'], ['book', 'Pre-University (PCMC), 2018 to 2020', 'Mahesh PU College']] },
@@ -168,5 +139,5 @@
     }).catch(function (e) { el.classList.add('still'); if (window.console) console.warn('map', e); });
   }
 
-  window.DRWorld = window.DRWorld || {}; Object.assign(window.DRWorld, { desk: desk, balls: balls, map: map });
+  window.DRWorld = window.DRWorld || {}; Object.assign(window.DRWorld, { desk: desk, map: map });
 })();

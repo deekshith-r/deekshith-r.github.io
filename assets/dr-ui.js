@@ -434,7 +434,7 @@
     add('Pages', 'About me', 'Background and education', P + '/#about', 'fa-user', 'about bio education degree');
     add('Pages', 'Research and publications', 'Papers and research focus', P + '/#research', 'fa-flask', 'research papers publications');
     add('Pages', 'Teaching', 'Courses I teach', P + '/#teaching', 'fa-chalkboard-user', 'teaching courses subjects');
-    add('Pages', 'Skills map', 'Every skill with the work behind it', P + '/#skills', 'fa-diagram-project', 'skills map proof edge ai deep learning');
+    add('Pages', 'Skills', 'Every skill with the work behind it', P + '/#skills', 'fa-layer-group', 'skills map edge ai deep learning');
     add('Pages', 'My 3D desk', 'Pick an object to open a section', P + '/#desk', 'fa-laptop', 'desk 3d menu explore');
     add('Pages', 'Leadership and service', 'Coordinator roles and volunteering', P + '/#leadership', 'fa-people-group', 'leadership volunteering coordinator service ignitron');
     add('Pages', 'Journey', 'Experience and education timeline', P + '/#journey', 'fa-route', 'journey experience education timeline internship');
