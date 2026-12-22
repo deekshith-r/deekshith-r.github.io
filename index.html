@@ -256,6 +256,9 @@ html[data-theme="light"] .spot{background:radial-gradient(520px circle at var(--
 .pubs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:26px}.pub,.pub-in>*{min-width:0}.pub a,.pub .meta{overflow-wrap:anywhere}
 .pub .badge2{display:inline-flex;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:20px;background:rgba(192,132,252,.14);color:var(--violet);border:1px solid rgba(192,132,252,.35);margin-right:8px;vertical-align:1px}
 .pub-badge.ieee{background:linear-gradient(160deg,#dbeafe,#93c5fd)}
+.pub-badge.ijrpr{background:linear-gradient(160deg,#ede9fe,#a5b4fc)}
+.pub .badge2.ok{background:rgba(52,211,153,.14);color:#34d399;border-color:rgba(52,211,153,.4)}html[data-theme="light"] .pub .badge2.ok{color:#047857}
+#echo-paper{scroll-margin-top:96px}
 .card .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:10px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(99,102,241,.25);transition:transform .25s}
 .card .go:hover{transform:translateY(-2px)}
 /* certifications */
@@ -455,7 +458,7 @@ html[data-theme="light"] .chat{background:#fff}
    <div class="about-text">
     <div class="head reveal" style="margin-bottom:24px"><span class="kicker">About</span><h2>Teaching from first principles, researching at the <span class="grad-text">edge</span>.</h2></div>
     <p class="reveal">I am an Assistant Professor in the Department of Information Science and Engineering at GM University, Davanagere. I hold an M.Tech in Data Engineering from GM University and a B.E. in Artificial Intelligence and Machine Learning from Alva's Institute of Engineering and Technology.</p>
-    <p class="reveal">My research applies lightweight deep learning and sensor fusion to real-time crop health monitoring on agricultural drones, published in IJERT (2026). Earlier, I co-authored an IEEE ICHORA 2024 conference paper on stock price forecasting with LSTM, linear regression and sentiment analysis. In the classroom, I build every topic from the basics up, with outcome-based course design and project-based learning.</p>
+    <p class="reveal">My research applies lightweight deep learning and sensor fusion to real-time crop health monitoring on agricultural drones, published in IJERT (2026). Earlier, I co-authored an IEEE ICHORA 2024 conference paper on stock price forecasting with LSTM, linear regression and sentiment analysis. My latest paper, on the ECHO AI companion, has been accepted by IJRPR. In the classroom, I build every topic from the basics up, with outcome-based course design and project-based learning.</p>
     <div class="facts">
      <div class="fact reveal"><i class="fa-solid fa-building-columns"></i>Department of ISE, GM University</div>
      <div class="fact reveal" style="--d:.05s"><i class="fa-solid fa-graduation-cap"></i>M.Tech, Data Engineering (Outstanding)</div>
@@ -471,8 +474,22 @@ html[data-theme="light"] .chat{background:#fff}
 
 <section id="research" class="alt">
  <div class="wrap">
-  <div class="head reveal"><span class="kicker">Research</span><h2>Publications and <span class="grad-text">research</span></h2><p>Onboard inference, LiDAR-camera sensor fusion and real-time crop health assessment on UAVs, plus earlier work on financial time-series forecasting.</p></div>
+  <div class="head reveal"><span class="kicker">Research</span><h2>Publications and <span class="grad-text">research</span></h2><p>Onboard inference, LiDAR-camera sensor fusion and real-time crop health assessment on UAVs, a conversational AI companion, and earlier work on financial time-series forecasting.</p></div>
   <div class="pubs">
+  <div class="pub reveal" id="echo-paper">
+   <div class="pub-in" data-tilt="4">
+    <div class="pub-badge ijrpr" aria-hidden="true"><b>IJRPR</b><div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><small>Accepted<br>2026</small></div>
+    <div>
+     <div class="meta"><span class="badge2">Journal</span><span class="badge2 ok">Accepted</span>IJRPR &nbsp;|&nbsp; Awaiting publication</div>
+     <h3>ECHO: A AI Companion for Text, Voice, and Video-Based Interaction</h3>
+     <div class="auth">International Journal of Research Publication and Reviews, ISSN 2582-7421</div>
+     <div class="acts">
+      <a href="#student-projects"><i class="fa-solid fa-user-graduate"></i> See the student project</a>
+      <a href="https://ijrpr.com/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> IJRPR website</a>
+     </div>
+    </div>
+   </div>
+  </div>
   <div class="pub reveal">
    <div class="pub-in" data-tilt="4">
     <div class="pub-badge" aria-hidden="true"><b>IJERT</b><div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><small>Vol. 15, Issue 11<br>Nov 2026</small></div>
@@ -548,12 +565,12 @@ html[data-theme="light"] .chat{background:#fff}
  <div class="wrap">
   <div class="head reveal"><span class="kicker">Mentoring</span><h2>Student projects I <span class="grad-text">guided</span></h2><p>Project-based learning and final-year projects by Information Science and Engineering students.</p></div>
   <div class="grid3">
-   <article class="card reveal" data-tilt="8" style="--d:0.0s"><div class="icon"><i class="fa-solid fa-link"></i></div><div class="meta">5th Semester &nbsp;|&nbsp; 2023 batch</div><h3>Smart Blockchain-based Academic Repository</h3><p>A secure and transparent repository that uses blockchain to store and manage academic reports.</p></article>
-   <article class="card reveal" data-tilt="8" style="--d:0.1s"><div class="icon"><i class="fa-solid fa-user-clock"></i></div><div class="meta">5th Semester &nbsp;|&nbsp; 2023 batch</div><h3>Smart Attendance Tracking System with Attention Monitoring</h3><p>Records attendance and monitors student attention during class.</p></article>
-   <article class="card reveal" data-tilt="8" style="--d:0.2s"><div class="icon"><i class="fa-solid fa-user-shield"></i></div><div class="meta">4th Semester &nbsp;|&nbsp; 2024 batch</div><h3>AI Attendance System with Anti-Spoofing</h3><p>Attendance with AI, plus anti-spoofing checks so that a photo or video cannot stand in for a real person.</p></article>
-   <article class="card reveal" data-tilt="8" style="--d:0.0s"><div class="icon"><i class="fa-solid fa-robot"></i></div><div class="meta">4th Semester &nbsp;|&nbsp; 2024 batch</div><h3>Machine Learning-Based Assistant System</h3><p>An assistant system built with machine learning.</p></article>
-   <article class="card reveal" data-tilt="8" style="--d:0.1s"><div class="icon"><i class="fa-solid fa-lightbulb"></i></div><div class="meta">3rd Semester &nbsp;|&nbsp; 2024 batch</div><h3>IoT-based Smart Street Lighting System</h3><p>Connected street lighting built on the Internet of Things.</p></article>
-   <article class="card reveal" data-tilt="8" style="--d:0.2s"><div class="icon"><i class="fa-solid fa-graduation-cap"></i></div><div class="meta">7th Semester &nbsp;|&nbsp; 2023 batch</div><h3>Final-Year Major Project</h3><p>Guide for a final-year team through the phases of its major project in 2026-27.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:0.0s"><div class="icon"><i class="fa-solid fa-microphone-lines"></i></div><div class="meta">7th Semester &nbsp;|&nbsp; 2023 batch</div><h3>ECHO: AI Companion for Text, Voice and Video-Based Interaction</h3><p>Final-year major project, 2026-27. An AI companion that people can interact with by text, voice or video. The paper on this work has been accepted by IJRPR.</p><a class="go" href="#echo-paper">See the paper <i class="fa-solid fa-arrow-right"></i></a></article>
+   <article class="card reveal" data-tilt="8" style="--d:0.1s"><div class="icon"><i class="fa-solid fa-link"></i></div><div class="meta">5th Semester &nbsp;|&nbsp; 2023 batch</div><h3>Smart Blockchain-based Academic Repository</h3><p>A secure and transparent repository that uses blockchain to store and manage academic reports.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:0.2s"><div class="icon"><i class="fa-solid fa-user-clock"></i></div><div class="meta">5th Semester &nbsp;|&nbsp; 2023 batch</div><h3>Smart Attendance Tracking System with Attention Monitoring</h3><p>Records attendance and monitors student attention during class.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:0.0s"><div class="icon"><i class="fa-solid fa-user-shield"></i></div><div class="meta">4th Semester &nbsp;|&nbsp; 2024 batch</div><h3>AI Attendance System with Anti-Spoofing</h3><p>Attendance with AI, plus anti-spoofing checks so that a photo or video cannot stand in for a real person.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:0.1s"><div class="icon"><i class="fa-solid fa-robot"></i></div><div class="meta">4th Semester &nbsp;|&nbsp; 2024 batch</div><h3>Machine Learning-Based Assistant System</h3><p>An assistant system built with machine learning.</p></article>
+   <article class="card reveal" data-tilt="8" style="--d:0.2s"><div class="icon"><i class="fa-solid fa-lightbulb"></i></div><div class="meta">3rd Semester &nbsp;|&nbsp; 2024 batch</div><h3>IoT-based Smart Street Lighting System</h3><p>Connected street lighting built on the Internet of Things.</p></article>
   </div>
  </div>
 </section>
@@ -571,7 +588,7 @@ html[data-theme="light"] .chat{background:#fff}
   </div>
   <div class="grid2" style="margin-top:22px">
    <article class="card reveal" data-tilt="6"><div class="icon"><i class="fa-solid fa-award"></i></div><div class="meta">AICTE ATAL Academy &nbsp;|&nbsp; December 8 to 13, 2025</div><h3>Faculty Development Programme</h3><p>Empowering Educators: A Deep Dive into Artificial Intelligence for Teaching, Research &amp; Innovation, at Vidya Vikas Institute of Engineering &amp; Technology.</p></article>
-   <article class="card reveal" data-tilt="6" style="--d:.1s"><div class="icon"><i class="fa-solid fa-file-lines"></i></div><div class="meta">IJERT 2026 &nbsp;|&nbsp; IEEE ICHORA 2024</div><h3>Publications</h3><p>A journal paper on Edge AI for agricultural drones and an IEEE conference paper on LSTM-based stock price forecasting.</p></article>
+   <article class="card reveal" data-tilt="6" style="--d:.1s"><div class="icon"><i class="fa-solid fa-file-lines"></i></div><div class="meta">IJERT 2026 &nbsp;|&nbsp; IEEE ICHORA 2024 &nbsp;|&nbsp; IJRPR (accepted)</div><h3>Publications</h3><p>A journal paper on Edge AI for agricultural drones, an IEEE conference paper on LSTM-based stock price forecasting, and a paper on the ECHO AI companion accepted by IJRPR.</p></article>
    <article class="card reveal" data-tilt="6"><div class="icon"><i class="fa-solid fa-id-badge"></i></div><div class="meta">Membership &nbsp;|&nbsp; Since April 2023</div><h3>Member, IAENG</h3><p>Member of the International Association of Engineers (IAENG), an international association for engineers and computer scientists that supports research through its journals and conferences.</p></article>
    <article class="card reveal" data-tilt="6" style="--d:.1s"><div class="icon"><i class="fa-solid fa-people-roof"></i></div><div class="meta">Volunteering &nbsp;|&nbsp; 2022 to 2024</div><h3>Secretary, AI&sup2; Forum</h3><p>Secretary of the AI&sup2; Forum, the student forum of the Department of Artificial Intelligence and Machine Learning at Alva's Institute of Engineering and Technology. As an office-bearer, supported the planning and coordination of the forum's activities for students of the department.</p></article>
   </div>

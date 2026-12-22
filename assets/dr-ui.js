@@ -270,11 +270,12 @@
     add('Pages', 'Teaching', 'Courses I teach', P + '/#teaching', 'fa-chalkboard-user', 'teaching courses subjects');
     add('Pages', 'Leadership and service', 'Coordinator roles and volunteering', P + '/#leadership', 'fa-people-group', 'leadership volunteering coordinator service ignitron');
     add('Pages', 'Journey', 'Experience and education timeline', P + '/#journey', 'fa-route', 'journey experience education timeline internship');
-    add('Pages', 'Student projects', 'Projects I guided', P + '/#student-projects', 'fa-user-graduate', 'student projects guided mentoring pbl final year batch');
+    add('Pages', 'Student projects', 'Projects I guided', P + '/#student-projects', 'fa-user-graduate', 'student projects guided mentoring pbl final year batch echo');
     add('Pages', 'Certifications', 'Programmes and courses completed', P + '/#certs', 'fa-certificate', 'certifications certificates courses');
     add('Pages', 'Contact', 'Send a message or email', P + '/#contact', 'fa-envelope', 'contact email message chat');
     add('Pages', 'All projects', 'Research demos, teaching tools and apps', P + '/Projects/', 'fa-layer-group', 'projects work apps');
     add('Pages', 'Digital profile card', 'Quick contact card', P + '/profilecard.github.io/', 'fa-id-card', 'card profile contact vcard');
+    add('Papers', 'ECHO: AI Companion', 'Accepted by IJRPR, awaiting publication', P + '/#echo-paper', 'fa-file-lines', 'ijrpr echo ai companion text voice video paper journal accepted');
     add('Papers', 'Edge AI for Agricultural Drones', 'IJERT 2026 journal article', P + '/publications/ijert-2026/', 'fa-file-lines', 'ijert drone edge ai paper journal mobilenet lidar');
     add('Papers', 'Stock Price Forecasting with LSTM', 'IEEE ICHORA 2024 conference paper', P + '/publications/ieee-hora-2024/', 'fa-file-lines', 'ieee ichora stock lstm paper conference sentiment');
     add('Actions', 'Send me a message', 'Opens the chat', '', 'fa-comments', 'message chat contact talk', 'chat');
