@@ -442,7 +442,7 @@
     if (fine) addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
     function draw(now, dt) {
       var w = S[0], h = S[1], L = light(), c = L ? CL : C;
-      px += (mx - px) * .05; py += (my - py) * .05; var ds = (scrollY - sy) * .08; sy += ds; var warp = Math.max(-.16, Math.min(.16, ds * .0035)); z0 = now * .000012 + sy * .00022;
+      px += (mx - px) * .05; py += (my - py) * .05; var ds = (scrollY - sy) * .08; sy += ds; var warp = Math.max(-.05, Math.min(.05, ds * .0016)); z0 = now * .000012 + sy * .00022;
       ctx.clearRect(0, 0, w, h);
       for (var i = 0; i < n; i++) {
         var p = P[i], z = 1 - (((p[2] + z0) % 1) + 1) % 1, k = 1 / (.25 + z * 1.5);
@@ -451,7 +451,7 @@
         var a = Math.min(1, (1 - z) * 1.4) * Math.min(1, z * 7) * (L ? .5 : .8);
         ctx.fillStyle = 'rgba(' + c[p[3]] + ',' + a.toFixed(3) + ')'; if (Math.abs(warp) > .004) { /* fast scroll: draw a light trail along the direction of travel */
           var k2 = 1 / (.25 + Math.max(.02, z + warp) * 1.5), g = k2 / k, x2 = w / 2 + (x - w / 2) * g, y2 = h / 2 + (y - h / 2) * g;
-          ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .5 + k * .55; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.strokeStyle = 'rgba(' + c[p[3]] + ',' + (a * .45).toFixed(3) + ')'; ctx.lineWidth = .5 + k * .45; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
         }
         ctx.beginPath(); ctx.arc(x, y, .55 + k * .7, 0, 6.283); ctx.fill();
       }
