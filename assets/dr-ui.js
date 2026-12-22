@@ -236,7 +236,7 @@
     var fmt = 'apa';
     openOverlay('<div class="dr-modal" role="dialog" aria-modal="true" aria-label="Cite this paper"><div class="hd"><div><b>Cite this paper</b><small>' + esc(c.venue) + '</small></div><button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>' +
       '<div class="dr-tabs" role="tablist"><button type="button" class="on" data-f="apa">APA</button><button type="button" data-f="bib">BibTeX</button><button type="button" data-f="plain">Plain text</button></div><pre tabindex="0"></pre>' +
-      '<div class="ac"><button type="button" class="dr-btn pri" data-a="copy"><i class="fa-regular fa-copy"></i> Copy</button><button type="button" class="dr-btn" data-a="bib"><i class="fa-solid fa-download"></i> Download .bib</button><a class="dr-btn" href="' + c.doi + '" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI</a><a class="dr-btn" href="' + c.page + '"><i class="fa-solid fa-file-lines"></i> Paper page</a></div></div>', function (o) {
+      '<div class="ac"><button type="button" class="dr-btn pri" data-a="copy"><i class="fa-regular fa-copy"></i> Copy</button><button type="button" class="dr-btn" data-a="bib"><i class="fa-solid fa-download"></i> Download .bib</button><a class="dr-btn" href="' + c.page + '"><i class="fa-solid fa-file-lines"></i> Paper page</a></div></div>', function (o) {
       var pre = o.querySelector('pre');
       function show() { pre.textContent = c[fmt]; o.querySelectorAll('.dr-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.f === fmt); }); }
       show();
@@ -250,8 +250,8 @@
   function citeButtons() {
     doc.querySelectorAll('.acts').forEach(function (box) {
       if (box.querySelector('[data-cite]')) return;
-      var id = box.querySelector('a[href*="zenodo.24305974"]') ? 'ijert' : box.querySelector('a[href*="HORA61326"]') ? 'ichora' : '';
-      if (!id) return;
+      var id = box.getAttribute('data-paper') || '';
+      if (!CITE[id]) return;
       var a = doc.createElement('a'); a.href = '#cite'; a.setAttribute('role', 'button'); a.className = 'dr-cite-btn'; a.dataset.cite = id;
       a.innerHTML = '<i class="fa-solid fa-quote-left"></i> Cite';
       box.appendChild(a);
@@ -275,7 +275,7 @@
     add('Pages', 'Contact', 'Send a message or email', P + '/#contact', 'fa-envelope', 'contact email message chat');
     add('Pages', 'All projects', 'Research demos, teaching tools and apps', P + '/Projects/', 'fa-layer-group', 'projects work apps');
     add('Pages', 'Digital profile card', 'Quick contact card', P + '/profilecard.github.io/', 'fa-id-card', 'card profile contact vcard');
-    add('Papers', 'ECHO: AI Companion', 'Accepted by IJRPR, awaiting publication', P + '/#echo-paper', 'fa-file-lines', 'ijrpr echo ai companion text voice video paper journal accepted');
+    add('Papers', 'ECHO: AI Companion', 'Accepted by IJRPR, awaiting publication', P + '/publications/echo-2026/', 'fa-file-lines', 'ijrpr echo ai companion text voice video paper journal accepted');
     add('Papers', 'Edge AI for Agricultural Drones', 'IJERT 2026 journal article', P + '/publications/ijert-2026/', 'fa-file-lines', 'ijert drone edge ai paper journal mobilenet lidar');
     add('Papers', 'Stock Price Forecasting with LSTM', 'IEEE ICHORA 2024 conference paper', P + '/publications/ieee-hora-2024/', 'fa-file-lines', 'ieee ichora stock lstm paper conference sentiment');
     add('Actions', 'Send me a message', 'Opens the chat', '', 'fa-comments', 'message chat contact talk', 'chat');
@@ -461,60 +461,32 @@
     animate(cv, draw);
   }
 
-  /* ---------- 11. Hypercube: a 5-dimensional cube (32 corners, 80 edges) turned in 5D and projected 5D > 4D > 3D > screen ---------- */
-  var DIMC = ['56,189,248', '129,140,248', '192,132,252', '45,212,191', '244,114,182'], DIML = ['2,132,199', '79,70,229', '147,51,234', '13,148,136', '190,24,93'];
-  function makeCube(cv, o) {
-    var ctx = cv.getContext('2d'); if (!ctx) return null;
-    var S = fit(cv, ctx), V = [], E = [], i, j, vx = 0, vy = 0, rx = .5, ry = .6, drag = null, ox = 0, oy = 0, tx = 0, ty = 0;
-    var PL = [[0, 3, .22], [1, 4, .154], [2, 3, .1], [3, 4, .066]], A = [1.2, .84, .54, .36], dim = o.dim || 5, W = [0, 1, 2, 3, 4].map(function (k) { return k < dim ? 1 : 0; });
-    for (i = 0; i < 32; i++) { V.push([0, 1, 2, 3, 4].map(function (b) { return i >> b & 1 ? 1 : -1; })); for (j = 0; j < 5; j++) if (!(i >> j & 1)) E.push([i, i | 1 << j, j]); }
-    function rot(p, a, b, g) { var c = Math.cos(g), s = Math.sin(g), x = p[a]; p[a] = x * c - p[b] * s; p[b] = x * s + p[b] * c; }
-    function wrap(a) { return a - 6.28319 * Math.round(a / 6.28319); }
-    if (o.drag) {
-      cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
-      cv.addEventListener('pointermove', function (e) { if (!drag) return; vy = (e.clientX - drag[0]) * .008; vx = (e.clientY - drag[1]) * .008; ry += vy; rx += vx; drag = [e.clientX, e.clientY]; if (reduce) draw(0, 0); });
-      ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
-    } else if (fine) addEventListener('pointermove', function (e) { tx = (e.clientX / innerWidth - .5) * .9; ty = (e.clientY / innerHeight - .5) * .6; }, { passive: true });
-    function draw(now, dt) {
-      var w = S[0], h = S[1], L = light(), n = 0, k;
-      for (k = 0; k < 5; k++) { var g = k < dim ? 1 : 0; W[k] = reduce ? g : W[k] + (g - W[k]) * Math.min(1, dt * .0042); if (Math.abs(W[k] - g) < .002) W[k] = g; n += W[k]; }
-      for (k = 0; k < 4; k++) A[k] += dt * .001 * PL[k][2];
-      if (!drag) { ry += vy + dt * .00012; rx += vx; vx *= .95; vy *= .95; }
-      ox += (ty - ox) * .05; oy += (tx - oy) * .05;
-      var R = Math.min(w, h) * (o.size || .185) * Math.pow(2.236 / Math.sqrt(Math.max(1, n)), .55);
-      ctx.clearRect(0, 0, w, h);
-      var Q = V.map(function (v) {
-        var p = v.map(function (c, q) { return c * W[q]; });
-        for (var q = 0; q < 4; q++) rot(p, PL[q][0], PL[q][1], wrap(A[q]) * W[PL[q][1]]);
-        var f = 6 / (6 - p[4]), a = p[3] * f, m = f * 6 / (6.4 - a); p = [p[0] * m, p[1] * m, p[2] * m];
-        rot(p, 0, 2, ry + oy); rot(p, 1, 2, rx + ox); var s = 11 / (11 - p[2]);
-        return [w / 2 + p[0] * R * s, h / 2 + p[1] * R * s, p[2]];
-      });
-      var col = L ? DIML : DIMC, T = o.weight || 1;
-      E.forEach(function (e) { var u = W[e[2]]; if (u < .02) return; for (var b = 0; b < 5; b++) if (b !== e[2] && W[b] < .02 && e[0] >> b & 1) return; var a = Q[e[0]], c = Q[e[1]], d = Math.max(0, Math.min(1, ((a[2] + c[2]) / 2 + 2.4) / 4.8)); ctx.strokeStyle = 'rgba(' + col[e[2]] + ',' + ((.14 + d * .6) * u).toFixed(3) + ')'; ctx.lineWidth = (.6 + d * 1.1) * T; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke(); });
-      Q.forEach(function (q, z) { for (var b = 0; b < 5; b++) if (W[b] < .02 && z >> b & 1) return; var d = Math.max(0, Math.min(1, (q[2] + 2.4) / 4.8)); ctx.fillStyle = (L ? 'rgba(49,46,129,' : 'rgba(224,242,254,') + (.3 + d * .7).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], (1.1 + d * 2) * T, 0, 6.283); ctx.fill(); });
-    }
-    function refit() { S = fit(cv, ctx); if (reduce) draw(0, 0); }
-    if (window.ResizeObserver) new ResizeObserver(refit).observe(cv); else addEventListener('resize', refit);
-    animate(cv, draw);
-    return { set: function (d) { dim = d; if (reduce) draw(0, 0); } };
-  }
-  function hypercube() {
-    var host = site === 'projects' ? doc.querySelector('#work>.wrap') : site === 'main' ? doc.querySelector('.globe-wrap') : site === 'card' || site === 'paper' ? doc.body : null;
-    if (!host) return;
-    var drag = site === 'projects', box = doc.createElement('div'); box.className = 'dr-hyper' + (drag ? '' : ' back ' + site); box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<canvas></canvas>' + (drag ? '<span>5D hypercube &middot; drag to turn</span>' : '');
-    if (drag) host.classList.add('dr-hyper-host'); host.insertBefore(box, host.firstChild);
-    makeCube(box.firstChild, { drag: drag, size: drag ? .185 : site === 'main' ? .2 : .155 });
-  }
-
-  /* ---------- 12. Certificate viewer: a protected preview on the page ----------
+  /* ---------- 11. Previews: certificates and papers open on the page ----------
      A web page cannot fully block screenshots. This deters copying: no link or image element to save, no right-click,
      drag, print or save, and the preview hides when the window loses focus or a capture key is pressed. */
+  function box() { return doc.querySelector('.dr-cert'); }
+  function hide(on) { var b = box(); if (b) b.classList.toggle('hid', on); }
+  function guard() {
+    if (!doc.querySelector('[data-cert],[data-preview]')) return;
+    ['contextmenu', 'dragstart', 'copy', 'selectstart'].forEach(function (n) { doc.addEventListener(n, function (e) { if (box()) e.preventDefault(); }); });
+    addEventListener('blur', function () { hide(true); });
+    doc.addEventListener('visibilitychange', function () { if (doc.hidden) hide(true); });
+    doc.addEventListener('keydown', function (e) {
+      if (!box()) return; var k = (e.key || '').toLowerCase();
+      if (k === 'printscreen' || k === 'meta' || k === 'os') hide(true);
+      if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p' || k === 'c')) { e.preventDefault(); e.stopPropagation(); hide(true); }
+    }, true);
+    doc.addEventListener('keyup', function (e) { if (box() && (e.key || '').toLowerCase() === 'printscreen') { hide(true); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(function () {}); } }, true);
+  }
+  function dragPan(sc, on) { /* drag with the mouse to move around; returns a test for "that was a drag, not a click" */
+    var from = null, moved = false;
+    sc.addEventListener('pointerdown', function (e) { moved = false; from = on() && e.pointerType === 'mouse' ? [e.clientX, e.clientY, sc.scrollLeft, sc.scrollTop] : null; });
+    sc.addEventListener('pointermove', function (e) { if (!from) return; if (Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) > 5) moved = true; sc.scrollLeft = from[2] - e.clientX + from[0]; sc.scrollTop = from[3] - e.clientY + from[1]; });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { sc.addEventListener(n, function () { from = null; }); });
+    return function () { return moved; };
+  }
   function certificates() {
     if (!doc.querySelector('[data-cert]')) return;
-    function box() { return doc.querySelector('.dr-cert'); }
-    function hide(on) { var b = box(); if (b) b.classList.toggle('hid', on); }
     doc.addEventListener('click', function (e) {
       var a = e.target.closest('[data-cert]'); if (!a) return;
       var t = a.querySelector('b').textContent, by = a.querySelector('b + span').textContent;
@@ -537,29 +509,61 @@
           if (on) { sc.scrollLeft = cv.offsetWidth * fx - sc.clientWidth / 2; sc.scrollTop = cv.offsetHeight * fy - sc.clientHeight / 2; }
         }
         zb.addEventListener('click', function () { zoom(!big, .5, .4); });
-        var from = null, moved = false;
-        sc.addEventListener('pointerdown', function (e) { moved = false; from = big && e.pointerType === 'mouse' ? [e.clientX, e.clientY, sc.scrollLeft, sc.scrollTop] : null; });
-        sc.addEventListener('pointermove', function (e) { if (!from) return; if (Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) > 5) moved = true; sc.scrollLeft = from[2] - e.clientX + from[0]; sc.scrollTop = from[3] - e.clientY + from[1]; });
-        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { sc.addEventListener(n, function () { from = null; }); });
-        cv.addEventListener('click', function (e) { if (moved) return; var r = cv.getBoundingClientRect(); zoom(!big, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+        var moved = dragPan(sc, function () { return big; });
+        cv.addEventListener('click', function (e) { if (moved()) return; var r = cv.getBoundingClientRect(); zoom(!big, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
         addEventListener('resize', function f() { if (!cv.isConnected) { removeEventListener('resize', f); return; } paint(); });
         im.onload = function () { cv.setAttribute('data-ready', ''); paint(); };
         im.onerror = function () { o.querySelector('.nt').textContent = 'The preview could not load. Please check your connection and try again.'; };
         im.src = '/images/certs/' + a.getAttribute('data-cert') + '-hd.webp';
       });
     });
-    ['contextmenu', 'dragstart', 'copy', 'selectstart'].forEach(function (n) { doc.addEventListener(n, function (e) { if (box()) e.preventDefault(); }); });
-    addEventListener('blur', function () { hide(true); });
-    doc.addEventListener('visibilitychange', function () { if (doc.hidden) hide(true); });
-    doc.addEventListener('keydown', function (e) {
-      if (!box()) return; var k = (e.key || '').toLowerCase();
-      if (k === 'printscreen' || k === 'meta' || k === 'os') hide(true);
-      if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p' || k === 'c')) { e.preventDefault(); e.stopPropagation(); hide(true); }
-    }, true);
-    doc.addEventListener('keyup', function (e) { if (box() && (e.key || '').toLowerCase() === 'printscreen') { hide(true); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(function () {}); } }, true);
   }
 
-  /* ---------- 13. Hero layers: text, tags and avatar sit at different depths and shift with the pointer ---------- */
+  /* papers: every page in one scrolling preview, drawn only while it is near the screen */
+  var PAPERS = {
+    ijert: { t: 'Edge AI for Autonomous Agricultural Drone Data Processing', by: 'IJERT, Vol. 15, Issue 11, November 2026', dir: 'ijert-2026', n: 11, nt: 'Deekshith R and Pooja M V. Creative Commons Attribution 4.0 licence.' },
+    ichora: { t: 'Forecasting Financial Frontiers: Stock Price Prediction', by: 'IEEE ICHORA 2024, Istanbul', dir: 'ieee-hora-2024', n: 1, nt: 'Summary page. The full paper is published by IEEE.' },
+    echo: { t: 'ECHO: AI Companion', by: 'IJRPR, accepted, awaiting publication', dir: 'echo-2026', n: 1, nt: 'Summary page. The full paper will follow after publication.' }
+  };
+  function papers() {
+    if (!doc.querySelector('[data-preview]')) return;
+    var NW = 1594, NH = 2254, GAP = 12;
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-preview]'), P = a && PAPERS[a.getAttribute('data-preview')]; if (!P) return; e.preventDefault();
+      var h = '', i; for (i = 1; i <= P.n; i++) h += '<canvas role="img" aria-label="' + (P.n > 1 ? 'Page ' + i + ' of ' + P.n : 'Summary page') + '" data-i="' + i + '"></canvas>';
+      openOverlay('<div class="dr-modal dr-cert dr-paper" role="dialog" aria-modal="true" aria-label="Preview: ' + esc(P.t) + '"><div class="hd"><div><b>' + esc(P.t) + '</b><small>' + esc(P.by) + '</small></div>' + (P.n > 1 ? '<span class="pg">1 / ' + P.n + '</span>' : '') + '<button class="x z" type="button" aria-label="Zoom in" aria-pressed="false"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button><button class="x c" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="pic"><div class="sc" tabindex="0" role="group" aria-label="Paper pages, scroll to read"><div class="pgs">' + h + '</div></div><button type="button" class="cover">Preview hidden. Select to show it again.</button></div><div class="nt">' + esc(P.nt) + '</div></div>', function (o) {
+        var sc = o.querySelector('.sc'), zb = o.querySelector('.z'), pg = o.querySelector('.pg'), C = [].slice.call(o.querySelectorAll('canvas')), im = {}, near = {}, big = false, w = 0, ph = 0;
+        o.querySelector('.c').addEventListener('click', function () { closeOverlay(); a.focus(); }); sc.focus();
+        o.querySelector('.cover').addEventListener('click', function () { hide(false); sc.focus(); });
+        function draw(cv) {
+          var n = +cv.getAttribute('data-i'), I = im[n];
+          if (!I) { I = im[n] = new Image(); I.onload = function () { if (near[n]) draw(cv); }; I.onerror = function () { delete im[n]; o.querySelector('.nt').textContent = 'A page could not load. Please check your connection and try again.'; }; I.src = '/images/papers/' + P.dir + '/' + (n < 10 ? '0' : '') + n + '.webp'; return; }
+          if (!I.naturalWidth) return;
+          var pw = Math.min(NW, Math.round(w * Math.max(1, window.devicePixelRatio || 1))), g; cv.width = pw; cv.height = Math.round(pw * NH / NW);
+          g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(I, 0, 0, cv.width, cv.height); cv.setAttribute('data-ready', '');
+        }
+        function layout() {
+          var phone = innerWidth < 600, fitw = Math.min(sc.clientWidth, 940); w = Math.round(big ? Math.max(NW / (phone ? 1.7 : 1), fitw * 1.5) : fitw); ph = Math.round(w * NH / NW);
+          C.forEach(function (c) { c.style.width = w + 'px'; c.style.height = ph + 'px'; if (near[c.getAttribute('data-i')]) draw(c); });
+        }
+        function zoom(on, x, y) { /* keep the point that was selected in the middle of the view */
+          var W = sc.scrollWidth, fx = (sc.scrollLeft + x) / W, page = Math.min(P.n - 1, Math.floor((sc.scrollTop + y) / (ph + GAP))), fy = Math.min(1, (sc.scrollTop + y - page * (ph + GAP)) / ph);
+          big = on; sc.classList.toggle('big', on); zb.setAttribute('aria-pressed', on); zb.setAttribute('aria-label', on ? 'Zoom out' : 'Zoom in'); zb.firstChild.className = 'fa-solid fa-magnifying-glass-' + (on ? 'minus' : 'plus');
+          layout(); sc.scrollLeft = fx * sc.scrollWidth - sc.clientWidth / 2; sc.scrollTop = page * (ph + GAP) + fy * ph - sc.clientHeight / 2;
+        }
+        zb.addEventListener('click', function () { zoom(!big, sc.clientWidth / 2, sc.clientHeight * .4); });
+        var moved = dragPan(sc, function () { return true; });
+        sc.addEventListener('click', function (ev) { if (moved() || !ev.target.closest('canvas')) return; var r = sc.getBoundingClientRect(); zoom(!big, ev.clientX - r.left, ev.clientY - r.top); });
+        if (pg) sc.addEventListener('scroll', function () { pg.textContent = Math.min(P.n, Math.max(1, Math.floor((sc.scrollTop + sc.clientHeight / 2) / (ph + GAP)) + 1)) + ' / ' + P.n; }, { passive: true });
+        layout();
+        var io = new IntersectionObserver(function (es) { es.forEach(function (x) { var n = x.target.getAttribute('data-i'); near[n] = x.isIntersecting; if (x.isIntersecting) draw(x.target); else { x.target.width = x.target.height = 1; x.target.removeAttribute('data-ready'); } }); }, { root: sc, rootMargin: '900px 0px' });
+        C.forEach(function (c) { io.observe(c); });
+        addEventListener('resize', function f() { if (!sc.isConnected) { removeEventListener('resize', f); io.disconnect(); return; } layout(); });
+      });
+    });
+  }
+
+  /* ---------- 12. Hero layers: text, tags and avatar sit at different depths and shift with the pointer ---------- */
   function heroDepth() {
     var hero = doc.querySelector('.hero'); if (!hero || !fine || reduce) return;
     var x = 0, y = 0, gx = 0, gy = 0, raf = 0;
@@ -574,7 +578,7 @@
     doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); avatar3d(b); });
     doc.querySelectorAll('[data-dr-orbit]').forEach(skillsOrbit);
     var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav);
-    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); hypercube(); certificates(); heroDepth();
+    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); guard(); certificates(); papers(); heroDepth();
   }
   window.DRUI = { palette: palette, cite: cite, toast: toast };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();

@@ -162,8 +162,8 @@ section{position:relative;z-index:2;padding:110px 0}
 .pub h3{font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin:8px 0 12px}
 .pub .auth{color:var(--muted);font-size:15px}
 .pub .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.pub .acts a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card2);transition:.25s}
-.pub .acts a:hover{border-color:var(--cyan);color:#fff}
+.pub .acts a,.pub .acts button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card2);transition:.25s}
+.pub .acts a:hover,.pub .acts button:hover{border-color:var(--cyan);color:#fff}.pub .acts button{font-family:inherit;line-height:inherit;color:#fff;background:var(--grad);border-color:transparent;cursor:pointer;box-shadow:0 8px 20px rgba(99,102,241,.25)}.pub h3 a{transition:color .2s}.pub h3 a:hover{color:var(--cyan)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 
@@ -424,7 +424,7 @@ html[data-theme="light"] .chat{background:#fff}
    <div class="socials">
     <a href="https://www.linkedin.com/in/r-deekshith/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     <a href="https://github.com/deekshith-r" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-    <a href="https://doi.org/10.5281/zenodo.24305974" target="_blank" rel="noopener" aria-label="Publication"><i class="fa-solid fa-book-open"></i></a>
+    <a href="#research" aria-label="Publications"><i class="fa-solid fa-book-open"></i></a>
     <a href="mailto:deekshithr.fet.scst@gmu.ac.in" aria-label="University email"><i class="fa-solid fa-building-columns"></i></a>
     <a href="mailto:deekshithr2002@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
    </div>
@@ -481,11 +481,12 @@ html[data-theme="light"] .chat{background:#fff}
     <div class="pub-badge ijrpr" aria-hidden="true"><b>IJRPR</b><div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><small>Accepted<br>2026</small></div>
     <div>
      <div class="meta"><span class="badge2">Journal</span><span class="badge2 ok">Accepted</span>IJRPR &nbsp;|&nbsp; Awaiting publication</div>
-     <h3>ECHO: A AI Companion for Text, Voice, and Video-Based Interaction</h3>
+     <h3><a href="publications/echo-2026/">ECHO: A AI Companion for Text, Voice, and Video-Based Interaction</a></h3>
      <div class="auth">International Journal of Research Publication and Reviews, ISSN 2582-7421</div>
-     <div class="acts">
+     <div class="acts" data-paper="echo">
+      <button type="button" data-preview="echo"><i class="fa-solid fa-eye"></i> Preview summary</button>
+      <a href="publications/echo-2026/"><i class="fa-solid fa-file-lines"></i> Paper page</a>
       <a href="#student-projects"><i class="fa-solid fa-user-graduate"></i> See the student project</a>
-      <a href="https://ijrpr.com/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> IJRPR website</a>
      </div>
     </div>
    </div>
@@ -495,11 +496,11 @@ html[data-theme="light"] .chat{background:#fff}
     <div class="pub-badge" aria-hidden="true"><b>IJERT</b><div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><small>Vol. 15, Issue 11<br>Nov 2026</small></div>
     <div>
      <div class="meta"><span class="badge2">Journal</span>IJERT &nbsp;|&nbsp; November 2026</div>
-     <h3>Edge AI for Autonomous Agricultural Drone Data Processing: Onboard Real-Time MobileNetV3 Inference with RPLiDAR Sensor Fusion for Instant In-Flight Crop Health Monitoring</h3>
+     <h3><a href="publications/ijert-2026/">Edge AI for Autonomous Agricultural Drone Data Processing: Onboard Real-Time MobileNetV3 Inference with RPLiDAR Sensor Fusion for Instant In-Flight Crop Health Monitoring</a></h3>
      <div class="auth">Deekshith R, Pooja M V &nbsp;|&nbsp; International Journal of Engineering Research &amp; Technology, ISSN 2278-0181</div>
-     <div class="acts">
-      <a href="https://www.ijert.org/edge-ai-for-autonomous-agricultural-drone-data-processing-onboard-real-time-mobilenetv3-inference-with-rplidar-sensor-fusion-for-instant-in-flight-crop-health-monitoring-ijertv15is110602" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Read on IJERT</a>
-      <a href="https://doi.org/10.5281/zenodo.24305974" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI 10.5281/zenodo.24305974</a>
+     <div class="acts" data-paper="ijert">
+      <button type="button" data-preview="ijert"><i class="fa-solid fa-eye"></i> Preview the paper</button>
+      <a href="publications/ijert-2026/"><i class="fa-solid fa-file-lines"></i> Paper page</a>
       <a href="https://deekshith-r.github.io/Projects/apps/drone-crop-health/"><i class="fa-solid fa-play"></i> Open the simulator</a>
      </div>
     </div>
@@ -510,10 +511,11 @@ html[data-theme="light"] .chat{background:#fff}
     <div class="pub-badge ieee" aria-hidden="true"><b>IEEE</b><div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><small>ICHORA 2024<br>Istanbul</small></div>
     <div>
      <div class="meta"><span class="badge2">Conference</span>IEEE ICHORA 2024 &nbsp;|&nbsp; Istanbul, Turkey &nbsp;|&nbsp; May 2024</div>
-     <h3>Forecasting Financial Frontiers: Real-time Insights in Stock Price Prediction through LSTM, Linear Regression, and Sentiment Analysis</h3>
+     <h3><a href="publications/ieee-hora-2024/">Forecasting Financial Frontiers: Real-time Insights in Stock Price Prediction through LSTM, Linear Regression, and Sentiment Analysis</a></h3>
      <div class="auth">Ahmed A. Khalifa, G. Ramesh, Deekshith R, K. Harsha, J. Shreyas &nbsp;|&nbsp; 6th International Congress on Human-Computer Interaction, Optimization and Robotic Applications</div>
-     <div class="acts">
-      <a href="https://doi.org/10.1109/HORA61326.2024.10550829" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> IEEE Xplore, DOI 10.1109/HORA61326.2024.10550829</a>
+     <div class="acts" data-paper="ichora">
+      <button type="button" data-preview="ichora"><i class="fa-solid fa-eye"></i> Preview summary</button>
+      <a href="publications/ieee-hora-2024/"><i class="fa-solid fa-file-lines"></i> Paper page</a>
       <a href="https://deekshith-r.github.io/Projects/apps/stock-forecast/"><i class="fa-solid fa-play"></i> Try the forecasting lab</a>
      </div>
     </div>
@@ -565,7 +567,7 @@ html[data-theme="light"] .chat{background:#fff}
  <div class="wrap">
   <div class="head reveal"><span class="kicker">Mentoring</span><h2>Student projects I <span class="grad-text">guided</span></h2><p>Project-based learning and final-year projects by Information Science and Engineering students.</p></div>
   <div class="grid3">
-   <article class="card reveal" data-tilt="8" style="--d:0.0s"><div class="icon"><i class="fa-solid fa-microphone-lines"></i></div><div class="meta">7th Semester &nbsp;|&nbsp; 2023 batch</div><h3>ECHO: AI Companion for Text, Voice and Video-Based Interaction</h3><p>Final-year major project, 2026-27. An AI companion that people can interact with by text, voice or video. The paper on this work has been accepted by IJRPR.</p><a class="go" href="#echo-paper">See the paper <i class="fa-solid fa-arrow-right"></i></a></article>
+   <article class="card reveal" data-tilt="8" style="--d:0.0s"><div class="icon"><i class="fa-solid fa-microphone-lines"></i></div><div class="meta">7th Semester &nbsp;|&nbsp; 2023 batch</div><h3>ECHO: AI Companion for Text, Voice and Video-Based Interaction</h3><p>Final-year major project, 2026-27. An AI companion that people can interact with by text, voice or video. The paper on this work has been accepted by IJRPR.</p><a class="go" href="publications/echo-2026/">See the paper <i class="fa-solid fa-arrow-right"></i></a></article>
    <article class="card reveal" data-tilt="8" style="--d:0.1s"><div class="icon"><i class="fa-solid fa-link"></i></div><div class="meta">5th Semester &nbsp;|&nbsp; 2023 batch</div><h3>Smart Blockchain-based Academic Repository</h3><p>A secure and transparent repository that uses blockchain to store and manage academic reports.</p></article>
    <article class="card reveal" data-tilt="8" style="--d:0.2s"><div class="icon"><i class="fa-solid fa-user-clock"></i></div><div class="meta">5th Semester &nbsp;|&nbsp; 2023 batch</div><h3>Smart Attendance Tracking System with Attention Monitoring</h3><p>Records attendance and monitors student attention during class.</p></article>
    <article class="card reveal" data-tilt="8" style="--d:0.0s"><div class="icon"><i class="fa-solid fa-user-shield"></i></div><div class="meta">4th Semester &nbsp;|&nbsp; 2024 batch</div><h3>AI Attendance System with Anti-Spoofing</h3><p>Attendance with AI, plus anti-spoofing checks so that a photo or video cannot stand in for a real person.</p></article>

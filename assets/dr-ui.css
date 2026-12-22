@@ -97,18 +97,8 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
  }
 @media print{.dr-top,.dr-overlay,.dr-toast{display:none!important}}
 
-/* ---------- 10. Depth: star field, 5D hypercube and layered 3D cards ---------- */
+/* ---------- 10. Depth: star field and layered 3D cards ---------- */
 .dr-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.dr-hyper-host{position:relative}
-.dr-hyper{position:absolute;right:0;top:-62px;width:300px;height:222px;z-index:1;text-align:center}
-.dr-hyper canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.dr-hyper canvas:active{cursor:grabbing}
-.dr-hyper span{position:absolute;left:0;right:0;bottom:14px;font:500 11.5px Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--dr-muted);pointer-events:none}
-.dr-hyper.back{position:fixed;z-index:-1;pointer-events:none}
-.dr-hyper.main{position:absolute;inset:-14%;width:auto;height:auto;opacity:.5}
-.dr-hyper.card{left:50%;right:auto;top:50%;width:min(1100px,150vw);height:min(1000px,120vh);transform:translate(-50%,-50%);opacity:.6}
-.dr-hyper.paper{right:-90px;top:70px;width:440px;height:440px;opacity:.3}
-@media(max-width:1100px){.dr-hyper:not(.back),.dr-hyper.paper{display:none}.dr-hyper.main{inset:0}}
 @media (prefers-reduced-motion:no-preference){
  .js .card.reveal:not(.in),.js .cert.reveal:not(.in){rotate:x 40deg}
  .js .card.reveal,.js .cert.reveal{transition:transform .2s ease-out,border-color .3s,box-shadow .3s,opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),rotate 1.1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
@@ -121,7 +111,7 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
  .card[data-tilt]:hover>.meta,.card[data-tilt]:hover>.cat{transform:translateZ(20px)}
  .card[data-tilt]:hover>p{transform:translateZ(12px)}
 }
-@media print{.dr-field,.dr-hyper{display:none!important}}
+@media print{.dr-field{display:none!important}}
 
 /* ---------- 12. Hero layers and scroll depth ---------- */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
@@ -157,3 +147,14 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
 .dr-cert.hid .cover{display:grid}.dr-cert.hid canvas{visibility:hidden}
 .dr-cert .nt{padding:2px 18px 12px;text-align:center;font-size:12.5px;color:var(--dr-muted)}
 @media print{.dr-cert{display:none!important}}
+/* papers: pages stacked in one scrolling preview */
+.dr-modal.dr-paper{width:min(1040px,96vw)}
+.dr-paper .hd>div{min-width:0}
+.dr-paper .pg{margin-left:auto;flex:none;align-self:center;font:600 13px Inter,system-ui,sans-serif;color:var(--dr-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dr-paper .pg+.z{margin-left:0}
+.dr-paper .sc,.dr-paper .sc.big{overflow:auto;height:calc(95vh - 130px);max-height:none;text-align:left;cursor:grab;overscroll-behavior:contain;outline-offset:-2px}
+.dr-paper .sc:active{cursor:grabbing}
+.dr-paper .pgs{display:flex;flex-direction:column;align-items:center;gap:12px;width:max-content;min-width:100%}
+.dr-paper canvas,.dr-paper .sc.big canvas{display:block;background:#fff;border-radius:4px;cursor:zoom-in}
+.dr-paper .sc.big canvas{cursor:zoom-out}
+@media(max-width:600px){.dr-paper .sc,.dr-paper .sc.big{height:calc(95vh - 146px)}.dr-paper .hd b,.dr-paper .hd small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dr-paper .hd b{font-size:15px}}
