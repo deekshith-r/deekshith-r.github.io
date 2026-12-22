@@ -269,6 +269,7 @@
     add('Pages', 'Research and publications', 'Papers and research focus', P + '/#research', 'fa-flask', 'research papers publications');
     add('Pages', 'Teaching', 'Courses I teach', P + '/#teaching', 'fa-chalkboard-user', 'teaching courses subjects');
     add('Pages', 'Leadership and service', 'Coordinator roles and volunteering', P + '/#leadership', 'fa-people-group', 'leadership volunteering coordinator service ignitron');
+    add('Pages', 'From 1D to 5D', 'Interactive dimension explorer', P + '/#dimensions', 'fa-cube', '5d 4d 3d dimension hypercube tesseract explore data features');
     add('Pages', 'Journey', 'Experience and education timeline', P + '/#journey', 'fa-route', 'journey experience education timeline internship');
     add('Pages', 'Certifications', 'Programmes and courses completed', P + '/#certs', 'fa-certificate', 'certifications certificates courses');
     add('Pages', 'Contact', 'Send a message or email', P + '/#contact', 'fa-envelope', 'contact email message chat');
@@ -441,14 +442,18 @@
     if (fine) addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
     function draw(now, dt) {
       var w = S[0], h = S[1], L = light(), c = L ? CL : C;
-      px += (mx - px) * .05; py += (my - py) * .05; sy += (scrollY - sy) * .08; z0 = now * .000012 + sy * .00022;
+      px += (mx - px) * .05; py += (my - py) * .05; var ds = (scrollY - sy) * .08; sy += ds; var warp = Math.max(-.16, Math.min(.16, ds * .0035)); z0 = now * .000012 + sy * .00022;
       ctx.clearRect(0, 0, w, h);
       for (var i = 0; i < n; i++) {
         var p = P[i], z = 1 - (((p[2] + z0) % 1) + 1) % 1, k = 1 / (.25 + z * 1.5);
         var x = w / 2 + (p[0] * .62 - px * .12) * w * k * .75, y = h / 2 + (p[1] * .62 - py * .12) * h * k * .75;
         if (x < -9 || y < -9 || x > w + 9 || y > h + 9) continue;
         var a = Math.min(1, (1 - z) * 1.4) * Math.min(1, z * 7) * (L ? .5 : .8);
-        ctx.fillStyle = 'rgba(' + c[p[3]] + ',' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(x, y, .55 + k * .7, 0, 6.283); ctx.fill();
+        ctx.fillStyle = 'rgba(' + c[p[3]] + ',' + a.toFixed(3) + ')'; if (Math.abs(warp) > .004) { /* fast scroll: draw a light trail along the direction of travel */
+          var k2 = 1 / (.25 + Math.max(.02, z + warp) * 1.5), g = k2 / k, x2 = w / 2 + (x - w / 2) * g, y2 = h / 2 + (y - h / 2) * g;
+          ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .5 + k * .55; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(x, y, .55 + k * .7, 0, 6.283); ctx.fill();
       }
     }
     addEventListener('resize', function () { S = fit(cv, ctx); if (reduce) draw(0, 0); });
@@ -456,38 +461,82 @@
   }
 
   /* ---------- 11. Hypercube: a 5-dimensional cube (32 corners, 80 edges) turned in 5D and projected 5D > 4D > 3D > screen ---------- */
-  function hypercube() {
-    var host = site === 'main' ? doc.querySelector('#leadership>.wrap') : site === 'projects' ? doc.querySelector('#work>.wrap') : site === 'card' || site === 'paper' ? doc.body : null;
-    if (!host) return;
-    var box = doc.createElement('div'), back = host === doc.body; box.className = 'dr-hyper' + (back ? ' back ' + site : '');
-    box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<canvas></canvas>' + (back ? '' : '<span>5D hypercube &middot; drag to turn</span>');
-    if (!back) host.classList.add('dr-hyper-host'); host.insertBefore(box, host.firstChild);
-    var cv = box.firstChild, ctx = cv.getContext('2d'); if (!ctx) { box.remove(); return; }
-    var S = fit(cv, ctx), V = [], E = [], i, j, vx = 0, vy = 0, rx = .5, ry = .6, t = 1.2, drag = null;
+  var DIMC = ['56,189,248', '129,140,248', '192,132,252', '45,212,191', '244,114,182'], DIML = ['2,132,199', '79,70,229', '147,51,234', '13,148,136', '190,24,93'];
+  function makeCube(cv, o) {
+    var ctx = cv.getContext('2d'); if (!ctx) return null;
+    var S = fit(cv, ctx), V = [], E = [], i, j, vx = 0, vy = 0, rx = .5, ry = .6, drag = null, ox = 0, oy = 0, tx = 0, ty = 0;
+    var PL = [[0, 3, .22], [1, 4, .154], [2, 3, .1], [3, 4, .066]], A = [1.2, .84, .54, .36], dim = o.dim || 5, W = [0, 1, 2, 3, 4].map(function (k) { return k < dim ? 1 : 0; });
     for (i = 0; i < 32; i++) { V.push([0, 1, 2, 3, 4].map(function (b) { return i >> b & 1 ? 1 : -1; })); for (j = 0; j < 5; j++) if (!(i >> j & 1)) E.push([i, i | 1 << j, j]); }
     function rot(p, a, b, g) { var c = Math.cos(g), s = Math.sin(g), x = p[a]; p[a] = x * c - p[b] * s; p[b] = x * s + p[b] * c; }
-    if (!back) {
+    function wrap(a) { return a - 6.28319 * Math.round(a / 6.28319); }
+    if (o.drag) {
       cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
       cv.addEventListener('pointermove', function (e) { if (!drag) return; vy = (e.clientX - drag[0]) * .008; vx = (e.clientY - drag[1]) * .008; ry += vy; rx += vx; drag = [e.clientX, e.clientY]; if (reduce) draw(0, 0); });
       ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
-    }
+    } else if (fine) addEventListener('pointermove', function (e) { tx = (e.clientX / innerWidth - .5) * .9; ty = (e.clientY / innerHeight - .5) * .6; }, { passive: true });
     function draw(now, dt) {
-      var w = S[0], h = S[1], R = Math.min(w, h) * (back ? .155 : .185), L = light(); t += dt * .00022;
+      var w = S[0], h = S[1], L = light(), n = 0, k;
+      for (k = 0; k < 5; k++) { var g = k < dim ? 1 : 0; W[k] = reduce ? g : W[k] + (g - W[k]) * Math.min(1, dt * .0042); if (Math.abs(W[k] - g) < .002) W[k] = g; n += W[k]; }
+      for (k = 0; k < 4; k++) A[k] += dt * .001 * PL[k][2];
       if (!drag) { ry += vy + dt * .00012; rx += vx; vx *= .95; vy *= .95; }
+      ox += (ty - ox) * .05; oy += (tx - oy) * .05;
+      var R = Math.min(w, h) * (o.size || .185) * Math.pow(2.236 / Math.sqrt(Math.max(1, n)), .55);
       ctx.clearRect(0, 0, w, h);
       var Q = V.map(function (v) {
-        var p = v.slice(); rot(p, 0, 3, t); rot(p, 1, 4, t * .7); rot(p, 2, 3, t * .45); rot(p, 3, 4, t * .3);
-        var k = 6 / (6 - p[4]), a = p[3] * k, m = k * 6 / (6.4 - a); p = [p[0] * m, p[1] * m, p[2] * m];
-        rot(p, 0, 2, ry); rot(p, 1, 2, rx); var s = 11 / (11 - p[2]);
+        var p = v.map(function (c, q) { return c * W[q]; });
+        for (var q = 0; q < 4; q++) rot(p, PL[q][0], PL[q][1], wrap(A[q]) * W[PL[q][1]]);
+        var f = 6 / (6 - p[4]), a = p[3] * f, m = f * 6 / (6.4 - a); p = [p[0] * m, p[1] * m, p[2] * m];
+        rot(p, 0, 2, ry + oy); rot(p, 1, 2, rx + ox); var s = 11 / (11 - p[2]);
         return [w / 2 + p[0] * R * s, h / 2 + p[1] * R * s, p[2]];
       });
-      var col = L ? ['2,132,199', '79,70,229', '147,51,234', '13,148,136', '190,24,93'] : ['56,189,248', '129,140,248', '192,132,252', '45,212,191', '244,114,182'];
-      E.forEach(function (e) { var a = Q[e[0]], b = Q[e[1]], d = Math.max(0, Math.min(1, ((a[2] + b[2]) / 2 + 2.4) / 4.8)); ctx.strokeStyle = 'rgba(' + col[e[2]] + ',' + (.14 + d * .6).toFixed(3) + ')'; ctx.lineWidth = .6 + d * 1.1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
-      Q.forEach(function (q) { var d = Math.max(0, Math.min(1, (q[2] + 2.4) / 4.8)); ctx.fillStyle = (L ? 'rgba(49,46,129,' : 'rgba(224,242,254,') + (.3 + d * .7).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], 1.1 + d * 2, 0, 6.283); ctx.fill(); });
+      var col = L ? DIML : DIMC, T = o.weight || 1;
+      E.forEach(function (e) { var u = W[e[2]]; if (u < .02) return; for (var b = 0; b < 5; b++) if (b !== e[2] && W[b] < .02 && e[0] >> b & 1) return; var a = Q[e[0]], c = Q[e[1]], d = Math.max(0, Math.min(1, ((a[2] + c[2]) / 2 + 2.4) / 4.8)); ctx.strokeStyle = 'rgba(' + col[e[2]] + ',' + ((.14 + d * .6) * u).toFixed(3) + ')'; ctx.lineWidth = (.6 + d * 1.1) * T; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke(); });
+      Q.forEach(function (q, z) { for (var b = 0; b < 5; b++) if (W[b] < .02 && z >> b & 1) return; var d = Math.max(0, Math.min(1, (q[2] + 2.4) / 4.8)); ctx.fillStyle = (L ? 'rgba(49,46,129,' : 'rgba(224,242,254,') + (.3 + d * .7).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], (1.1 + d * 2) * T, 0, 6.283); ctx.fill(); });
     }
-    addEventListener('resize', function () { S = fit(cv, ctx); if (reduce) draw(0, 0); });
+    function refit() { S = fit(cv, ctx); if (reduce) draw(0, 0); }
+    if (window.ResizeObserver) new ResizeObserver(refit).observe(cv); else addEventListener('resize', refit);
     animate(cv, draw);
+    return { set: function (d) { dim = d; if (reduce) draw(0, 0); } };
+  }
+  function hypercube() {
+    var host = site === 'projects' ? doc.querySelector('#work>.wrap') : site === 'main' ? doc.querySelector('.globe-wrap') : site === 'card' || site === 'paper' ? doc.body : null;
+    if (!host) return;
+    var drag = site === 'projects', box = doc.createElement('div'); box.className = 'dr-hyper' + (drag ? '' : ' back ' + site); box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<canvas></canvas>' + (drag ? '<span>5D hypercube &middot; drag to turn</span>' : '');
+    if (drag) host.classList.add('dr-hyper-host'); host.insertBefore(box, host.firstChild);
+    makeCube(box.firstChild, { drag: drag, size: drag ? .185 : site === 'main' ? .2 : .155 });
+  }
+
+  /* ---------- 12. Dimension explorer: builds a line, square, cube, tesseract and 5D cube one dimension at a time ---------- */
+  var DIMS = [
+    ['Line', 2, 1, 'One number places a point, like a single sensor reading on a scale.'],
+    ['Square', 4, 4, 'Two numbers, like the row and column of a pixel in an image.'],
+    ['Cube', 8, 12, 'Three numbers, like the position of a drone above a field.'],
+    ['Tesseract', 16, 32, 'Four numbers: the position, plus the moment it was recorded.'],
+    ['Penteract', 32, 80, 'Five numbers: position, time and a crop health score. One data sample with five features.']];
+  function dimensions() {
+    var box = doc.querySelector('[data-dr-dims]'); if (!box) return;
+    box.innerHTML = '<div class="cv"><canvas role="img" aria-label="Rotating wireframe shape. Drag to turn it."></canvas><small>Drag to turn</small></div><div class="pn"><div class="big"><b></b><span></span></div><dl><div><dt>Corners</dt><dd></dd></div><div><dt>Edges</dt><dd></dd></div></dl><p></p><div class="bt" role="group" aria-label="Choose the number of dimensions">' +
+      DIMS.map(function (d, i) { return '<button type="button" style="--c:' + DIMC[i] + '" aria-label="' + (i + 1) + ' dimension' + (i ? 's' : '') + ', ' + d[0] + '">' + (i + 1) + 'D</button>'; }).join('') + '</div></div>';
+    var cube = makeCube(box.querySelector('canvas'), { drag: true, size: .182, weight: 1.35, dim: reduce ? 5 : 1 }), bs = [].slice.call(box.querySelectorAll('button')), dd = box.querySelectorAll('dd'), auto = 0;
+    if (!cube) { box.remove(); return; }
+    function show(n) {
+      var d = DIMS[n - 1]; cube.set(n); box.querySelector('.big b').textContent = n + 'D'; box.querySelector('.big span').textContent = d[0]; dd[0].textContent = d[1]; dd[1].textContent = d[2]; box.querySelector('p').textContent = d[3];
+      bs.forEach(function (b, i) { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', i === n - 1); });
+    }
+    bs.forEach(function (b, i) { b.addEventListener('click', function () { clearInterval(auto); auto = -1; show(i + 1); }); });
+    if (reduce || !('IntersectionObserver' in window)) { show(5); return; }
+    show(1);
+    var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect(); if (auto) return; var n = 1; auto = setInterval(function () { show(++n); if (n >= 5) { clearInterval(auto); auto = -1; } }, 1700); }, { threshold: .45 }); io.observe(box);
+  }
+
+  /* ---------- 13. Hero layers: text, tags and avatar sit at different depths and shift with the pointer ---------- */
+  function heroDepth() {
+    var hero = doc.querySelector('.hero'); if (!hero || !fine || reduce) return;
+    var x = 0, y = 0, gx = 0, gy = 0, raf = 0;
+    function f() { x += (gx - x) * .09; y += (gy - y) * .09; hero.style.setProperty('--dx', x.toFixed(4)); hero.style.setProperty('--dy', y.toFixed(4)); raf = Math.abs(gx - x) + Math.abs(gy - y) > .002 ? requestAnimationFrame(f) : 0; }
+    hero.addEventListener('pointermove', function (e) { gx = e.clientX / innerWidth - .5; gy = e.clientY / innerHeight - .5; if (!raf) raf = requestAnimationFrame(f); }, { passive: true });
+    hero.addEventListener('pointerleave', function () { gx = gy = 0; if (!raf) raf = requestAnimationFrame(f); });
   }
 
   /* ---------- start ---------- */
@@ -496,7 +545,7 @@
     doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); avatar3d(b); });
     doc.querySelectorAll('[data-dr-orbit]').forEach(skillsOrbit);
     var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav);
-    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); hypercube();
+    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); hypercube(); dimensions(); heroDepth();
   }
   window.DRUI = { palette: palette, cite: cite, toast: toast };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
