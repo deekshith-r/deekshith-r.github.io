@@ -158,7 +158,7 @@
 
   /* ---------- 5. the 3D desk and the journey map load only when someone scrolls near them ---------- */
   function add(src) { return new Promise(function (ok, no) { var s = doc.createElement('script'); s.src = HERE + src; s.onload = ok; s.onerror = no; doc.head.appendChild(s); }); }
-  var got = null; function lib() { return got = got || add('assets/lib/three.min.js').then(function () { return add('assets/dr-world.js'); }).then(function () { return add('assets/dr-real.js'); }); }
+  var got = null; function lib() { return got = got || add('assets/lib/three.min.js').then(function () { return add('assets/dr-real.js'); }); }
   function world() {
     var L = [].slice.call(doc.querySelectorAll('[data-world]')); if (!L.length) return; var gl = doc.createElement('canvas').getContext('webgl'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); lib().then(function () { window.DRWorld[e.target.getAttribute('data-world')](e.target); }).catch(function () { e.target.classList.add('off'); }); }); }, { rootMargin: '260px 0px' });

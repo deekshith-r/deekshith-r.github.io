@@ -127,5 +127,46 @@
     });
   }
 
-  window.DRWorld = window.DRWorld || {}; Object.assign(window.DRWorld, { desk: desk, balls: balls });
+  /* ---------- the journey on a carved relief map ---------- */
+  var STOPS = [
+    { k: 'chitradurga', n: 'Chitradurga', w: 'Up to 2020', t: 'Where it started', c: 0x38bdf8, l: [['school', 'Schooling', 'Sri Parshwanatha Education Society and National Public School'], ['book', 'Pre-University (PCMC), 2018 to 2020', 'Mahesh PU College']] },
+    { k: 'moodbidri', n: 'Moodbidri', w: 'Dec 2020 to Sep 2024', t: 'Engineering in AI', c: 0xa855f7, l: [['graduation-cap', 'B.E. in Artificial Intelligence and Machine Learning', 'Alva\'s Institute of Engineering and Technology'], ['people-group', 'Secretary, AI\u00b2 Forum, 2022 to 2024', 'The student forum of the AI and ML department'], ['file-lines', 'First research paper, May 2024', 'IEEE ICHORA 2024, on stock price prediction', 'ichora']] },
+    { k: 'bengaluru', n: 'Bengaluru', w: 'Sep 2024 to Dec 2024', t: 'First job', c: 0xf59e0b, l: [['briefcase', 'Business Development Specialist', 'Certvalue, Global Consulting and Certification']] },
+    { k: 'davanagere', n: 'Davanagere', w: 'Nov 2024 to today', t: 'Teaching and research', c: 0x34d399, l: [['award', 'M.Tech in Data Engineering, 2024 to 2026', 'GM University, grade Outstanding'], ['chalkboard-user', 'Assistant Professor since December 2026', 'Department of ISE, GM University, and faculty since August 2025'], ['file-lines', 'Drone paper, November 2026', 'IJERT, on crop health from a drone', 'ijert']] }];
+  function map(el) {
+    var A = null, cur = -1, W = el.closest('.jmap'), card = W.querySelector('.jcard'), tabs = W.querySelector('.jtabs'), lay = el.querySelector('.labels'), L = [], B = [], play = 0, go = null, kick = function () {};
+    STOPS.forEach(function (s, i) { var b = doc.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.innerHTML = '<b>' + (i + 1) + '</b>' + s.n; b.addEventListener('click', function () { stop(); pick(i); }); lay.appendChild(b); L.push(b); var t = doc.createElement('button'); t.type = 'button'; t.innerHTML = '<b>' + (i + 1) + '</b><span>' + s.n + '</span>'; t.addEventListener('click', function () { stop(); pick(i); }); tabs.appendChild(t); B.push(t); });
+    var pb = doc.createElement('button'); pb.type = 'button'; pb.className = 'pl'; pb.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i> Play'; tabs.appendChild(pb); pb.addEventListener('click', function () { if (play) { stop(); return; } var i = 0; pb.innerHTML = '<i class="fa-solid fa-pause" aria-hidden="true"></i> Pause'; pick(0); play = setInterval(function () { i++; if (i >= STOPS.length) { stop(); return; } pick(i); }, 4200); });
+    function stop() { clearInterval(play); play = 0; pb.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i> Play'; }
+    function pick(i) {
+      var s = STOPS[i], was = cur; cur = i; B.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); }); L.forEach(function (b, k) { b.classList.toggle('on', k === i); }); go = { a: was < 0 ? i : was, b: i, t: performance.now() };
+      card.innerHTML = '<div class="in" style="--c:#' + ('000000' + s.c.toString(16)).slice(-6) + '"><span class="w">' + s.w + '</span><h3>' + s.n + '</h3><p>' + s.t + '</p><ul>' + s.l.map(function (x, n) { return '<li style="--n:' + n + '"><i class="fa-solid fa-' + x[0] + '" aria-hidden="true"></i><div><b>' + x[1] + '</b><span>' + x[2] + '</span>' + (x[3] ? '<button type="button" data-preview="' + x[3] + '">Preview the paper</button>' : '') + '</div></li>'; }).join('') + '</ul></div>'; kick();
+    }
+    pick(3);
+    real(el, 'map/', { big: 800, ex: 1.1 }).then(function (a) {
+      A = a; kick = A.kick; var C = A.C, I = A.I, i, P = [0, 1, 2, 3].map(function (n) { return I['pin' + n]; }), base = P.map(function (p) { return p.g.position.clone(); }), V = new T.Vector3(), Z = new T.Vector3(), mid = new T.Vector3(0, .3, .12), look = mid.clone(), want = new T.Vector3(), fit = 15, dist = 15, zoom = 0, az = 0, taz = 0, elv = .92, tel = .92, tx = 0, ty = 0, cx = 0, cy = 0, dn = null, lit = 0, first = true;
+      /* the red thread as one long path: the light runs along it from stop to stop */
+      var path = [], at = [0]; A.G.thread.forEach(function (s, n) { s.forEach(function (p, k) { if (n && !k) return; path.push(new T.Vector3().fromArray(p)); }); at.push(path.length - 1); }); function on(x, v) { var k = Math.max(0, Math.min(path.length - 1.001, x)), f = Math.floor(k); return v.lerpVectors(path[f], path[f + 1], k - f); }
+      var gc = doc.createElement('canvas'); gc.width = gc.height = 64; var g2 = gc.getContext('2d'), rg = g2.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(255,250,235,1)'); rg.addColorStop(.18, 'rgba(255,214,140,.75)'); rg.addColorStop(.5, 'rgba(255,170,80,.16)'); rg.addColorStop(1, 'rgba(255,150,60,0)'); g2.fillStyle = rg; g2.fillRect(0, 0, 64, 64); var gt = new T.CanvasTexture(gc), beads = []; for (i = 0; i < 7; i++) { var sp = new T.Sprite(new T.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); sp.scale.setScalar(.34 - i * .036); A.S.add(sp); beads.push(sp); }
+      A.resize = function (w, h) { var tn = Math.tan(PI / 12), as = w / h; fit = Math.max(14.2, 3.55 / (tn * as) + 1.6); L.forEach(function (b) { b._w = 0; }); };
+      A.draw = function (t, dt) {
+        var one = reduce || !dt && first, e = function (k) { return one ? 1 : Math.min(1, dt * k); }, u = go ? Math.min(1, (performance.now() - go.t) / (reduce ? 1 : 900 + 700 * Math.abs(go.b - go.a))) : 1, q = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, X = go ? at[go.a] + (at[go.b] - at[go.a]) * q : at[cur], run = go && go.a !== go.b && u < 1; first = false;
+        if (cur >= 0) { on(X, Z); want.lerpVectors(mid, Z, .62); } else want.copy(mid); look.lerp(want, e(3.2)); zoom += ((cur >= 0 ? 1 : 0) - zoom) * e(1.8); dist = fit * (1 - .25 * zoom); cx += (tx - cx) * e(4); cy += (ty - cy) * e(4); az += (taz - az) * e(7); elv += (tel - elv) * e(7);
+        var a2 = az + cx * .16 + (reduce ? 0 : Math.sin(t * .21) * .06), e2 = Math.max(.52, Math.min(1.42, elv + cy * .07)); C.position.set(look.x + Math.sin(a2) * Math.cos(e2) * dist, look.y + Math.sin(e2) * dist, look.z + Math.cos(a2) * Math.cos(e2) * dist); C.lookAt(look);
+        lit += ((run ? .25 : 1) - lit) * e(5); V.copy(cur >= 0 ? base[cur] : mid); if (run) V.copy(Z).setY(base[cur].y); A.U.uSp.value.set(V.x, V.y, V.z, .42); A.U.uSpC.value.set(.62, .50, .30).multiplyScalar(cur >= 0 ? lit * (1 + (reduce ? 0 : Math.sin(t * 2.2) * .06)) : 0);
+        P.forEach(function (p, n) { var o = n === cur && !run ? 1 : 0; p.up += (o - p.up) * e(6); p.g.position.y = base[n].y + p.up * .10; p.m.uniforms.uHi.value = 1 + p.up * .45; });
+        beads.forEach(function (s, n) { on(X - (go && go.b < go.a ? -1 : 1) * n * 1.25, s.position); s.material.opacity = run ? .95 - n * .12 : 0; s.visible = !!run; });
+        A.R.render(A.S, C); P.forEach(function (p, n) { V.set(0, .74, 0); p.g.localToWorld(V); V.project(C); p.sx = (V.x + 1) / 2 * A.w; p.sy = (1 - V.y) / 2 * A.h; var hw = (L[n]._w = L[n]._w || L[n].offsetWidth) / 2 + 6, x = Math.max(hw, Math.min(A.w - hw, p.sx + (n === 3 ? 20 - hw : n === 0 ? hw - 20 : 0))); L[n].style.transform = 'translate(-50%,-100%) translate(' + x.toFixed(1) + 'px,' + Math.max(34, p.sy).toFixed(1) + 'px)'; });
+      };
+      function near(e) { var r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, b = -1, d = 44; P.forEach(function (p, n) { var q = Math.hypot(p.sx - x, p.sy + 22 - y); if (q < d) { d = q; b = n; } }); return b; }
+      el.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) dn = { x: e.clientX, y: e.clientY, a: taz, e: tel, far: false }; });
+      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); if (fine && !dn) { tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; el.style.cursor = near(e) >= 0 ? 'pointer' : 'grab'; } kick(); }); el.addEventListener('pointerleave', function () { tx = ty = 0; });
+      addEventListener('pointermove', function (e) { if (!dn) return; if (Math.abs(e.clientX - dn.x) + Math.abs(e.clientY - dn.y) > 8) dn.far = true; if (!dn.far) return; taz = Math.max(-1.15, Math.min(1.15, dn.a - (e.clientX - dn.x) / A.w * 2.4)); if (e.pointerType === 'mouse') tel = Math.max(.58, Math.min(1.36, dn.e + (e.clientY - dn.y) / A.h * 1.3)); el.style.cursor = 'grabbing'; kick(); });
+      addEventListener('pointerup', function (e) { var d = dn; dn = null; if (!d) return; el.style.cursor = 'grab'; if (!d.far && el.contains(e.target) && !e.target.closest('button')) { var n = near(e); if (n >= 0) { stop(); pick(n); } } }); addEventListener('pointercancel', function () { dn = null; });
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { L.forEach(function (b) { b._w = 0; }); });
+      A.start(); A.hook({ set: function (o) { if ('az' in o) az = taz = o.az; if ('el' in o) elv = tel = o.el; if ('i' in o) { pick(o.i); go.t = -1e9; } if ('all' in o) cur = -1; }, settle: function () { for (var n = 0; n < 200; n++) A.draw(1, .05); } });
+    }).catch(function (e) { el.classList.add('still'); if (window.console) console.warn('map', e); });
+  }
+
+  window.DRWorld = window.DRWorld || {}; Object.assign(window.DRWorld, { desk: desk, balls: balls, map: map });
 })();
