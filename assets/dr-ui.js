@@ -507,7 +507,7 @@
     makeCube(box.firstChild, { drag: drag, size: drag ? .185 : site === 'main' ? .2 : .155 });
   }
 
-  /* ---------- 12. Certificate viewer: a protected, watermarked preview on the page ----------
+  /* ---------- 12. Certificate viewer: a protected preview on the page ----------
      A web page cannot fully block screenshots. This deters copying: no link or image element to save, no right-click,
      drag, print or save, and the preview hides when the window loses focus or a capture key is pressed. */
   function certificates() {
@@ -517,13 +517,34 @@
     doc.addEventListener('click', function (e) {
       var a = e.target.closest('[data-cert]'); if (!a) return;
       var t = a.querySelector('b').textContent, by = a.querySelector('b + span').textContent;
-      openOverlay('<div class="dr-modal dr-cert" role="dialog" aria-modal="true" aria-label="' + esc(t) + '"><div class="hd"><div><b>' + esc(t) + '</b><small>' + esc(by) + '</small></div><button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="pic"><canvas role="img" aria-label="Certificate: ' + esc(t) + ', ' + esc(by) + '"></canvas><button type="button" class="cover">Preview hidden. Select to show it again.</button></div><div class="nt">Preview only. Please do not copy or share.</div></div>', function (o) {
-        var x = o.querySelector('.x'), cv = o.querySelector('canvas'), im = new Image();
+      openOverlay('<div class="dr-modal dr-cert" role="dialog" aria-modal="true" aria-label="' + esc(t) + '"><div class="hd"><div><b>' + esc(t) + '</b><small>' + esc(by) + '</small></div><button class="x z" type="button" aria-label="Zoom in" aria-pressed="false"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button><button class="x c" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="pic"><div class="sc"><canvas role="img" aria-label="Certificate: ' + esc(t) + ', ' + esc(by) + '"></canvas></div><button type="button" class="cover">Preview hidden. Select to show it again.</button></div><div class="nt">Preview only. Select the certificate to zoom.</div></div>', function (o) {
+        var x = o.querySelector('.c'), zb = o.querySelector('.z'), sc = o.querySelector('.sc'), cv = o.querySelector('canvas'), im = new Image(), big = false;
         x.addEventListener('click', function () { closeOverlay(); a.focus(); }); x.focus();
         o.querySelector('.cover').addEventListener('click', function () { hide(false); });
-        im.onload = function () { cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.getContext('2d').drawImage(im, 0, 0); };
+        /* drawn at the exact size of the screen's pixels, so the text stays sharp */
+        function paint() {
+          if (!im.naturalWidth || !cv.isConnected) return;
+          var d = Math.max(1, window.devicePixelRatio || 1), nw = im.naturalWidth, nh = im.naturalHeight, room = Math.min(innerWidth * .96, 1240) - 28, tall = innerHeight * .95 - (innerWidth < 600 ? 190 : 130);
+          var w = big ? Math.max(nw / (innerWidth < 600 ? 1.7 : 1), room * 1.5) : Math.min(room, tall * nw / nh, nw);
+          var pw = Math.min(nw, Math.round(w * d)), ph = Math.round(pw * nh / nw), g;
+          cv.width = pw; cv.height = ph; cv.style.width = Math.round(w) + 'px'; cv.style.height = Math.round(w * nh / nw) + 'px';
+          g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, pw, ph);
+        }
+        function zoom(on, fx, fy) {
+          big = on; sc.classList.toggle('big', on); zb.setAttribute('aria-pressed', on); zb.setAttribute('aria-label', on ? 'Zoom out' : 'Zoom in');
+          zb.firstChild.className = 'fa-solid fa-magnifying-glass-' + (on ? 'minus' : 'plus'); paint();
+          if (on) { sc.scrollLeft = cv.offsetWidth * fx - sc.clientWidth / 2; sc.scrollTop = cv.offsetHeight * fy - sc.clientHeight / 2; }
+        }
+        zb.addEventListener('click', function () { zoom(!big, .5, .4); });
+        var from = null, moved = false;
+        sc.addEventListener('pointerdown', function (e) { moved = false; from = big && e.pointerType === 'mouse' ? [e.clientX, e.clientY, sc.scrollLeft, sc.scrollTop] : null; });
+        sc.addEventListener('pointermove', function (e) { if (!from) return; if (Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) > 5) moved = true; sc.scrollLeft = from[2] - e.clientX + from[0]; sc.scrollTop = from[3] - e.clientY + from[1]; });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { sc.addEventListener(n, function () { from = null; }); });
+        cv.addEventListener('click', function (e) { if (moved) return; var r = cv.getBoundingClientRect(); zoom(!big, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+        addEventListener('resize', function f() { if (!cv.isConnected) { removeEventListener('resize', f); return; } paint(); });
+        im.onload = function () { cv.setAttribute('data-ready', ''); paint(); };
         im.onerror = function () { o.querySelector('.nt').textContent = 'The preview could not load. Please check your connection and try again.'; };
-        im.src = '/images/certs/' + a.getAttribute('data-cert') + '-preview.webp';
+        im.src = '/images/certs/' + a.getAttribute('data-cert') + '-hd.webp';
       });
     });
     ['contextmenu', 'dragstart', 'copy', 'selectstart'].forEach(function (n) { doc.addEventListener(n, function (e) { if (box()) e.preventDefault(); }); });
