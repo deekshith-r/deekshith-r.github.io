@@ -32,11 +32,13 @@
 
   /* ---------- one loop for everything; if a device is slow, the picture gets a little coarser instead of jumping ---------- */
   var draw = null, onq = null, q = 1, sum = 0, cnt = 0, t0 = performance.now(), lt = t0;
+  /* measures the middle frame time, not the average, so one short pause while loading never makes the picture coarse */
+  var box = [], slow = 0, from = 0; function pace(n, raw) { if (!from) from = n + 2200; if (n < from || raw > 250) return; box.push(raw); if (box.length < 45) return; box.sort(function (a, b) { return a - b; }); var mid = box[22]; box = []; if (mid > 21) { if (++slow > 1 && q > .3 && onq) { slow = 0; q = Math.max(.3, q - (mid > 34 ? .3 : .15)); onq(q); from = n + 700; } } else slow = 0; }
   function frame(n) {
     var raw = n - lt, dt = Math.min(.05, raw / 1000); lt = n;
     if (glide) { var u = Math.min(1, (n - glide.t) / glide.ms), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; scrollTo(0, glide.a + (glide.b - glide.a) * e); if (u >= 1) glide = null; }
     pos += (want - pos) * (reduce ? 1 : Math.min(1, dt * 5)); if (Math.abs(want - pos) < .0004) pos = want;
-    if (!window._hold) { if (draw && !doc.hidden) { draw(pos, reduce ? 0 : (n - t0) / 1000, dt); if (raw < 160) { sum += raw; cnt++; } if (cnt >= 50) { var av = sum / cnt; sum = cnt = 0; if (av > 23 && q > .56 && onq) { q = Math.max(.55, q * .82); onq(q); } } } requestAnimationFrame(frame); }
+    if (!window._hold) { if (draw && !doc.hidden) { draw(pos, reduce ? 0 : (n - t0) / 1000, dt); pace(n, raw); } requestAnimationFrame(frame); }
   }
   /* prepares one kind of material in each frame, so that the page never freezes */
   function warm(R, S, C, done) {

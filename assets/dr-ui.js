@@ -437,7 +437,7 @@
     add('Pages', 'My 3D desk', 'Pick an object to open a section', P + '/#desk', 'fa-laptop', 'desk 3d menu explore');
     add('Pages', 'Leadership and service', 'Coordinator roles and volunteering', P + '/#leadership', 'fa-people-group', 'leadership volunteering coordinator service ignitron');
     add('Pages', 'Journey', 'Experience and education timeline', P + '/#journey', 'fa-route', 'journey experience education timeline internship');
-    add('Pages', 'Student projects', 'Projects I guided', P + '/#student-projects', 'fa-user-graduate', 'student projects guided mentoring pbl final year batch echo');
+    add('Pages', 'Guided projects', 'By students I guided', P + '/#student-projects', 'fa-user-graduate', 'student projects guided mentoring pbl final year batch echo');
     add('Pages', 'Certifications', 'Programmes and courses completed', P + '/#certs', 'fa-certificate', 'certifications certificates courses');
     add('Pages', 'Contact', 'Send a message or email', P + '/#contact', 'fa-envelope', 'contact email message chat');
     add('Pages', 'All projects', 'Research demos, teaching tools and apps', P + '/Projects/', 'fa-layer-group', 'projects work apps');
