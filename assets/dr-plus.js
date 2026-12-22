@@ -23,20 +23,21 @@
   }
 
   /* ---------- 2. the avatar in the visitor's room (Android: Scene Viewer, iPhone: AR Quick Look) ---------- */
-  var UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), DROID = /Android/.test(UA);
+  var UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), DROID = /Android/.test(UA) || !IOS && /Linux/.test(UA) && matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches; /* the second test finds Android phones that ask for the desktop site */
   function place() {
     var f = SITE + '/assets/ar/deekshith-' + outfit();
     if (IOS) { var a = doc.createElement('a'); if (!a.relList || !a.relList.supports || !a.relList.supports('ar')) return false; a.rel = 'ar'; a.href = f + '.usdz#allowsContentScaling=1'; a.appendChild(new Image()); a.style.display = 'none'; doc.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 1000); return true; }
-    if (DROID) { location.href = 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(f + '.glb') + '&mode=ar_preferred&resizable=true&title=' + encodeURIComponent('Deekshith R') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(SITE + '/?room=help') + ';end;'; return true; }
+    if (DROID) { var l = doc.createElement('a'); l.href = 'intent://arvr.google.com/scene-viewer/1.2?file=' + encodeURIComponent(f + '.glb') + '&mode=ar_preferred&resizable=true&title=' + encodeURIComponent('Deekshith R') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(SITE + '/?room=open') + ';end;'; doc.body.appendChild(l); l.click(); l.remove(); return true; }
     return false;
   }
-  function room(mode) {
-    var phone = IOS || DROID; if (phone && !mode && place()) return;
-    var h = mode === 'open' && phone ? '<p>Point your camera at the floor or a table. The avatar appears there, and you can move it, turn it and resize it.</p><button type="button" class="dr-btn pri big" data-place><i class="fa-solid fa-cube" aria-hidden="true"></i> Place Deekshith in my room</button>'
-      : mode === 'help' || phone ? '<p>This phone or browser could not open the room view. Please try again in Chrome on Android or Safari on iPhone. You can still turn the avatar on the page with your finger.</p>'
-        : '<div class="dr-qr"><img src="' + HERE + 'assets/ar/qr.svg" width="196" height="196" alt="QR code that opens the room view on a phone"><div><p><b>Scan this with your phone camera.</b></p><p>Then tap the button that appears, and point the camera at the floor or a table. The avatar stands there at about 1 metre tall. You can move it, turn it and resize it.</p><p class="s">Works on most recent Android phones and iPhones.</p></div></div>';
-    dialog('Deekshith in your room', h, function (o, close) { var p = $('[data-place]', o); if (p) p.addEventListener('click', function () { if (place()) close(); else { close(); room('help'); } }); });
+  /* the button opens the camera with the avatar in it; phones can also place him on the real floor */
+  var opening = false; function room() {
+    if (opening || $('.rm')) return; opening = true;
+    function open() { opening = false; window.DRRoom({ place: IOS || DROID ? place : null, phone: IOS || DROID ? null : qr }); }
+    if (window.DRRoom) { open(); return; }
+    var x = doc.createElement('script'); x.src = HERE + 'assets/dr-room.js?v=1'; x.onload = open; x.onerror = function () { opening = false; qr(); }; doc.head.appendChild(x);
   }
+  function qr() { dialog('Deekshith in your room', '<div class="dr-qr"><img src="' + HERE + 'assets/ar/qr.svg" width="196" height="196" alt="QR code that opens the room view on a phone"><div><p><b>Scan this with your phone camera.</b></p><p>The room view opens on your phone. Tap "Stand on my floor" and point the camera at the floor or a table. You can move him, turn him and resize him.</p><p class="s">Placing him on the floor works on most recent Android phones and iPhones.</p></div></div>'); }
   function dialog(title, inner, ready) {
     var last = doc.activeElement, o = doc.createElement('div'); o.className = 'dr-sheet'; o.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="hd"><b>' + esc(title) + '</b><button type="button" class="x" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="bd">' + inner + '</div></div>';
     doc.body.appendChild(o); requestAnimationFrame(function () { o.classList.add('on'); });
@@ -166,7 +167,7 @@
   }
   function init() {
     tools(); skills(); world();
-    var q = location.search; if (/[?&]room=/.test(q)) { room(/room=help/.test(q) ? 'help' : 'open'); history.replaceState(null, '', location.pathname + location.hash); }
+    var q = location.search; if (/[?&]room=/.test(q)) { room(); history.replaceState(null, '', location.pathname + location.hash); }
     if (/[?&]tour=1/.test(q)) { history.replaceState(null, '', location.pathname); dialog('A short tour', '<p>My avatar can walk you through this site in about a minute, with voice and captions.</p><button type="button" class="dr-btn pri big" data-place><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Start the tour</button>', function (o, close) { $('[data-place]', o).addEventListener('click', function () { close(); tour.start(); }); }); }
     doc.addEventListener('click', function (e) { if (e.target.closest('[data-tour]')) { e.preventDefault(); tour.start(); } });
   }

@@ -188,7 +188,7 @@
     'so+=c*cl*pow(1.-nv,3.)*(am+key*sh*max(nl+.3,0.))*.55;' +
     'if(q.y<430.&&dk>.01){vec3 t=normalize(uR*vec3(q.x*.0012,.35,-1.));t=normalize(t-n*dot(t,n));float s1=dot(normalize(t+n*(.10+lu*2.2)),H),s2=dot(normalize(t-n*(.12-lu*2.)),H);so+=dk*sh*key*(vec3(.075)*pow(max(0.,1.-s1*s1),70.)+vec3(.10,.062,.042)*pow(max(0.,1.-s2*s2),16.))*smoothstep(-.2,.4,nl);}' +
     'L+=so;float ri=pow(1.-nv,3.)*smoothstep(-.1,.7,dot(n,normalize(vec3(.7,.3,-.65))))*smoothstep(.2,.7,ao);L+=(c+.05)*ri*vec3(.7,.95,1.3)*1.25;L=tone(L*1.04);o=vec4(pow(max(L,0.),vec3(1./2.2)),1.);}';
-  var VIEWS = { full: null, bust: [-6, -34, 716, 1000], talk: [-56, -52, 766, 1120] }; /* part of the figure that is shown, in the pixels of the original picture */
+  var VIEWS = { full: null, bust: [-6, -34, 716, 1000], talk: [-56, -52, 766, 1120], stand: [-62, -44, 738, 2186] }; /* part of the figure that is shown, in the pixels of the original picture */
   function outfitName() { try { return localStorage.getItem('dr-outfit') === 'casual' ? 'casual' : 'formal'; } catch (e) { return 'formal'; } }
   function avatar360(box, opt) {
     opt = opt || {}; var cv = doc.createElement('canvas'), GO = { alpha: true, premultipliedAlpha: true, antialias: true }, gl = cv.getContext('webgl2', GO), real = !!gl, view = VIEWS[opt.view || box.getAttribute('data-view') || 'full'];
@@ -224,7 +224,7 @@
         prog(VS4, FS4); prog(VSS, FSS); fb = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SN, SN); [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
         gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, gl.getParameter(gl.TEXTURE_BINDING_2D), 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.polygonOffset(1.6, 3);
         var nz = function (v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }, L = nz([-.62, .60, .50]), X = nz([L[2], 0, -L[0]]), Y = [L[1] * X[2] - L[2] * X[1], L[2] * X[0] - L[0] * X[2], L[0] * X[1] - L[1] * X[0]];
-        each(function (u) { gl.uniform3fv(u.uL, L); gl.uniform3fv(u.uLx, X); gl.uniform3fv(u.uLy, Y); gl.uniform4f(u.uC, 0, view ? .52 : 0, 0, view ? .8 : 1.14); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uMat, 1); gl.uniform1i(u.uSh, 2); });
+        each(function (u) { gl.uniform3fv(u.uL, L); gl.uniform3fv(u.uLx, X); gl.uniform3fv(u.uLy, Y); var bust = view && view[3] < 1500; gl.uniform4f(u.uC, 0, bust ? .52 : 0, 0, bust ? .8 : 1.14); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uMat, 1); gl.uniform1i(u.uSh, 2); });
       } else prog(VS3, FS3);
       each(function (u) { gl.uniform1f(u.uD, D); }); wear(first);
       function paint(Z) {
@@ -302,6 +302,7 @@
         front: function () { free = false; home = Math.round(yaw / TAU) * TAU; kick(); }, face: function (a) { aim = a; kick(); }, talk: function (on) { talking = !!on; kick(); }, level: function (v) { lvl = v; }, hop: function () { hop = performance.now(); kick(); },
         still: function (o) { calm = true; vis = true; jaw = o.jaw || 0; hy = o.hy || 0; hp = o.hp || 0; yaw = o.yaw || 0; pitch = 0; draw(performance.now()); pose.B = o.blink || 0; pose.J = o.jaw || 0; paint(pose); return cv; },
         outfit: function (k) { return outfit(k).then(function (s) { if (s === cur) return; if (calm || view) { wear(s); kick(); } else whole(1500, function () { wear(s); }); }); },
+        snap: function () { if (raf) cancelAnimationFrame(raf); var w = vis; vis = true; draw(performance.now()); vis = w; return cv; },
         end: function () { dead = true; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); cv.remove(); }
       };
       doc.addEventListener('dr-outfit', function (e) { if (!dead) box.dr360.outfit(e.detail); });
