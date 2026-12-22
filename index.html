@@ -95,6 +95,19 @@ header.scrolled .nav{background:rgba(6,13,27,.85);box-shadow:0 10px 40px rgba(0,
 .scroll-cue:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--cyan);animation:wheel 1.8s infinite}
 @keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
 
+/* 3D desk and journey map */
+#desk{padding-bottom:40px}#desk .head{margin-bottom:10px;margin-left:auto;margin-right:auto;text-align:center}
+.desk3d{position:relative;width:min(1320px,100%);height:560px;margin:0 auto;touch-action:pan-y;-webkit-user-select:none;user-select:none}.desk3d canvas,.jview canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.desk3d.off,.desk3d.off+.none{display:none}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.labels button{position:absolute;left:0;top:0;pointer-events:auto;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:20px;border:1px solid var(--dr-line);background:color-mix(in srgb,var(--dr-panel) 86%,transparent);color:var(--dr-text);font:600 13px/1 Inter,sans-serif;white-space:nowrap;cursor:pointer;opacity:0;transition:opacity .4s,background .2s,color .2s;will-change:transform;box-shadow:0 8px 22px rgba(2,6,23,.25)}.ready .labels button{opacity:1}.labels button i{color:var(--dr-c1);font-size:12px}.labels button.on{background:linear-gradient(110deg,#0369a1,#4f46e5 60%,#7e22ce);color:#fff;border-color:transparent}.labels button.on i{color:#fff}
+.desk-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:14px}.desk-nav a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:600;font-size:14px;transition:border-color .2s,transform .2s}.desk-nav i{color:var(--cyan);font-size:13px}@media(hover:hover){.desk-nav a:hover{border-color:var(--cyan);transform:translateY(-2px)}}
+.jmap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 26px;margin-bottom:76px;border:1px solid var(--line);border-radius:28px;background:var(--card);overflow:hidden}.jview{position:relative;height:560px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.jview .labels button b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(148,163,184,.25);font-size:11px}
+.jside{padding:26px 26px 14px 0;display:flex;flex-direction:column}.jtabs{display:flex;flex-wrap:wrap;gap:8px}.jtabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:600 13px Inter,sans-serif;cursor:pointer}.jtabs button b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(56,189,248,.16);color:var(--cyan);font-size:11.5px}.jtabs button[aria-pressed="true"]{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}.jtabs .pl{background:linear-gradient(110deg,#0369a1,#4f46e5 60%,#7e22ce);color:#fff;border-color:transparent}
+.jcard{flex:1;margin-top:20px}.jcard .in{padding-left:20px;border-left:4px solid var(--c)}.jcard .w{font-size:13px;font-weight:600;color:var(--muted)}.jcard h3{font-size:30px;margin:4px 0 2px}.jcard p{color:var(--muted)}.jcard ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}.jcard li{display:flex;gap:13px;animation:skIn .4s both;animation-delay:calc(var(--n)*80ms)}.jcard li>i{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;font-size:15px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}html[data-theme="light"] .jcard li>i{color:color-mix(in srgb,var(--c) 55%,#0f172a)}.jcard li b{display:block;font-size:15px;line-height:1.4}.jcard li span{display:block;font-size:13.5px;color:var(--muted)}.jcard li button{margin-top:7px;min-height:36px;padding:0 13px;border-radius:10px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.08);color:var(--text);font:600 13px Inter,sans-serif;cursor:pointer}
+.jnote{grid-column:1/-1;padding:0 24px 16px;font-size:12.5px;color:var(--muted)}
+.labels button:focus-visible,.jtabs button:focus-visible,.desk-nav a:focus-visible,.jcard button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+@media(max-width:900px){.jmap{grid-template-columns:minmax(0,1fr)}.jview{height:430px}.jside{padding:4px 18px 10px}.jcard h3{font-size:25px}.desk3d{height:560px}.labels button{font-size:12px;padding:0 10px;min-height:30px}.jview .labels button:not(.on){font-size:0;gap:0;padding:0 6px}}
+@media(prefers-reduced-motion:reduce){.jcard li{animation:none}}
+.desk3d:not(.ready):not(.off):before,.jview:not(.ready):not(.off):before{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--cyan);animation:drSpin 1s linear infinite}@keyframes drSpin{to{transform:rotate(360deg)}}
 /* student projects */
 .sp{display:flex;flex-direction:column}.sp .pts{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:10px}.sp .pts li{position:relative;padding-left:22px;color:var(--muted);font-size:14.5px;line-height:1.55}.sp .pts li:before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:3px;background:var(--grad);transform:rotate(45deg)}.sp .pts b{color:var(--text);font-weight:600}
 .sp .tech{margin-top:auto;display:flex;flex-wrap:wrap;gap:7px}.sp .tech span{padding:5px 11px;border-radius:20px;font-size:12.5px;font-weight:600;color:var(--cyan);background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.22)}html[data-theme="light"] .sp .tech span{color:#075985;background:rgba(2,132,199,.08)}
@@ -387,6 +400,7 @@ html[data-theme="light"] .chat{background:#fff}
 @media(prefers-reduced-motion:reduce){.pub-badge,.cert,.cert .lg{transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/dr-ui.css">
+<link rel="stylesheet" href="assets/dr-plus.css">
 <script>try{var t=localStorage.getItem('dr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 </head>
 <body data-dr-site="main">
@@ -397,7 +411,7 @@ html[data-theme="light"] .chat{background:#fff}
 <header id="top">
  <div class="wrap">
   <nav class="nav">
-   <a href="#home" class="brand"><span class="logo"><img src="images/avatar.png" alt="Deekshith R avatar"></span>Deekshith R</a>
+   <a href="#home" class="brand"><span class="logo"><img src="images/avatar-formal-face.webp" alt="Deekshith R avatar"></span>Deekshith R</a>
    <ul class="links" id="links">
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
@@ -434,7 +448,7 @@ html[data-theme="light"] .chat{background:#fff}
   </div>
   <div class="globe-wrap">
    <canvas id="globe" aria-hidden="true"></canvas>
-   <div class="dr-stage" data-dr-3d="full" data-model="images/avatar-360.bin" data-skin="images/avatar-360.webp" data-img="images/avatar-full-hd.webp" data-depth="images/avatar-full-depth.png"><img src="images/avatar-full-hd.webp" alt="Deekshith R, full avatar"></div>
+   <div class="dr-stage" data-dr-3d="full" data-model data-img="images/avatar-formal-hd.webp" data-depth="images/avatar-full-depth.png"><img src="images/avatar-formal-hd.webp" alt="Deekshith R, full avatar in a blazer"></div>
    <div class="tag t1" aria-hidden="true"><i class="fa-solid fa-microchip"></i> Edge AI</div>
    <div class="tag t2" aria-hidden="true"><i class="fa-solid fa-database"></i> Data Engineering</div>
    <div class="tag t3" aria-hidden="true"><i class="fa-solid fa-network-wired"></i> Computer Networks</div>
@@ -450,11 +464,19 @@ html[data-theme="light"] .chat{background:#fff}
  </div>
 </div>
 
+<section id="desk">
+ <div class="wrap">
+  <div class="head reveal"><span class="kicker">Explore</span><h2>Pick something from <span class="grad-text">my desk</span></h2><p>Every object opens a part of this site. Tap one, or drag to look around.</p></div>
+ </div>
+ <div class="desk3d" data-world="desk"><div class="labels"></div></div>
+ <div class="wrap"><nav class="desk-nav" aria-label="Open a section"><a href="#live" data-desk="projects"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Projects</a><a href="#research" data-desk="research"><i class="fa-solid fa-helicopter" aria-hidden="true"></i> Research</a><a href="#research" data-desk="papers"><i class="fa-solid fa-book" aria-hidden="true"></i> Papers</a><a href="#teaching" data-desk="teaching"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Teaching</a><a href="#certs" data-desk="certs"><i class="fa-solid fa-certificate" aria-hidden="true"></i> Certificates</a><a href="#journey" data-desk="journey"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Journey</a><a href="#contact" data-desk="contact"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Contact</a></nav></div>
+</section>
+
 <section id="about">
  <div class="wrap">
   <div class="about">
    <div class="idcard reveal" data-tilt="10">
-    <div class="orbit" data-dr-orbit><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono" data-dr-3d="circle" data-img="images/avatar-bust-hd.webp" data-depth="images/avatar-bust-depth.png" data-host=".idcard"><img src="images/avatar-bust-hd.webp" alt="Deekshith R avatar" onerror="this.remove()"><span>DR</span></div></div>
+    <div class="orbit" data-dr-orbit><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div class="mono" data-dr-3d="bust" data-model data-view="bust"><img src="images/avatar-formal-face.webp" alt="Deekshith R avatar" onerror="this.remove()"><span>DR</span></div></div>
     <div class="nm">Deekshith R</div>
     <div class="rl">Assistant Professor<br>Information Science &amp; Engineering</div>
    </div>
@@ -472,6 +494,13 @@ html[data-theme="light"] .chat{background:#fff}
     </div>
    </div>
   </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="wrap">
+  <div class="head reveal"><span class="kicker">Skills</span><h2>Every skill, <span class="grad-text">with proof</span></h2><p>Tap a skill to see the paper, project, course or certificate behind it. Drag the map to turn it.</p></div>
+  <div class="sk-grid"><div class="sk-map" role="group" aria-label="Skills map"><canvas aria-hidden="true"></canvas></div><div class="sk-panel" aria-live="polite"></div></div>
  </div>
 </section>
 
@@ -503,6 +532,7 @@ html[data-theme="light"] .chat{background:#fff}
      <div class="auth">Deekshith R, Pooja M V &nbsp;|&nbsp; International Journal of Engineering Research &amp; Technology, ISSN 2278-0181</div>
      <div class="acts" data-paper="ijert">
       <button type="button" data-preview="ijert"><i class="fa-solid fa-eye"></i> Preview the paper</button>
+      <a href="publications/ijert-2026/story/"><i class="fa-solid fa-helicopter"></i> Watch the 3D story</a>
       <a href="publications/ijert-2026/"><i class="fa-solid fa-file-lines"></i> Paper page</a>
       <a href="https://deekshith-r.github.io/Projects/apps/drone-crop-health/"><i class="fa-solid fa-play"></i> Open the simulator</a>
      </div>
@@ -552,11 +582,12 @@ html[data-theme="light"] .chat{background:#fff}
   <div class="head reveal" style="margin:60px 0 26px"><h2 style="font-size:clamp(24px,3vw,32px)">Interactive tools I built for these <span class="grad-text">courses</span></h2></div>
   <div class="live">
    <a class="lp reveal" href="https://deekshith-r.github.io/Projects/apps/cn-lab-toolkit/"><span class="k">Computer Networks</span><h4>CN Lab Toolkit</h4><p>Subnetting and VLSM, CRC, Hamming code, Dijkstra routing and sliding window animations.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
+   <a class="lp reveal" style="--d:.08s" href="https://deekshith-r.github.io/Projects/apps/ada-visualizer/"><span class="k">Algorithms (ADA)</span><h4>ADA Visualizer</h4><p>Sorting, shortest path, knapsack and N-Queens, one step at a time with pseudocode.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
    <a class="lp reveal" style="--d:.08s" href="https://deekshith-r.github.io/Projects/apps/file-structures-visualizer/"><span class="k">File Structures</span><h4>File Structures Visualizer</h4><p>B-tree insertion with node splits, and hashing with four collision strategies.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
    <a class="lp reveal" style="--d:.16s" href="https://deekshith-r.github.io/Projects/apps/mapreduce-simulator/"><span class="k">Big Data Analytics</span><h4>MapReduce Simulator</h4><p>Word count stage by stage: map, combine, partition, shuffle and reduce.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
    <a class="lp reveal" href="https://deekshith-r.github.io/Projects/apps/stream-processing-dashboard/"><span class="k">Real-Time Data Processing</span><h4>Stream Processing Dashboard</h4><p>Windows, watermarks, late events and anomaly detection on a live sensor stream.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
    <a class="lp reveal" style="--d:.08s" href="https://deekshith-r.github.io/Projects/apps/edge-ai-classifier/"><span class="k">Edge AI</span><h4>Edge AI Image Classifier</h4><p>On-device MobileNet inference with a GPU versus CPU latency benchmark.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
-   <a class="lp reveal" style="--d:.16s" href="https://deekshith-r.github.io/Projects/#work"><span class="k">All projects</span><h4>17 live projects</h4><p>Research demos, teaching tools and applications, all open in the browser.</p><span class="o">Browse all <i class="fa-solid fa-arrow-right"></i></span></a>
+   <a class="lp reveal" style="--d:.16s" href="https://deekshith-r.github.io/Projects/#work"><span class="k">All projects</span><h4>18 live projects</h4><p>Research demos, teaching tools and applications, all open in the browser.</p><span class="o">Browse all <i class="fa-solid fa-arrow-right"></i></span></a>
   </div>
   <div class="approach">
    <div class="reveal"><i class="fa-solid fa-diagram-project"></i>CO-PO mapping and RBT levels</div>
@@ -631,7 +662,7 @@ html[data-theme="light"] .chat{background:#fff}
    <a class="lp reveal" style="--d:.16s" href="https://deekshith-r.github.io/Projects/apps/visionroutex/"><span class="k">Research</span><h4>VisionRouteX Smart Mobility</h4><p>Traffic simulation, congestion forecasting and A* re-routing.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
    <a class="lp reveal" href="https://deekshith-r.github.io/Projects/apps/face-attendance/"><span class="k">AI</span><h4>Face Recognition Attendance</h4><p>Register students and mark attendance from the webcam.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
    <a class="lp reveal" style="--d:.08s" href="https://deekshith-r.github.io/Projects/apps/library-management/"><span class="k">Application</span><h4>Library Management System</h4><p>Catalogue, circulation with fines, analytics and backup.</p><span class="o">Open <i class="fa-solid fa-arrow-right"></i></span></a>
-   <a class="lp reveal" style="--d:.16s" href="https://deekshith-r.github.io/Projects/#work"><span class="k">17 projects</span><h4>See every project</h4><p>Research demos, teaching tools, security apps and more.</p><span class="o">Browse all <i class="fa-solid fa-arrow-right"></i></span></a>
+   <a class="lp reveal" style="--d:.16s" href="https://deekshith-r.github.io/Projects/#work"><span class="k">18 projects</span><h4>See every project</h4><p>Research demos, teaching tools, security apps and more.</p><span class="o">Browse all <i class="fa-solid fa-arrow-right"></i></span></a>
   </div>
  </div>
 </section>
@@ -639,6 +670,7 @@ html[data-theme="light"] .chat{background:#fff}
 <section id="journey">
  <div class="wrap">
   <div class="head reveal" style="margin-left:auto;margin-right:auto;text-align:center"><span class="kicker">Journey</span><h2>Experience &amp; <span class="grad-text">education</span></h2></div>
+  <div class="jmap reveal"><div class="jview" data-world="map"><div class="labels"></div></div><div class="jside"><div class="jtabs" role="group" aria-label="Places"></div><div class="jcard" aria-live="polite"></div></div><p class="jnote">Karnataka, with 2011 census districts. Drag the map to turn it.</p></div>
   <div class="tracks" id="tl">
    <div class="track">
     <h3 class="tk reveal"><i class="fa-solid fa-briefcase"></i>Experience</h3>
@@ -692,7 +724,7 @@ html[data-theme="light"] .chat{background:#fff}
     <div data-dr-time style="margin-top:16px"></div>
    </div>
    <div class="chat" aria-live="polite">
-    <div class="top"><span class="av"><img src="images/avatar.png" alt=""></span><div><b>Message Deekshith</b><small>Usually replies within a day</small></div></div>
+    <div class="top"><span class="av"><img src="images/avatar-formal-face.webp" alt=""></span><div><b>Ask, or leave a message</b><small>Quick answers here, personal replies within a day</small></div></div>
     <div class="msgs" id="msgs"></div>
     <div class="opts" id="opts"></div>
     <form class="inrow" id="chatForm" autocomplete="on" novalidate hidden><input id="chatIn" placeholder="Type your answer..." aria-label="Your answer"><button id="chatSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form>
@@ -786,38 +818,6 @@ if(cv&&cv.getContext){
 }
 
 
-/* conversational contact */
-var msgs=document.getElementById('msgs'),opts=document.getElementById('opts'),cin=document.getElementById('chatIn'),cform=document.getElementById('chatForm'),data={},stepI=0,started=false;
-var steps=[
- {ask:'Hi, I am Deekshith. Thanks for stopping by! What is your name?',key:'Name',ph:'Your name',ok:function(v){return v.length>1}},
- {ask:function(){return'Nice to meet you, '+data.Name.split(' ')[0]+'. What would you like to talk about?'},key:'Topic',choices:['Research collaboration','Guest lecture or workshop','Student mentoring','Something else']},
- {ask:'Great. Tell me a little more: a few lines about your idea or question.',key:'Message',ph:'Your message',ok:function(v){return v.length>4}},
- {ask:'And your email, so I can reply?',key:'Email',ph:'you@example.com',ok:function(v){return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)},err:'That email does not look right. Please check it.'}];
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function bubble(t,me){var b=document.createElement('div');b.className='bub '+(me?'me':'you');b.innerHTML=t;msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight}
-function say(t,cb){var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;setTimeout(function(){ty.remove();bubble(t,true);if(cb)cb()},reduce?0:650)}
-function ask(){var st=steps[stepI];opts.innerHTML='';say(typeof st.ask==='function'?st.ask():st.ask,function(){if(st.choices){cform.hidden=true;opts.innerHTML=st.choices.map(function(c,i){return'<button type="button" style="animation-delay:'+i*.06+'s">'+c+'</button>'}).join('')}else{cform.hidden=false;cin.placeholder=st.ph;cin.type=st.key==='Email'?'email':'text';cin.enterKeyHint=st.key==='Email'?'send':'next';cin.autocomplete=st.key==='Email'?'email':(st.key==='Name'?'name':'off');if(fine)cin.focus({preventScroll:true})}})}
-function answer(v){var st=steps[stepI];v=v.trim();if(st.ok&&!st.ok(v)){say(st.err||'Could you add a bit more?');return}data[st.key]=v;bubble(esc(v),false);cin.value='';stepI++;if(stepI<steps.length)ask();else finish()}
-function finish(){cform.hidden=true;say('Thanks, '+esc(data.Name.split(' ')[0])+'! Here is your message:<br><b>'+esc(data.Topic)+'</b>: '+esc(data.Message)+'<br><small>I will reply to '+esc(data.Email)+'</small>',function(){opts.innerHTML='<button type="button" data-act="send" class="go"><i class="fa-solid fa-paper-plane"></i> Send message</button><button type="button" data-act="restart">Start over</button>'})}
-var W3KEY='8d432b41-d578-4eaa-b029-18a8e093935a',INBOX='deekshithr2002@gmail.com';
-function mailBody(){return data.Message+'\n\nFrom: '+data.Name+' ('+data.Email+')\nTopic: '+data.Topic}
-function deliver(){var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},15000);
- return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl?ctl.signal:undefined,
-  body:JSON.stringify({access_key:W3KEY,subject:'Website message: '+data.Topic+' from '+data.Name,from_name:'Deekshith R website',name:data.Name,email:data.Email,topic:data.Topic,message:data.Message,page:location.href,botcheck:false})})
- .then(function(r){return r.json().catch(function(){return{}}).then(function(j){clearTimeout(tm);if(!r.ok||j.success!==true)throw new Error(j.message||('HTTP '+r.status));return j})},function(e){clearTimeout(tm);throw e})}
-function copyText(t,btn){function done(){btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';setTimeout(function(){btn.innerHTML='<i class="fa-regular fa-copy"></i> Copy message'},1800)}
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
- function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
-function send(){opts.innerHTML='';say('Sending your message...',function(){deliver().then(function(){say('Delivered! I usually reply within a day at '+esc(data.Email)+'.');opts.innerHTML='<button type="button" data-act="restart">Send another message</button>'}).catch(function(){say('Sorry, the message could not be sent right now. You can try again, or send it by email: it is already written for you.');opts.innerHTML='<button type="button" data-act="send" class="go"><i class="fa-solid fa-rotate-right"></i> Try again</button><button type="button" data-act="mail"><i class="fa-solid fa-envelope"></i> Email instead</button><button type="button" data-act="copy"><i class="fa-regular fa-copy"></i> Copy message</button>'})})}
-opts.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var act=b.dataset.act;
- if(!act){answer(b.textContent);return}
- if(act==='restart'){data={};stepI=0;msgs.innerHTML='';ask();return}
- if(act==='send'){send();return}
- if(act==='mail'){location.href='mailto:'+INBOX+'?cc=deekshithr.fet.scst@gmu.ac.in&subject='+encodeURIComponent(data.Topic+' - '+data.Name)+'&body='+encodeURIComponent(mailBody());return}
- if(act==='copy'){copyText('To: '+INBOX+'\nSubject: '+data.Topic+' - '+data.Name+'\n\n'+mailBody(),b);return}
-});
-cform.addEventListener('submit',function(e){e.preventDefault();if(cin.value.trim())answer(cin.value)});
-new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;ask()}},{threshold:.35}).observe(document.querySelector('.chat'));
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){b.innerHTML='<i class="fa-solid fa-check"></i>';setTimeout(function(){b.innerHTML='<i class="fa-regular fa-copy"></i>'},1500)}).catch(function(){prompt('Copy this email:',v)})})});
 document.getElementById('vcard').addEventListener('click',function(){var v=['BEGIN:VCARD','VERSION:3.0','N:R;Deekshith;;;','FN:Deekshith R','TITLE:Assistant Professor','ORG:GM University;Department of Information Science and Engineering','EMAIL;TYPE=WORK:deekshithr.fet.scst@gmu.ac.in','EMAIL;TYPE=HOME:deekshithr2002@gmail.com','URL:https://deekshith-r.github.io/','URL:https://www.linkedin.com/in/r-deekshith/','ADR;TYPE=WORK:;;GM University;Davanagere;Karnataka;;India','NOTE:Edge AI and Deep Learning researcher','END:VCARD'].join('\r\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Deekshith-R.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)});
@@ -825,5 +825,7 @@ document.getElementById('share').addEventListener('click',function(){var d={titl
 })();
 </script>
 <script src="assets/dr-ui.js" defer></script>
+<script src="assets/dr-chat.js" defer></script>
+<script src="assets/dr-plus.js" defer></script>
 </body>
 </html>

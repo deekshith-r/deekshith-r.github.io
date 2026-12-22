@@ -8,6 +8,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   var SITE = 'https://deekshith-r.github.io';
+  var HERE = doc.currentScript && /assets\/dr-ui\.js/.test(doc.currentScript.src) ? doc.currentScript.src.replace(/assets\/dr-ui\.js.*$/, '') : SITE + '/'; /* where the shared files are */
   var site = (doc.body && doc.body.getAttribute('data-dr-site')) || 'other';
   var AVATAR = SITE + '/images/avatar.png';
 
@@ -144,91 +145,125 @@
       if (mode !== 'circle') setTimeout(greet, 900);
     }).catch(function () { if (cv.parentNode) cv.remove(); box.classList.remove('dr-3d-on'); });
   }
-  /* ---------- 1b. 360-degree avatar: a full 3D figure with sides and back. Drag, swipe or use the arrow keys to turn it ---------- */
-  var VS3 = 'attribute vec3 aP;attribute vec4 aN;attribute vec2 aT;uniform vec3 uLo,uSz,uT;uniform vec2 uS;uniform mat3 uR;uniform vec4 uP;uniform float uD;varying vec2 vT;varying vec3 vN;varying float vA;' +
-    'void main(){vec3 p=uR*((uLo+aP*uSz)*vec3(uS.x,uS.y,uS.x))+uT;vT=aT;vN=uR*aN.xyz;vA=aN.w;float w=uD-p.z;gl_Position=vec4(p.x*uP.x+uP.z*w,p.y*uP.y+uP.w*w,-p.z*.2*w,w);}';
-  var FS3 = 'precision mediump float;uniform sampler2D uTex;varying vec2 vT;varying vec3 vN;varying float vA;' +
-    'void main(){vec3 c=texture2D(uTex,vT,-.6).rgb;vec3 n=normalize(vN);float d=max(dot(n,vec3(-.352,.553,.755)),0.);float r=pow(1.-clamp(n.z,0.,1.),2.4)*clamp(vA*1.7-.6,0.,1.);' +
-    'gl_FragColor=vec4(c*(.82+.3*d)+vec3(.35,.62,1.)*r*.26,1.);}';
-  function avatar360(box) {
-    var cv = doc.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
-    if (!gl || !window.fetch) return avatar3d(box);
+  /* ---------- 1b. 360-degree avatar: a full 3D figure with sides and back that can turn, look, blink, speak and change outfit ---------- */
+  var VS3 = 'attribute vec4 aP,aN;attribute vec2 aT;uniform vec3 uLo,uSz,uT;uniform vec2 uS;uniform mat3 uR,uH;uniform vec4 uP;uniform float uD,uJ;varying vec2 vT;varying vec3 vN,vQ;varying float vA;' +
+    'void main(){vec3 p=uLo+aP.xyz*uSz;vQ=vec3(p.x*1078.+17.,1078.-p.y*1078.,p.z*1078.-20.);float u=vQ.x/82.,l=max(0.,1.-u*u),y=560.-16.*min(u*u,1.3);' + /* vQ: place on the face, measured from the mouth */
+    'float j=max(sqrt(l)*clamp((vQ.y-y)/6.5,0.,1.),smoothstep(575.,625.,vQ.y)*(1.-smoothstep(95.,185.,abs(vQ.x))))*smoothstep(40.,95.,vQ.z)*aP.w;p.y-=uJ*j;p.z-=uJ*j*.3;' +
+    'vec3 h=vec3(-.002,.36,-.02),n=mix(aN.xyz,uH*aN.xyz,aP.w);p=mix(p,uH*(p-h)+h,aP.w);p=uR*(p*vec3(uS.x,uS.y,uS.x))+uT;vT=aT;vN=uR*n;vA=aN.w;float w=uD-p.z;gl_Position=vec4(p.x*uP.x+uP.z*w,p.y*uP.y+uP.w*w,-p.z*.2*w,w);}';
+  var FS3 = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform sampler2D uTex;uniform float uJ,uB;varying vec2 vT;varying vec3 vN,vQ;varying float vA;' +
+    'vec3 lid(vec3 c,float x,float w,float b,float s){float u=(vQ.x-x)/w,a=1.-u*u;if(a<=0.)return c;float q=pow(a,.7),t=b-s*u-57.*q,e=b-s*u+13.*q,l=mix(t,e-2.,uB),h=4.+7.*a;' +
+    'return mix(c,mix(vec3(.975,.705,.55)*(.94+.08*(vQ.y-t)/70.),vec3(.085,.09,.14),smoothstep(l-h-1.5,l-h+1.,vQ.y)),smoothstep(t-1.5,t+1.,vQ.y)*(1.-smoothstep(l-1.,l+1.,vQ.y)));}' +
+    'void main(){vec3 c=texture2D(uTex,vT,-.6).rgb;if(vQ.z>40.){if(uB>.01&&vQ.y<400.){c=lid(c,-98.,66.,370.,0.);c=lid(c,105.,71.,363.5,3.5);}' +
+    'float u=vQ.x/82.;if(uJ>.0004&&abs(u)<1.){float t=(vQ.y-560.+16.*u*u)/6.5;c=mix(c,mix(vec3(.15,.035,.045),vec3(.66,.27,.27),smoothstep(.5,.95,t)*.85),smoothstep(-.02,.09,t)*(1.-smoothstep(.93,1.02,t))*smoothstep(0.,.25,1.-abs(u))*smoothstep(.0004,.004,uJ));}}' +
+    'vec3 n=normalize(vN);float d=max(dot(n,vec3(-.352,.553,.755)),0.);float r=pow(1.-clamp(n.z,0.,1.),2.4)*clamp(vA*1.7-.6,0.,1.);gl_FragColor=vec4(c*(.82+.3*d)+vec3(.35,.62,1.)*r*.26,1.);}';
+  var VIEWS = { full: null, bust: [-6, -34, 716, 1000], talk: [-56, -52, 766, 1120] }; /* part of the figure that is shown, in the pixels of the original picture */
+  function outfitName() { try { return localStorage.getItem('dr-outfit') === 'casual' ? 'casual' : 'formal'; } catch (e) { return 'formal'; } }
+  function avatar360(box, opt) {
+    opt = opt || {}; var cv = doc.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true }), view = VIEWS[opt.view || box.getAttribute('data-view') || 'full'];
+    if (!gl || !window.fetch) { if (!opt.view) avatar3d(box); return; }
     cv.className = 'dr-3d-cv'; cv.setAttribute('aria-hidden', 'true');
-    var M = [0.2, 0.2, 0.07, 0.07], D = 6, TAU = Math.PI * 2, host = box.closest('section') || box;
+    var M = view ? [0, 0, 0, 0] : [0.2, 0.2, 0.07, 0.07], D = 6, TAU = Math.PI * 2, host = box.closest('section') || box;
     cv.style.cssText = 'position:absolute;pointer-events:none;left:' + (-M[0] * 100) + '%;width:' + ((1 + M[0] + M[1]) * 100) + '%;top:' + (-M[2] * 100) + '%;height:' + ((1 + M[2] + M[3]) * 100) + '%';
-    Promise.all([fetch(box.getAttribute('data-model')).then(function (q) { if (!q.ok) throw new Error(q.status); return q.arrayBuffer(); }), loadImg(box.getAttribute('data-skin'))]).then(function (a) {
-      var buf = a[0], im = a[1], h = new DataView(buf), n = h.getUint32(4, true), ni = h.getUint32(8, true), f = [], i, o = 36;
-      if (h.getUint32(0) !== 0x44523344) throw new Error('model');
-      for (i = 0; i < 6; i++) f.push(h.getFloat32(12 + i * 4, true));
+    var calm = reduce, FILES = { formal: 'images/avatar-formal', casual: 'images/avatar-360' }, SETS = {}, cur = null, pr = null, U = {}, now0 = outfitName();
+    function files(k) { return Promise.all([fetch(HERE + FILES[k] + '.bin').then(function (q) { if (!q.ok) throw new Error(q.status); return q.arrayBuffer(); }), loadImg(HERE + FILES[k] + '.webp')]); }
+    function outfit(k) {
+      if (!SETS[k]) SETS[k] = files(k).then(function (a) {
+        var buf = a[0], h = new DataView(buf), n = h.getUint32(4, true), ni = h.getUint32(8, true), f = [], i, o = 36, vb = [];
+        if (h.getUint32(0) !== 0x44523344) throw new Error('model');
+        for (i = 0; i < 6; i++) f.push(h.getFloat32(12 + i * 4, true));
+        [8, 4, 4].forEach(function (b) { var B = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, B); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buf, o, n * b), gl.STATIC_DRAW); vb.push(B); o += n * b; });
+        var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(buf, o, ni * 2), gl.STATIC_DRAW); if (cur) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, cur.ib);
+        var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, a[1]); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (cur) gl.bindTexture(gl.TEXTURE_2D, cur.tx);
+        return { vb: vb, ib: ib, tx: tx, ni: ni, f: f, k: k };
+      });
+      return SETS[k];
+    }
+    function wear(s) {
+      cur = s; [['aP', 4, gl.UNSIGNED_SHORT, 8], ['aN', 4, gl.BYTE, 4], ['aT', 2, gl.UNSIGNED_SHORT, 4]].forEach(function (a, i) { var l = gl.getAttribLocation(pr, a[0]); gl.bindBuffer(gl.ARRAY_BUFFER, s.vb[i]); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, a[1], a[2], true, a[3], 0); });
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, s.ib); gl.bindTexture(gl.TEXTURE_2D, s.tx); gl.uniform3f(U.uLo, s.f[0], s.f[1], s.f[2]); gl.uniform3f(U.uSz, s.f[3], s.f[4], s.f[5]);
+    }
+    outfit(now0).then(function (first) {
       function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
-      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS3)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS3)); gl.linkProgram(pr);
+      pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS3)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS3)); gl.linkProgram(pr);
       if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link'); gl.useProgram(pr);
-      function put(nm, size, type, bytes) { var l = gl.getAttribLocation(pr, nm); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buf, o, n * bytes), gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, type, true, bytes, 0); o += n * bytes; }
-      put('aP', 3, gl.UNSIGNED_SHORT, 8); put('aN', 4, gl.BYTE, 4); put('aT', 2, gl.UNSIGNED_SHORT, 4);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(buf, o, ni * 2), gl.STATIC_DRAW);
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      var U = {}; ['uLo', 'uSz', 'uT', 'uS', 'uR', 'uP', 'uD'].forEach(function (x) { U[x] = gl.getUniformLocation(pr, x); });
-      gl.uniform3f(U.uLo, f[0], f[1], f[2]); gl.uniform3f(U.uSz, f[3], f[4], f[5]); gl.uniform1f(U.uD, D);
+      ['uLo', 'uSz', 'uT', 'uS', 'uR', 'uH', 'uP', 'uD', 'uJ', 'uB'].forEach(function (x) { U[x] = gl.getUniformLocation(pr, x); }); gl.uniform1f(U.uD, D); wear(first);
       gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
       /* the pose: home is the front; "free" means the visitor has turned it */
       var yaw = 0, pitch = 0, vy = 0, vp = 0, home = 0, free = false, drag = null, lastTouch = -1e9, lastPtr = -1e9, look = [0, 0], spin = null, hop = -1e9, t0 = performance.now(), last = t0, vis = true, raf = 0, hint = box.querySelector('.dr-turn');
+      var hy = 0, hp = 0, jaw = 0, talking = false, blink = t0 + 2200, aim = null, dead = false;
       function size() {
-        var r = cv.getBoundingClientRect(), dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1)), asp = 704 / 2156;
-        cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr)); gl.viewport(0, 0, cv.width, cv.height);
-        gl.uniform4f(U.uP, D / asp / (1 + M[0] + M[1]), D / (1 + M[2] + M[3]), (M[0] - M[1]) / (1 + M[0] + M[1]), (M[3] - M[2]) / (1 + M[2] + M[3])); kick();
+        var r = cv.getBoundingClientRect(), dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1)), asp = 704 / 2156; if (!r.width) return;
+        cv.width = Math.max(2, Math.round(cv.offsetWidth * dpr)); cv.height = Math.max(2, Math.round(cv.offsetHeight * dpr)); gl.viewport(0, 0, cv.width, cv.height);
+        if (view) { var w = view[2] - view[0], q = view[3] - view[1], a = cv.width / cv.height, k; if (w / q < a) w = q * a; else q = w / a; k = (view[0] + view[2]) / 2; gl.uniform4f(U.uP, D * 2156 / w, D * 2156 / q, (338 - k) * 2 / w, ((opt.top == null ? view[1] : opt.top) + q / 2 - 1078) * 2 / q); }
+        else gl.uniform4f(U.uP, D / asp / (1 + M[0] + M[1]), D / (1 + M[2] + M[3]), (M[0] - M[1]) / (1 + M[0] + M[1]), (M[3] - M[2]) / (1 + M[2] + M[3])); kick();
       }
       function bump(g, x, y) { var q = (g - x) / (y - x); return q <= 0 || q >= 1 ? 0 : Math.sin(q * Math.PI); }
-      function side() { var d = Math.round(((yaw % TAU) + TAU) % TAU * 180 / Math.PI) % 360; box.setAttribute('aria-valuenow', d); box.setAttribute('aria-valuetext', d < 45 || d > 315 ? 'Front' : d < 135 ? 'Right side' : d < 225 ? 'Back' : 'Left side'); }
-      function turn(by, ms) { spin = { from: yaw, by: by, t: performance.now(), ms: ms }; free = false; vy = 0; home = yaw + by; kick(); }
-      function whole(ms) { turn((Math.round(yaw / TAU) + 1) * TAU - yaw, ms); } /* one turn that always ends facing the front */
+      function side() { if (view) return; var d = Math.round(((yaw % TAU) + TAU) % TAU * 180 / Math.PI) % 360; box.setAttribute('aria-valuenow', d); box.setAttribute('aria-valuetext', d < 45 || d > 315 ? 'Front' : d < 135 ? 'Right side' : d < 225 ? 'Back' : 'Left side'); }
+      function turn(by, ms, half) { spin = { from: yaw, by: by, t: performance.now(), ms: ms, half: half }; free = false; vy = 0; home = yaw + by; kick(); }
+      function whole(ms, half) { turn((Math.round(yaw / TAU) + 1) * TAU - yaw, ms, half); } /* one turn that always ends facing the front */
       function used() { lastTouch = performance.now(); if (hint) hint.classList.add('off'); }
       function draw(now) {
-        raf = 0; if (!vis) return; var dt = Math.min(0.05, (now - last) / 1000), t = (now - t0) / 1000, moving = !reduce; last = now;
-        if (spin) { var q = Math.min(1, (now - spin.t) / spin.ms), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; yaw = spin.from + spin.by * e; pitch *= .94; moving = true; if (q >= 1) { spin = null; vy = vp = 0; side(); } }
+        raf = 0; if (!vis || dead) return; var dt = Math.min(0.05, (now - last) / 1000), t = (now - t0) / 1000, moving = !calm; last = now;
+        if (spin) { var q = Math.min(1, (now - spin.t) / spin.ms), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; yaw = spin.from + spin.by * e; pitch *= .94; moving = true; if (spin.half && e >= .5) { spin.half(); spin.half = null; } if (q >= 1) { spin = null; vy = vp = 0; side(); } }
         else if (drag) moving = true;
         else if (free) {
           yaw += vy * dt; vy *= Math.pow(.06, dt); pitch += (0 - pitch) * Math.min(1, dt * 1.6); if (Math.abs(vy) > .02 || Math.abs(pitch) > .002) moving = true;
-          if (!reduce && now - lastTouch > 6000) { free = false; home = Math.round(yaw / TAU) * TAU; vy = vp = 0; }
-        } else if (!reduce) { /* near the front: small sway, or a glance toward the pointer */
-          var idle = now - lastPtr > 2500, ty = home + (idle ? Math.sin(t * .42) * .2 : look[0]), tp = idle ? Math.sin(t * .63 + 1) * .035 : look[1], far = Math.min(1, .6 / Math.max(.001, Math.abs(ty - yaw)));
+          if (!calm && now - lastTouch > 6000) { free = false; home = Math.round(yaw / TAU) * TAU; vy = vp = 0; }
+        } else if (!calm) { /* near the front: small sway, or a glance toward the pointer */
+          var idle = now - lastPtr > 2500, ty = home + (aim ? aim[0] : idle ? Math.sin(t * .42) * .2 : look[0] * .72), tp = aim ? aim[1] : idle ? Math.sin(t * .63 + 1) * .035 : look[1] * .6, far = Math.min(1, .6 / Math.max(.001, Math.abs(ty - yaw)));
           vy += (ty - yaw) * 34 * far * dt; vy *= Math.pow(.0018, dt); yaw += vy * dt; vp += (tp - pitch) * 38 * dt; vp *= Math.pow(.0018, dt); pitch += vp * dt;
         }
+        /* head, jaw and eyelids */
+        var ho = !calm && !free && !drag && !spin, hy1 = 0, hp1 = 0, j1 = 0, bl = 0;
+        if (ho) { hy1 = aim ? aim[0] * .7 : now - lastPtr > 2500 ? Math.sin(t * .31 + 2) * .1 : look[0] * .55; hp1 = aim ? aim[1] : now - lastPtr > 2500 ? 0 : look[1]; }
+        if (talking && !calm) { hp1 += .035 * Math.sin(t * 4.3) + .02 * Math.sin(t * 7.7); hy1 += .05 * Math.sin(t * 1.9); j1 = Math.max(0, .5 * Math.sin(t * 17) + .34 * Math.sin(t * 26.3 + 1) + .3 * Math.sin(t * 5.1)) * .021; }
+        hy += (hy1 - hy) * Math.min(1, dt * 7); hp += (hp1 - hp) * Math.min(1, dt * 8); jaw += (Math.min(.018, j1) - jaw) * Math.min(1, dt * 26); if (jaw > .0002 || talking) moving = true;
+        if (!calm) { if (now > blink + 190) blink = now + 1800 + Math.random() * 3600; bl = bump(now, blink, blink + 190); }
         var g = (now - hop) / 1100, up = 0, sq = 0; if (g >= 0 && g <= 1) { up = g < .55 ? Math.sin(g / .55 * Math.PI) * .1 : 0; sq = .035 * bump(g, 0, .14) + .05 * bump(g, .52, .7); moving = true; }
-        var fl = reduce ? 0 : .028 * Math.sin(t * 1.15), br = reduce ? 0 : .005 * Math.sin(t * 1.8), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-        gl.uniformMatrix3fv(U.uR, false, [cy, -sp * -sy, cp * -sy, 0, cp, sp, sy, -sp * cy, cp * cy]);
-        gl.uniform3f(U.uT, -.013, fl + up - sq * .6, 0); gl.uniform2f(U.uS, 1 + sq * .6, 1 + br - sq);
+        var fl = calm || view ? 0 : .028 * Math.sin(t * 1.15), br = calm ? 0 : .005 * Math.sin(t * 1.8), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), a = Math.cos(hy), b = Math.sin(hy), c = Math.cos(hp), d = Math.sin(hp);
+        gl.uniformMatrix3fv(U.uR, false, [cy, -sp * -sy, cp * -sy, 0, cp, sp, sy, -sp * cy, cp * cy]); gl.uniformMatrix3fv(U.uH, false, [a, d * b, -c * b, 0, c, d, b, -d * a, c * a]);
+        gl.uniform1f(U.uJ, jaw); gl.uniform1f(U.uB, Math.pow(bl, .6)); gl.uniform3f(U.uT, -.013, fl + up - sq * .6, 0); gl.uniform2f(U.uS, 1 + sq * .6, 1 + br - sq);
         if (box.drShadow) { var z = 1 - (fl + up) * 1.6; box.drShadow.style.transform = 'translateX(-50%) scale(' + z.toFixed(3) + ')'; box.drShadow.style.opacity = (.55 * z).toFixed(2); }
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, ni, gl.UNSIGNED_SHORT, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, cur.ni, gl.UNSIGNED_SHORT, 0);
         if (moving) raf = requestAnimationFrame(draw);
       }
-      function kick() { if (!raf && vis) { last = performance.now(); raf = requestAnimationFrame(draw); } }
+      function kick() { if (!raf && vis && !dead) { last = performance.now(); raf = requestAnimationFrame(draw); } }
       box.appendChild(cv); size(); box.classList.add('dr-3d-on', 'dr-360');
       if (window.ResizeObserver) new ResizeObserver(size).observe(box); else addEventListener('resize', size);
-      box.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), yaw: yaw, pitch: pitch, far: false }; spin = null; vy = vp = 0; try { box.setPointerCapture(e.pointerId); } catch (x) {} box.classList.add('grab'); kick(); });
-      box.addEventListener('pointermove', function (e) {
-        if (!drag) return; var now = performance.now(), w = Math.max(200, box.offsetWidth * 1.6), dx = e.clientX - drag.x, dt = Math.max(8, now - drag.t);
-        if (!drag.far && Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 5) return; drag.far = true;
-        yaw = drag.yaw + (e.clientX - drag.x0) / w * Math.PI; if (e.pointerType === 'mouse') pitch = Math.max(-.32, Math.min(.32, drag.pitch + (e.clientY - drag.y0) / w * 1.1));
-        vy = vy * .6 + dx / w * Math.PI / dt * 1000 * .4; drag.x = e.clientX; drag.t = now; used();
-      });
-      function drop(e) {
-        if (!drag) return; var d = drag; drag = null; box.classList.remove('grab');
-        if (d.far) { if (performance.now() - d.t > 90) vy = 0; vy = Math.max(-9, Math.min(9, vy)); free = true; used(); side(); } else if (e.type === 'pointerup') { whole(1900); hop = performance.now(); used(); }
-        kick();
+      if (!view) {
+        box.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('button,a')) return; drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), yaw: yaw, pitch: pitch, far: false }; spin = null; vy = vp = 0; try { box.setPointerCapture(e.pointerId); } catch (x) {} box.classList.add('grab'); kick(); });
+        box.addEventListener('pointermove', function (e) {
+          if (!drag) return; var now = performance.now(), w = Math.max(200, box.offsetWidth * 1.6), dx = e.clientX - drag.x, dt = Math.max(8, now - drag.t);
+          if (!drag.far && Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 5) return; drag.far = true;
+          yaw = drag.yaw + (e.clientX - drag.x0) / w * Math.PI; if (e.pointerType === 'mouse') pitch = Math.max(-.32, Math.min(.32, drag.pitch + (e.clientY - drag.y0) / w * 1.1));
+          vy = vy * .6 + dx / w * Math.PI / dt * 1000 * .4; drag.x = e.clientX; drag.t = now; used();
+        });
+        var drop = function (e) {
+          if (!drag) return; var d = drag; drag = null; box.classList.remove('grab');
+          if (d.far) { if (performance.now() - d.t > 90) vy = 0; vy = Math.max(-9, Math.min(9, vy)); free = true; used(); side(); } else if (e.type === 'pointerup') { whole(1900); hop = performance.now(); used(); }
+          kick();
+        };
+        ['pointerup', 'pointercancel'].forEach(function (x) { box.addEventListener(x, drop); }); box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        box.addEventListener('keydown', function (e) {
+          if (e.target !== box) return; var k = e.key; if (k === 'ArrowLeft' || k === 'ArrowRight') { var b = k === 'ArrowLeft' ? -1 : 1; spin = { from: yaw, by: b * Math.PI / 6, t: performance.now(), ms: 260 }; free = true; vy = 0; } else if (k === 'Home') turn(Math.round(yaw / TAU) * TAU - yaw, 500); else if (k === 'Enter' || k === ' ') { whole(1900); hop = performance.now(); } else return;
+          e.preventDefault(); used(); kick();
+        });
+        box.setAttribute('tabindex', '0'); box.setAttribute('role', 'slider'); box.setAttribute('aria-label', '3D avatar of Deekshith R. Use the left and right arrow keys to turn it.'); box.setAttribute('aria-valuemin', '0'); box.setAttribute('aria-valuemax', '359'); side();
       }
-      ['pointerup', 'pointercancel'].forEach(function (x) { box.addEventListener(x, drop); }); box.addEventListener('dragstart', function (e) { e.preventDefault(); });
-      box.addEventListener('keydown', function (e) {
-        var k = e.key; if (k === 'ArrowLeft' || k === 'ArrowRight') { var b = k === 'ArrowLeft' ? -1 : 1; spin = { from: yaw, by: b * Math.PI / 6, t: performance.now(), ms: 260 }; free = true; vy = 0; } else if (k === 'Home') turn(Math.round(yaw / TAU) * TAU - yaw, 500); else if (k === 'Enter' || k === ' ') { whole(1900); hop = performance.now(); } else return;
-        e.preventDefault(); used(); kick();
-      });
-      if (fine) host.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); look = [Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / Math.max(320, innerWidth / 2))) * .5, Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / Math.max(320, innerHeight / 2))) * .16]; lastPtr = performance.now(); }, { passive: true });
-      box.setAttribute('tabindex', '0'); box.setAttribute('role', 'slider'); box.setAttribute('aria-label', '3D avatar of Deekshith R. Use the left and right arrow keys to turn it.'); box.setAttribute('aria-valuemin', '0'); box.setAttribute('aria-valuemax', '359'); side();
+      if (fine && !opt.still) host.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); look = [Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / Math.max(320, innerWidth / 2))) * .5, Math.max(-1, Math.min(1, (e.clientY - r.top - r.height * (view ? .4 : .22)) / Math.max(320, innerHeight / 2))) * .2]; lastPtr = performance.now(); }, { passive: true });
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting && !doc.hidden; kick(); }).observe(box);
       doc.addEventListener('visibilitychange', function () { vis = !doc.hidden; kick(); });
-      box.dr360 = { turnTo: function (deg) { spin = null; free = true; vy = 0; pitch = 0; yaw = deg * Math.PI / 180; lastTouch = performance.now() + 1e9; kick(); } };
-      kick(); if (!reduce) setTimeout(function () { if (!drag && !free) whole(2600); }, 1100); /* one full turn on arrival shows that it is a real 3D figure */
-    }).catch(function () { if (cv.parentNode) cv.remove(); box.classList.remove('dr-3d-on', 'dr-360'); avatar3d(box); });
+      box.dr360 = {
+        turnTo: function (deg) { spin = null; free = true; vy = 0; pitch = 0; yaw = deg * Math.PI / 180; lastTouch = performance.now() + 1e9; kick(); },
+        front: function () { free = false; home = Math.round(yaw / TAU) * TAU; kick(); }, face: function (a) { aim = a; kick(); }, talk: function (on) { talking = !!on; kick(); }, hop: function () { hop = performance.now(); kick(); },
+        still: function (o) { calm = true; vis = true; jaw = o.jaw || 0; hy = o.hy || 0; hp = o.hp || 0; yaw = o.yaw || 0; pitch = 0; draw(performance.now()); gl.uniform1f(U.uB, o.blink || 0); gl.uniform1f(U.uJ, o.jaw || 0); gl.clear(16640); gl.drawElements(gl.TRIANGLES, cur.ni, gl.UNSIGNED_SHORT, 0); return cv; },
+        outfit: function (k) { return outfit(k).then(function (s) { if (s === cur) return; if (calm || view) { wear(s); kick(); } else whole(1500, function () { wear(s); }); }); },
+        end: function () { dead = true; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); cv.remove(); }
+      };
+      doc.addEventListener('dr-outfit', function (e) { if (!dead) box.dr360.outfit(e.detail); });
+      kick(); if (opt.ready) opt.ready(box.dr360); if (!calm && !view) setTimeout(function () { if (!drag && !free && !spin) whole(2600); }, 1100); /* one full turn on arrival shows that it is a real 3D figure */
+    }).catch(function () { if (cv.parentNode) cv.remove(); box.classList.remove('dr-3d-on', 'dr-360'); if (!opt.view) avatar3d(box); });
   }
   function stage(box) {
     if (box.getAttribute('data-dr-3d') !== 'full') return;
@@ -347,7 +382,7 @@
   }
 
   /* ---------- 7. Command palette (Ctrl+K, / or the search button) ---------- */
-  var PROJECTS = [{"t": "Edge AI Crop Health Drone", "d": "Research | M.Tech", "u": "https://deekshith-r.github.io/Projects/apps/drone-crop-health/", "i": "helicopter", "k": "Edge AI Sensor Fusion Canvas research"}, {"t": "VisionRouteX Smart Mobility", "d": "Research | Internship", "u": "https://deekshith-r.github.io/Projects/apps/visionroutex/", "i": "route", "k": "A* Search Forecasting Simulation research"}, {"t": "Stock Price Forecasting Lab", "d": "Research | IEEE ICHORA 2024", "u": "https://deekshith-r.github.io/Projects/apps/stock-forecast/", "i": "chart-line", "k": "LSTM TensorFlow.js NLP research"}, {"t": "Edge AI Image Classifier", "d": "AI | Edge inference", "u": "https://deekshith-r.github.io/Projects/apps/edge-ai-classifier/", "i": "microchip", "k": "MobileNet TensorFlow.js WebGL ai"}, {"t": "Face Recognition Attendance", "d": "AI | Computer vision", "u": "https://deekshith-r.github.io/Projects/apps/face-attendance/", "i": "user-check", "k": "Face Recognition Embeddings Webcam ai"}, {"t": "Computer Networks Lab Toolkit", "d": "Teaching tool | Computer Networks", "u": "https://deekshith-r.github.io/Projects/apps/cn-lab-toolkit/", "i": "network-wired", "k": "Subnetting CRC Routing teaching"}, {"t": "File Structures Visualizer", "d": "Teaching tool | File Structures", "u": "https://deekshith-r.github.io/Projects/apps/file-structures-visualizer/", "i": "folder-tree", "k": "B-Tree Hashing Visualization teaching"}, {"t": "MapReduce Simulator", "d": "Teaching tool | Big Data Analytics", "u": "https://deekshith-r.github.io/Projects/apps/mapreduce-simulator/", "i": "database", "k": "MapReduce Hadoop Big Data teaching"}, {"t": "Stream Processing Dashboard", "d": "Teaching tool | Real-Time Data Processing", "u": "https://deekshith-r.github.io/Projects/apps/stream-processing-dashboard/", "i": "bolt", "k": "Streaming Windows Anomaly Detection teaching"}, {"t": "Library Management System", "d": "Application | Rebuilt from Python", "u": "https://deekshith-r.github.io/Projects/apps/library-management/", "i": "book", "k": "CRUD Analytics Local Storage apps"}, {"t": "Criminal Record Management System", "d": "Application | Rebuilt from PHP and MySQL", "u": "https://deekshith-r.github.io/Projects/apps/criminal-records/", "i": "scale-balanced", "k": "Role-Based Access Audit Log CSV apps"}, {"t": "Password Generator & Strength Lab", "d": "Application | Security", "u": "https://deekshith-r.github.io/Projects/apps/password-generator/", "i": "key", "k": "Web Crypto Entropy Security apps"}, {"t": "Secure Auth Portal", "d": "Application | Security", "u": "https://deekshith-r.github.io/Projects/apps/auth-portal/", "i": "lock", "k": "PBKDF2 Validation UX apps"}, {"t": "Scientific Calculator", "d": "Application", "u": "https://deekshith-r.github.io/Projects/apps/calculator/", "i": "calculator", "k": "Parsing Plotting Keyboard apps"}, {"t": "Focus Timer Suite", "d": "Application", "u": "https://deekshith-r.github.io/Projects/apps/timer/", "i": "stopwatch", "k": "Pomodoro Web Audio Notifications apps"}, {"t": "Academic Portfolio", "d": "Web", "u": "https://deekshith-r.github.io/", "i": "globe", "k": "Canvas 3D Animation Responsive web"}, {"t": "Digital Profile Card", "d": "Web", "u": "https://deekshith-r.github.io/profilecard.github.io/", "i": "id-card", "k": "3D CSS vCard Web Share web"}];
+  var PROJECTS = [{"t": "Edge AI Crop Health Drone", "d": "Research | M.Tech", "u": "https://deekshith-r.github.io/Projects/apps/drone-crop-health/", "i": "helicopter", "k": "Edge AI Sensor Fusion Canvas research"}, {"t": "VisionRouteX Smart Mobility", "d": "Research | Internship", "u": "https://deekshith-r.github.io/Projects/apps/visionroutex/", "i": "route", "k": "A* Search Forecasting Simulation research"}, {"t": "Stock Price Forecasting Lab", "d": "Research | IEEE ICHORA 2024", "u": "https://deekshith-r.github.io/Projects/apps/stock-forecast/", "i": "chart-line", "k": "LSTM TensorFlow.js NLP research"}, {"t": "Edge AI Image Classifier", "d": "AI | Edge inference", "u": "https://deekshith-r.github.io/Projects/apps/edge-ai-classifier/", "i": "microchip", "k": "MobileNet TensorFlow.js WebGL ai"}, {"t": "Face Recognition Attendance", "d": "AI | Computer vision", "u": "https://deekshith-r.github.io/Projects/apps/face-attendance/", "i": "user-check", "k": "Face Recognition Embeddings Webcam ai"}, {"t": "Computer Networks Lab Toolkit", "d": "Teaching tool | Computer Networks", "u": "https://deekshith-r.github.io/Projects/apps/cn-lab-toolkit/", "i": "network-wired", "k": "Subnetting CRC Routing teaching"}, {"t": "ADA Visualizer", "d": "Teaching tool | Algorithms", "u": "https://deekshith-r.github.io/Projects/apps/ada-visualizer/", "i": "diagram-project", "k": "Sorting Dijkstra Knapsack N-Queens Algorithms teaching"}, {"t": "File Structures Visualizer", "d": "Teaching tool | File Structures", "u": "https://deekshith-r.github.io/Projects/apps/file-structures-visualizer/", "i": "folder-tree", "k": "B-Tree Hashing Visualization teaching"}, {"t": "MapReduce Simulator", "d": "Teaching tool | Big Data Analytics", "u": "https://deekshith-r.github.io/Projects/apps/mapreduce-simulator/", "i": "database", "k": "MapReduce Hadoop Big Data teaching"}, {"t": "Stream Processing Dashboard", "d": "Teaching tool | Real-Time Data Processing", "u": "https://deekshith-r.github.io/Projects/apps/stream-processing-dashboard/", "i": "bolt", "k": "Streaming Windows Anomaly Detection teaching"}, {"t": "Library Management System", "d": "Application | Rebuilt from Python", "u": "https://deekshith-r.github.io/Projects/apps/library-management/", "i": "book", "k": "CRUD Analytics Local Storage apps"}, {"t": "Criminal Record Management System", "d": "Application | Rebuilt from PHP and MySQL", "u": "https://deekshith-r.github.io/Projects/apps/criminal-records/", "i": "scale-balanced", "k": "Role-Based Access Audit Log CSV apps"}, {"t": "Password Generator & Strength Lab", "d": "Application | Security", "u": "https://deekshith-r.github.io/Projects/apps/password-generator/", "i": "key", "k": "Web Crypto Entropy Security apps"}, {"t": "Secure Auth Portal", "d": "Application | Security", "u": "https://deekshith-r.github.io/Projects/apps/auth-portal/", "i": "lock", "k": "PBKDF2 Validation UX apps"}, {"t": "Scientific Calculator", "d": "Application", "u": "https://deekshith-r.github.io/Projects/apps/calculator/", "i": "calculator", "k": "Parsing Plotting Keyboard apps"}, {"t": "Focus Timer Suite", "d": "Application", "u": "https://deekshith-r.github.io/Projects/apps/timer/", "i": "stopwatch", "k": "Pomodoro Web Audio Notifications apps"}, {"t": "Academic Portfolio", "d": "Web", "u": "https://deekshith-r.github.io/", "i": "globe", "k": "Canvas 3D Animation Responsive web"}, {"t": "Digital Profile Card", "d": "Web", "u": "https://deekshith-r.github.io/profilecard.github.io/", "i": "id-card", "k": "3D CSS vCard Web Share web"}];
   function items() {
     var P = SITE, L = [];
     function add(g, t, d, u, i, k, a) { L.push({ g: g, t: t, d: d, u: u, i: i, k: k || '', a: a }); }
@@ -355,6 +390,8 @@
     add('Pages', 'About me', 'Background and education', P + '/#about', 'fa-user', 'about bio education degree');
     add('Pages', 'Research and publications', 'Papers and research focus', P + '/#research', 'fa-flask', 'research papers publications');
     add('Pages', 'Teaching', 'Courses I teach', P + '/#teaching', 'fa-chalkboard-user', 'teaching courses subjects');
+    add('Pages', 'Skills map', 'Every skill with the work behind it', P + '/#skills', 'fa-diagram-project', 'skills map proof edge ai deep learning');
+    add('Pages', 'My 3D desk', 'Pick an object to open a section', P + '/#desk', 'fa-laptop', 'desk 3d menu explore');
     add('Pages', 'Leadership and service', 'Coordinator roles and volunteering', P + '/#leadership', 'fa-people-group', 'leadership volunteering coordinator service ignitron');
     add('Pages', 'Journey', 'Experience and education timeline', P + '/#journey', 'fa-route', 'journey experience education timeline internship');
     add('Pages', 'Student projects', 'Projects I guided', P + '/#student-projects', 'fa-user-graduate', 'student projects guided mentoring pbl final year batch echo');
@@ -366,6 +403,8 @@
     add('Papers', 'Edge AI for Agricultural Drones', 'IJERT 2026 journal article', P + '/publications/ijert-2026/', 'fa-file-lines', 'ijert drone edge ai paper journal mobilenet lidar');
     add('Papers', 'Stock Price Forecasting with LSTM', 'IEEE ICHORA 2024 conference paper', P + '/publications/ieee-hora-2024/', 'fa-file-lines', 'ieee ichora stock lstm paper conference sentiment');
     add('Actions', 'Send me a message', 'Opens the chat', '', 'fa-comments', 'message chat contact talk', 'chat');
+    add('Actions', 'Take the guided tour', 'My avatar shows you around', P + '/?tour=1', 'fa-circle-play', 'tour avatar guide voice talk');
+    add('Papers', 'The drone paper as a 3D story', 'One minute, scroll to fly', P + '/publications/ijert-2026/story/', 'fa-helicopter', 'drone story 3d ijert coconut animation');
     add('Actions', 'Switch light or dark theme', 'Shortcut: T', '', 'fa-circle-half-stroke', 'theme dark light mode', 'theme');
     add('Actions', 'Cite the IJERT 2026 paper', 'APA, BibTeX or plain text', '', 'fa-quote-left', 'cite citation bibtex apa ijert drone', 'cite:ijert');
     add('Actions', 'Cite the IEEE ICHORA 2024 paper', 'APA, BibTeX or plain text', '', 'fa-quote-left', 'cite citation bibtex apa ieee ichora stock', 'cite:ichora');
@@ -667,6 +706,6 @@
     var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav);
     widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); guard(); certificates(); papers(); heroDepth();
   }
-  window.DRUI = { palette: palette, cite: cite, toast: toast };
+  window.DRUI = { _avatar: avatar360, projects: PROJECTS, palette: palette, cite: cite, toast: toast };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();
