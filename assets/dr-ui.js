@@ -418,13 +418,82 @@
     else start();
   }
 
+  /* ---------- 10. Depth field: a star field with real depth. Scrolling flies through it, the pointer shifts the view ---------- */
+  function light() { return html.dataset.theme === 'light'; }
+  function animate(cv, draw) { /* runs only while the canvas is on screen and the tab is open */
+    var raf = 0, vis = true, last = 0;
+    function f(now) { raf = 0; if (!vis || doc.hidden) return; draw(now, Math.min(50, now - (last || now))); last = now; raf = requestAnimationFrame(f); }
+    function go() { if (!raf && vis && !doc.hidden) { last = 0; raf = requestAnimationFrame(f); } }
+    if (reduce) { draw(0, 0); doc.addEventListener('themechange', function () { draw(0, 0); }); return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(cv);
+    doc.addEventListener('visibilitychange', go); go();
+  }
+  function fit(cv, ctx) { var d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); return [w, h]; }
+  function depthField() {
+    var cv = doc.createElement('canvas'), ctx = cv.getContext('2d'); if (!ctx) return;
+    cv.className = 'dr-field'; cv.setAttribute('aria-hidden', 'true'); doc.body.insertBefore(cv, doc.body.firstChild);
+    var S = fit(cv, ctx), n = innerWidth < 700 ? 80 : 190, P = [], mx = 0, my = 0, px = 0, py = 0, sy = scrollY, z0 = 0;
+    for (var i = 0; i < n; i++) P.push([Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random(), i % 3]);
+    var C = ['125,211,252', '129,140,248', '192,132,252'], CL = ['2,132,199', '79,70,229', '147,51,234'];
+    if (fine) addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+    function draw(now, dt) {
+      var w = S[0], h = S[1], L = light(), c = L ? CL : C;
+      px += (mx - px) * .05; py += (my - py) * .05; sy += (scrollY - sy) * .08; z0 = now * .000012 + sy * .00022;
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < n; i++) {
+        var p = P[i], z = 1 - (((p[2] + z0) % 1) + 1) % 1, k = 1 / (.25 + z * 1.5);
+        var x = w / 2 + (p[0] * .62 - px * .12) * w * k * .75, y = h / 2 + (p[1] * .62 - py * .12) * h * k * .75;
+        if (x < -9 || y < -9 || x > w + 9 || y > h + 9) continue;
+        var a = Math.min(1, (1 - z) * 1.4) * Math.min(1, z * 7) * (L ? .5 : .8);
+        ctx.fillStyle = 'rgba(' + c[p[3]] + ',' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(x, y, .55 + k * .7, 0, 6.283); ctx.fill();
+      }
+    }
+    addEventListener('resize', function () { S = fit(cv, ctx); if (reduce) draw(0, 0); });
+    animate(cv, draw);
+  }
+
+  /* ---------- 11. Hypercube: a 5-dimensional cube (32 corners, 80 edges) turned in 5D and projected 5D > 4D > 3D > screen ---------- */
+  function hypercube() {
+    var host = site === 'main' ? doc.querySelector('#leadership>.wrap') : site === 'projects' ? doc.querySelector('#work>.wrap') : site === 'card' || site === 'paper' ? doc.body : null;
+    if (!host) return;
+    var box = doc.createElement('div'), back = host === doc.body; box.className = 'dr-hyper' + (back ? ' back ' + site : '');
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<canvas></canvas>' + (back ? '' : '<span>5D hypercube &middot; drag to turn</span>');
+    if (!back) host.classList.add('dr-hyper-host'); host.insertBefore(box, host.firstChild);
+    var cv = box.firstChild, ctx = cv.getContext('2d'); if (!ctx) { box.remove(); return; }
+    var S = fit(cv, ctx), V = [], E = [], i, j, vx = 0, vy = 0, rx = .5, ry = .6, t = 1.2, drag = null;
+    for (i = 0; i < 32; i++) { V.push([0, 1, 2, 3, 4].map(function (b) { return i >> b & 1 ? 1 : -1; })); for (j = 0; j < 5; j++) if (!(i >> j & 1)) E.push([i, i | 1 << j, j]); }
+    function rot(p, a, b, g) { var c = Math.cos(g), s = Math.sin(g), x = p[a]; p[a] = x * c - p[b] * s; p[b] = x * s + p[b] * c; }
+    if (!back) {
+      cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener('pointermove', function (e) { if (!drag) return; vy = (e.clientX - drag[0]) * .008; vx = (e.clientY - drag[1]) * .008; ry += vy; rx += vx; drag = [e.clientX, e.clientY]; if (reduce) draw(0, 0); });
+      ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
+    }
+    function draw(now, dt) {
+      var w = S[0], h = S[1], R = Math.min(w, h) * (back ? .155 : .185), L = light(); t += dt * .00022;
+      if (!drag) { ry += vy + dt * .00012; rx += vx; vx *= .95; vy *= .95; }
+      ctx.clearRect(0, 0, w, h);
+      var Q = V.map(function (v) {
+        var p = v.slice(); rot(p, 0, 3, t); rot(p, 1, 4, t * .7); rot(p, 2, 3, t * .45); rot(p, 3, 4, t * .3);
+        var k = 6 / (6 - p[4]), a = p[3] * k, m = k * 6 / (6.4 - a); p = [p[0] * m, p[1] * m, p[2] * m];
+        rot(p, 0, 2, ry); rot(p, 1, 2, rx); var s = 11 / (11 - p[2]);
+        return [w / 2 + p[0] * R * s, h / 2 + p[1] * R * s, p[2]];
+      });
+      var col = L ? ['2,132,199', '79,70,229', '147,51,234', '13,148,136', '190,24,93'] : ['56,189,248', '129,140,248', '192,132,252', '45,212,191', '244,114,182'];
+      E.forEach(function (e) { var a = Q[e[0]], b = Q[e[1]], d = Math.max(0, Math.min(1, ((a[2] + b[2]) / 2 + 2.4) / 4.8)); ctx.strokeStyle = 'rgba(' + col[e[2]] + ',' + (.14 + d * .6).toFixed(3) + ')'; ctx.lineWidth = .6 + d * 1.1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
+      Q.forEach(function (q) { var d = Math.max(0, Math.min(1, (q[2] + 2.4) / 4.8)); ctx.fillStyle = (L ? 'rgba(49,46,129,' : 'rgba(224,242,254,') + (.3 + d * .7).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], 1.1 + d * 2, 0, 6.283); ctx.fill(); });
+    }
+    addEventListener('resize', function () { S = fit(cv, ctx); if (reduce) draw(0, 0); });
+    animate(cv, draw);
+  }
+
   /* ---------- start ---------- */
   function init() {
     doc.body.insertAdjacentHTML('afterbegin', DEFS);
     doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); avatar3d(b); });
     doc.querySelectorAll('[data-dr-orbit]').forEach(skillsOrbit);
     var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav);
-    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt();
+    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); hypercube();
   }
   window.DRUI = { palette: palette, cite: cite, toast: toast };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();

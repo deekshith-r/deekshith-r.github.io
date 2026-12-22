@@ -96,3 +96,28 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
  .dr-pad i,.dr-chat-av .dr-ping{animation:none!important}
  }
 @media print{.dr-top,.dr-overlay,.dr-toast{display:none!important}}
+
+/* ---------- 10. Depth: star field, 5D hypercube and layered 3D cards ---------- */
+.dr-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.dr-hyper-host{position:relative}
+.dr-hyper{position:absolute;right:0;top:-62px;width:300px;height:222px;z-index:1;text-align:center}
+.dr-hyper canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.dr-hyper canvas:active{cursor:grabbing}
+.dr-hyper span{position:absolute;left:0;right:0;bottom:14px;font:500 11.5px Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--dr-muted);pointer-events:none}
+.dr-hyper.back{position:fixed;z-index:-1;pointer-events:none}
+.dr-hyper.card{left:50%;right:auto;top:50%;width:min(1100px,150vw);height:min(1000px,120vh);transform:translate(-50%,-50%);opacity:.38}
+.dr-hyper.paper{right:-90px;top:70px;width:440px;height:440px;opacity:.3}
+@media(max-width:1100px){.dr-hyper:not(.back),.dr-hyper.paper{display:none}}
+@media (prefers-reduced-motion:no-preference){
+ .js .card.reveal:not(.in),.js .cert.reveal:not(.in){rotate:x 40deg}
+ .js .card.reveal,.js .cert.reveal{transition:transform .2s ease-out,border-color .3s,box-shadow .3s,opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),rotate 1.1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .card[data-tilt]{transform-style:preserve-3d}
+ .card[data-tilt]>.icon,.card[data-tilt]>h3,.card[data-tilt]>p,.card[data-tilt]>.meta,.card[data-tilt]>.cat{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+ .card[data-tilt]:hover>.icon{transform:translateZ(44px)}
+ .card[data-tilt]:hover>h3{transform:translateZ(28px)}
+ .card[data-tilt]:hover>.meta,.card[data-tilt]:hover>.cat{transform:translateZ(20px)}
+ .card[data-tilt]:hover>p{transform:translateZ(12px)}
+}
+@media print{.dr-field,.dr-hyper{display:none!important}}
