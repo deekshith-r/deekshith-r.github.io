@@ -449,6 +449,7 @@
     add('Actions', 'Take the guided tour', 'My avatar shows you around', P + '/?tour=1', 'fa-circle-play', 'tour avatar guide voice talk');
     add('Stories', 'VisionRouteX', '3D story, about a minute', P + '/stories/visionroutex/', 'fa-film', '3d story film animation voice visionroutex');
     add('Stories', 'Stock price forecasting', '3D story, about a minute', P + '/stories/stock-forecast/', 'fa-film', '3d story film animation voice stock forecast');
+    add('Stories', 'Face recognition attendance', '3D story, about a minute', P + '/stories/face-attendance/', 'fa-film', '3d story film animation voice face attendance');
     add('Stories', 'Library management system', '3D story, about a minute', P + '/stories/library/', 'fa-film', '3d story film animation voice library management');
     add('Stories', 'Criminal record management', '3D story, about a minute', P + '/stories/case-records/', 'fa-film', '3d story film animation voice criminal records');
     add('Stories', 'All 3D stories', 'My projects, one minute each', P + '/stories/', 'fa-film', '3d stories films projects');
