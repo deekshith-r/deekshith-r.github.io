@@ -1,0 +1,29 @@
+/* 3D story of the library management system: a catalogue drawer, member cards, a date stamp, two-rupee coins and stacks of books. */
+(function () {
+  'use strict';
+  var W = window.DRStage, T = W.T, ss = W.ss, mix = W.mix, PI = Math.PI, phone = innerWidth < 760, still = DRStory.reduce;
+  var FILM = [{ e: [-.8, 4.6, 10.8], l: [0, 1.5, -.4] }, { e: [-3.5, 3.1, 5.0], l: [-4.75, .95, .5] }, { e: [-1.5, 3.7, 5.1], l: [-1.5, .1, 1.9] }, { e: [1.9, 3.1, 4.9], l: [1.6, .45, 1.45] }, { e: [4.0, 2.5, 5.1], l: [3.75, .35, 1.8] }, { e: [2.7, 2.9, 5.6], l: [2.9, .8, -.5] }, { e: [3.9, 2.9, 5.4], l: [5.8, .95, .5] }];
+  W.stage('stories/library/', { film: FILM, fov: 34, range: 8.5, amb: .6, floor: .5, lift: .4 }).then(function (A) {
+    var S = A.S, O = new T.Object3D(), i, V = new T.Vector3(); A.shade(18, 6, 0, .004, .3, .42);
+    /* today and fourteen days later, printed by the stamp */
+    var MO = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], now = new Date(), due = new Date(now.getTime() + 14 * 864e5); function dt2(d) { return ('0' + d.getDate()).slice(-2) + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear(); }
+    var c = document.createElement('canvas'); c.width = 512; c.height = 128; var g = c.getContext('2d'); g.font = '700 62px "Courier New",monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(26,56,122,.92)'; g.fillText(dt2(due), 256, 66); g.globalCompositeOperation = 'destination-out'; for (i = 0; i < 900; i++) { g.fillStyle = 'rgba(0,0,0,' + Math.random() * .5 + ')'; g.fillRect(Math.random() * 512, Math.random() * 128, 1 + Math.random() * 3, 1 + Math.random() * 3); } var pt = new T.CanvasTexture(c); pt.anisotropy = 8;
+    var SG = A.I.slip.g; SG.updateMatrixWorld(true); var print = new T.Mesh(new T.PlaneGeometry(.50, .125), new T.MeshBasicMaterial({ map: pt, transparent: true, depthWrite: false })); print.rotation.x = -PI / 2; var hold = new T.Group(); hold.add(print); hold.position.copy(SG.localToWorld(V.set(.262, .347, .002))); hold.quaternion.copy(SG.quaternion); S.add(hold); print.renderOrder = 4; var ST = A.I.stamp.g.position.clone(), to = hold.position.clone();
+    /* a two-rupee coin falls for every late day */
+    var prof = [[0, .030], [.150, .030], [.156, .036], [.180, .036], [.186, .030], [.186, .006], [.180, 0], [0, 0]].map(function (q) { return new T.Vector2(q[0], q[1]); }).reverse(), cg = new T.LatheGeometry(prof, 44), cm = A.lit({ color: 0xc9cdd2, metalness: 1, roughness: .26 }), NC = 10, CO = new T.InstancedMesh(cg, cm, NC); CO.castShadow = CO.receiveShadow = true; CO.frustumCulled = false; S.add(CO); var CB = A.I.coins.g.position, seat = new T.Vector3(CB.x - .78, 0, CB.z + .18);
+    /* bright bars of light above the stacks, with the number of loans */
+    var SB = A.I.stacks.g.position, NUM = [12, 21, 15, 6], TI = ['Networks', 'Algorithms', 'Databases', 'Poetry'], TOPS = [.9, 1.72, 1.16, .62];
+    /* cards that slide out of the drawer */
+    A.run(function (p, t, dt) {
+      A.view(p, t); var one = ss(.45, 1, p) * (1 - ss(1.5, 1.95, p)), two = ss(1.5, 2, p) * (1 - ss(2.5, 2.95, p)), three = ss(2.5, 3, p) * (1 - ss(3.5, 3.95, p)), four = ss(3.5, 4, p) * (1 - ss(4.5, 4.95, p)), five = ss(4.5, 5, p) * (1 - ss(5.5, 5.95, p)), six = ss(5.5, 6, p);
+      A.move('card', 0, one * (.52 + (still ? 0 : .02 * Math.sin(t * 1.4))), one * .10, one * -.10, 0, 0); var b = still ? .5 : .5 - .5 * Math.cos(t * .6); A.move('bookout', 0, 0, ss(0, .5, p) * (1 - ss(.8, 1.4, p)) * .55 * b + (1 - ss(0, .6, p)) * .5 * b, 0, 0, 0);
+      A.move('mem_a', 0, two * (.16 + (still ? 0 : .05 * Math.sin(t * 1.3))), 0, two * .16, 0, 0); A.move('mem_b', two * .25, two * (.12 + (still ? 0 : .05 * Math.sin(t * 1.3 + 1.5))), 0, two * .16, 0, 0);
+      /* the stamp lifts, comes over the slip, presses once and goes back */
+      var u = still ? .8 : (t % 7) / 7, go = ss(.05, .30, u) * (1 - ss(.70, .92, u)), press = ss(.36, .44, u) * (1 - ss(.50, .60, u)), k = three * go; A.move('stamp', k * (to.x - ST.x), k * (to.y + .01 + (1 - press) * .75) + Math.sin(k * PI) * .2, k * (to.z - ST.z), 0, k * .1, 0); print.material.opacity = p > 3.4 ? 1 : (u > .43 ? 1 : 0) * ss(2.6, 2.9, p) * (still || u < .985 ? 1 : 0); print.visible = p > 2.5;
+      var cy = still ? 9 : (t % 12) * 1.05, n = 0; for (i = 0; i < NC; i++) { var f = Math.max(0, Math.min(1, (cy - i) / .55)), y = i * .037, h = (1 - f * f) * 2.4, on = four > .02 && cy > i ? 1 : 0; if (on && f >= 1) n = i + 1; O.position.set(seat.x + Math.sin(i * 5.1) * .012, y + h, seat.z + Math.cos(i * 3.7) * .012); O.rotation.set((1 - f) * 2.2, i * 1.3, (1 - f) * 1.4); O.scale.setScalar(on ? Math.max(.0001, four) : .0001); O.updateMatrix(); CO.setMatrixAt(i, O.matrix); } CO.instanceMatrix.needsUpdate = true;
+      if (one > .02) A.spot(-4.75, .9, .7, 2.2, [1, .86, .62], one * .22); else if (two > .02) A.spot(-1.5, .1, 1.9, 1.8, [1, .86, .62], two * .22); else if (three > .02) A.spot(1.2, .3, 1.35, 2, [1, .86, .62], three * .18); else if (four > .02) A.spot(4.2, .1, 1.9, 1.6, [1, .86, .62], four * .22); else if (five > .02) A.spot(2.9, .8, -.5, 5, [1, .86, .62], five * .18); else if (six > .02) A.spot(5.9, .9, .3, 3, [1, .9, .7], six * .16); else A.spot(0, 0, 0, 1, [0, 0, 0], 0);
+      A.tag(0, -2.35, .62, 1.75, 'Student: 3 books', '#a9d2ff', two); A.tag(1, -.60, .62, 2.05, 'Faculty: 6 books', '#ffcdb0', two); A.tag(2, hold.position.x - .2, hold.position.y + .55 + (u < .3 || u > .9 ? 0 : .6), hold.position.z - .55, 'Due back: ' + dt2(due), '#ffe2ad', three * (u > .44 || still ? 1 : .0));
+      A.tag(3, seat.x, .66, seat.z, n + (n === 1 ? ' day late: Rs ' : ' days late: Rs ') + n * 2, '#ffe2ad', four * (n ? 1 : 0)); for (i = 0; i < 4; i++) { var w = still ? 1 : ss(0, 1, (t % 9) * 1.4 - i * .8); A.tag(4 + i, SB.x - 1.5 + i * 1.209, TOPS[i] + .22, SB.z + .15, TI[i] + ', ' + Math.round(NUM[i] * w) + ' loans', '#ffe2ad', five * Math.min(1, w * 3)); }
+    });
+  });
+})();

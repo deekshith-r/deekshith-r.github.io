@@ -449,6 +449,7 @@
     add('Actions', 'Take the guided tour', 'My avatar shows you around', P + '/?tour=1', 'fa-circle-play', 'tour avatar guide voice talk');
     add('Stories', 'VisionRouteX', '3D story, about a minute', P + '/stories/visionroutex/', 'fa-film', '3d story film animation voice visionroutex');
     add('Stories', 'Stock price forecasting', '3D story, about a minute', P + '/stories/stock-forecast/', 'fa-film', '3d story film animation voice stock forecast');
+    add('Stories', 'Library management system', '3D story, about a minute', P + '/stories/library/', 'fa-film', '3d story film animation voice library management');
     add('Stories', 'All 3D stories', 'My projects, one minute each', P + '/stories/', 'fa-film', '3d stories films projects');
     add('Papers', 'The drone paper as a 3D story', 'One minute, scroll to fly', P + '/publications/ijert-2026/story/', 'fa-helicopter', 'drone story 3d ijert coconut animation');
     add('Actions', 'Switch light or dark theme', 'Shortcut: T', '', 'fa-circle-half-stroke', 'theme dark light mode', 'theme');
