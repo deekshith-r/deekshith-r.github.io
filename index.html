@@ -103,7 +103,6 @@ header.scrolled .nav{background:rgba(6,13,27,.85);box-shadow:0 10px 40px rgba(0,
 .jview canvas{opacity:0;transition:opacity .9s}.jview.ready canvas{opacity:1}.jview .labels button.on{z-index:2}.jview:not(.ready) .labels{opacity:0}.jmap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 26px;margin-bottom:76px;border:1px solid var(--line);border-radius:28px;background:var(--card);overflow:hidden}.jview{position:relative;height:560px;background:#b98a5c url(assets/map/still.webp) center/cover;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.jview .labels button b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(148,163,184,.25);font-size:11px}
 .jside{padding:26px 26px 14px 0;display:flex;flex-direction:column}.jtabs{display:flex;flex-wrap:wrap;gap:8px}.jtabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:600 13px Inter,sans-serif;cursor:pointer}.jtabs button b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(56,189,248,.16);color:var(--cyan);font-size:11.5px}.jtabs button[aria-pressed="true"]{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}.jtabs .pl{background:linear-gradient(110deg,#0369a1,#4f46e5 60%,#7e22ce);color:#fff;border-color:transparent}
 .jcard{flex:1;margin-top:20px}.jcard .in{padding-left:20px;border-left:4px solid var(--c)}.jcard .w{font-size:13px;font-weight:600;color:var(--muted)}.jcard h3{font-size:30px;margin:4px 0 2px}.jcard p{color:var(--muted)}.jcard ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}.jcard li{display:flex;gap:13px;animation:skIn .4s both;animation-delay:calc(var(--n)*80ms)}.jcard li>i{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;font-size:15px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}html[data-theme="light"] .jcard li>i{color:color-mix(in srgb,var(--c) 55%,#0f172a)}.jcard li b{display:block;font-size:15px;line-height:1.4}.jcard li span{display:block;font-size:13.5px;color:var(--muted)}.jcard li button{margin-top:7px;min-height:36px;padding:0 13px;border-radius:10px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.08);color:var(--text);font:600 13px Inter,sans-serif;cursor:pointer}
-.jnote{grid-column:1/-1;padding:0 24px 16px;font-size:12.5px;color:var(--muted)}
 .labels button:focus-visible,.jtabs button:focus-visible,.desk-nav a:focus-visible,.jcard button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
 @media(max-width:900px){.jmap{grid-template-columns:minmax(0,1fr)}.jview{height:430px}.jside{padding:4px 18px 10px}.jcard h3{font-size:25px}.desk3d{width:calc(100% - 24px);height:500px;border-radius:22px}.labels button{font-size:12px;padding:0 10px;min-height:30px}.jview .labels button:not(.on){font-size:0;gap:0;padding:0 6px}}
 @media(prefers-reduced-motion:reduce){.jcard li{animation:none}}
@@ -550,6 +549,7 @@ html[data-theme="light"] .chat{background:#fff}
      <div class="auth">Ahmed A. Khalifa, G. Ramesh, Deekshith R, K. Harsha, J. Shreyas &nbsp;|&nbsp; 6th International Congress on Human-Computer Interaction, Optimization and Robotic Applications</div>
      <div class="acts" data-paper="ichora">
       <button type="button" data-preview="ichora"><i class="fa-solid fa-eye"></i> Preview summary</button>
+      <a href="stories/stock-forecast/"><i class="fa-solid fa-film"></i> Watch the 3D story</a>
       <a href="publications/ieee-hora-2024/"><i class="fa-solid fa-file-lines"></i> Paper page</a>
       <a href="https://deekshith-r.github.io/Projects/apps/stock-forecast/"><i class="fa-solid fa-play"></i> Try the forecasting lab</a>
      </div>
@@ -686,7 +686,7 @@ html[data-theme="light"] .chat{background:#fff}
 <section id="journey">
  <div class="wrap">
   <div class="head reveal" style="margin-left:auto;margin-right:auto;text-align:center"><span class="kicker">Journey</span><h2>Experience &amp; <span class="grad-text">education</span></h2></div>
-  <div class="jmap reveal"><div class="jview" data-world="map"><div class="labels"></div></div><div class="jside"><div class="jtabs" role="group" aria-label="Places"></div><div class="jcard" aria-live="polite"></div></div><p class="jnote">Karnataka, with 2011 census districts. Drag the map to turn it.</p></div>
+  <div class="jmap reveal"><div class="jview" data-world="map"><div class="labels"></div></div><div class="jside"><div class="jtabs" role="group" aria-label="Places"></div><div class="jcard" aria-live="polite"></div></div></div>
   <div class="tracks" id="tl">
    <div class="track">
     <h3 class="tk reveal"><i class="fa-solid fa-briefcase"></i>Experience</h3>
