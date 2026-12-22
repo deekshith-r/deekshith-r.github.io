@@ -85,7 +85,7 @@
       /* small labels that stay on their object */
       var tg = doc.getElementById('tags'), pool = [], V = new T.Vector3(); A.tag = function (n, x, y, z, txt, bg, op, dark) { var q = pool[n]; if (!q) { q = pool[n] = doc.createElement('span'); tg.appendChild(q); } if (!(op > .01)) { if (q._o) { q.style.opacity = 0; q._o = 0; } return; } V.set(x, y, z).project(C); if (V.z > 1) op = 0; if (q._t !== txt) { q.textContent = txt; q._t = txt; } q.style.background = bg || '#fff'; q.style.color = dark ? '#fff' : '#06121f'; q.style.opacity = op; q._o = op; q.style.transform = 'translate(-50%,-100%) translate(' + ((V.x + 1) / 2 * A.w).toFixed(1) + 'px,' + ((1 - V.y) / 2 * A.h).toFixed(1) + 'px)'; }; A.untag = function (from) { for (var i = from || 0; i < pool.length; i++) if (pool[i] && pool[i]._o) { pool[i].style.opacity = 0; pool[i]._o = 0; } };
       A.size(); addEventListener('resize', A.size); A.info = function () { return { tris: R.info.render.triangles, calls: R.info.render.calls, big: A.big, pr: R.getPixelRatio() }; };
-      A.run = function (draw) { DRStory.scene({ draw: function (p, t, dt) { draw(p, t, dt); R.render(S, C); }, quality: function (q) { A.q = q; A.size(); } }); DRStory.stats = A.info; }; return A;
+      A.run = function (draw) { DRStory.scene({ warm: [R, S, C], draw: function (p, t, dt) { draw(p, t, dt); R.render(S, C); }, quality: function (q) { A.q = q; A.size(); } }); DRStory.stats = A.info; }; return A;
     }).catch(function (e) { DRStory.fail(e); throw e; });
   }
   function ss(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); } function mix(a, b, t) { return a + (b - a) * t; }

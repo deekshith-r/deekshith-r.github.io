@@ -116,7 +116,7 @@
       R.render(sc, cam);
     };
     var SCL = 1; function size() { var w = innerWidth, h = cv.clientHeight || innerHeight; asp = w / h; cam.vw = w; cam.vh = h; R.setPixelRatio(Math.min(phone ? 1.6 : 1.5, devicePixelRatio || 1) * SCL); R.setSize(w, h, false); cam.aspect = asp; cam.fov = asp < 1 ? 50 : 42; cam.updateProjectionMatrix(); lu.p.value = phone ? .8 : 1.1; }
-    size(); addEventListener('resize', size); R.shadowMap.needsUpdate = true; D0.scene({ draw: draw, quality: function (q) { SCL = q; size(); } });
+    size(); addEventListener('resize', size); R.shadowMap.needsUpdate = true; D0.scene({ warm: [R, sc, cam], draw: draw, quality: function (q) { SCL = q; size(); } });
     D0.stats = function () { var c = [0, 0, 0]; tree.forEach(function (t) { c[t.c]++; }); return { counts: c, tris: R.info.render.triangles, calls: R.info.render.calls }; };
   }).catch(D0.fail);
 })();
