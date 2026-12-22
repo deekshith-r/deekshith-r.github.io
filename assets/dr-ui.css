@@ -141,3 +141,9 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
   .hero>.wrap{transform-origin:50% 100%;animation:dr-sink linear both;animation-timeline:view();animation-range:exit 5% exit 100%}
  }
 }
+
+/* ---------- 13. Certificate viewer ---------- */
+.dr-modal.dr-cert{width:min(980px,100%);max-height:88vh}
+.dr-overlay:has(.dr-cert){padding-top:5vh}
+.dr-cert .pic{padding:14px;overflow:auto;text-align:center}
+.dr-cert img{display:inline-block;max-width:100%;max-height:calc(88vh - 120px);width:auto;height:auto;border-radius:10px}

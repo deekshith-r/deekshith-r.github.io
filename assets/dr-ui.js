@@ -270,6 +270,7 @@
     add('Pages', 'Teaching', 'Courses I teach', P + '/#teaching', 'fa-chalkboard-user', 'teaching courses subjects');
     add('Pages', 'Leadership and service', 'Coordinator roles and volunteering', P + '/#leadership', 'fa-people-group', 'leadership volunteering coordinator service ignitron');
     add('Pages', 'Journey', 'Experience and education timeline', P + '/#journey', 'fa-route', 'journey experience education timeline internship');
+    add('Pages', 'Student projects', 'Projects I guided', P + '/#student-projects', 'fa-user-graduate', 'student projects guided mentoring pbl final year batch');
     add('Pages', 'Certifications', 'Programmes and courses completed', P + '/#certs', 'fa-certificate', 'certifications certificates courses');
     add('Pages', 'Contact', 'Send a message or email', P + '/#contact', 'fa-envelope', 'contact email message chat');
     add('Pages', 'All projects', 'Research demos, teaching tools and apps', P + '/Projects/', 'fa-layer-group', 'projects work apps');
@@ -506,6 +507,18 @@
     makeCube(box.firstChild, { drag: drag, size: drag ? .185 : site === 'main' ? .2 : .155 });
   }
 
+  /* ---------- 12. Certificate viewer: shows the certificate on the page; the link still works without it ---------- */
+  function certificates() {
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-cert]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var t = a.querySelector('b').textContent, by = a.querySelector('b + span').textContent, u = a.getAttribute('href');
+      openOverlay('<div class="dr-modal dr-cert" role="dialog" aria-modal="true" aria-label="' + esc(t) + '"><div class="hd"><div><b>' + esc(t) + '</b><small>' + esc(by) + '</small></div><button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="pic"><img src="' + esc(u) + '" alt="Certificate: ' + esc(t) + ', ' + esc(by) + '"></div></div>', function (o) {
+        var x = o.querySelector('.x'); x.addEventListener('click', function () { closeOverlay(); a.focus(); }); x.focus();
+      });
+    });
+  }
+
   /* ---------- 13. Hero layers: text, tags and avatar sit at different depths and shift with the pointer ---------- */
   function heroDepth() {
     var hero = doc.querySelector('.hero'); if (!hero || !fine || reduce) return;
@@ -521,7 +534,7 @@
     doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); avatar3d(b); });
     doc.querySelectorAll('[data-dr-orbit]').forEach(skillsOrbit);
     var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav);
-    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); hypercube(); heroDepth();
+    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); hypercube(); certificates(); heroDepth();
   }
   window.DRUI = { palette: palette, cite: cite, toast: toast };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
