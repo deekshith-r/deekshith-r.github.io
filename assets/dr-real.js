@@ -31,7 +31,7 @@
     var big = Math.min(R.capabilities.maxTextureSize, 4096) >= 4096 && el.clientWidth * (devicePixelRatio || 1) > (o.big || 1000) ? 4096 : 2048;
     return Promise.all([bytes(d + 'shape.json').then(function (b) { return JSON.parse(new TextDecoder().decode(b)); }), shapes(d), image(d + 'things-' + big + '.webp'), image(d + 'room-' + big + '.webp'), image(d + 'mirror.webp')]).then(function (a) {
       var G = a[0], buf = a[1], S = new T.Scene(), C = new T.PerspectiveCamera(30, 1, .5, 90), I = {}, M = [], A = { el: el, cv: cv, R: R, S: S, C: C, I: I, G: G, big: big, w: 0, h: 0, vis: false, loop: true }; R.outputEncoding = T.LinearEncoding; R.toneMapping = T.NoToneMapping; R.setClearColor(o.bg || 0x1c1a19, 1);
-      function tex(im, mir) { var t = new T.Texture(im); t.encoding = T.LinearEncoding; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); if (mir) t.wrapS = T.MirroredRepeatWrapping; t.needsUpdate = true; return t; }
+      function tex(im, mir) { var t = new T.Texture(im); t.encoding = T.LinearEncoding; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); if (mir) t.wrapS = t.wrapT = T.MirroredRepeatWrapping; t.needsUpdate = true; return t; }
       var things = tex(a[2]), rest = tex(a[3], 1);
       /* what the shiny things reflect: a picture of the room itself, with its bright window */
       var i, env = room(R, a[4]), eh = env.image.height, mm = Math.log2(eh) - 2;
