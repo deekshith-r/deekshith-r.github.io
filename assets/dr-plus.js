@@ -50,7 +50,7 @@
     { s: '#home', t: 'Hello, and welcome! I am Deekshith, Assistant Professor of Information Science and Engineering at GM University, Davanagere. Let me show you around. It takes about a minute.' },
     { s: '#about', t: 'I teach every topic from the basics up. My research is in edge AI: making deep learning small enough to run on a drone or a tiny device.' },
     { s: '#skills', t: 'This is my skills map. Tap any skill, and you will see the paper, project or certificate behind it.' },
-    { s: '#research', h: '#research .pub', t: 'These are my papers. The latest one checks the health of coconut palms from a drone. You can read a preview here, or watch it as a 3D story.' },
+    { s: '#research', h: '#research .pub', t: 'These are my papers. The latest one checks the health of crops from a drone. You can read a preview here, or watch it as a 3D story.' },
     { s: '#teaching', t: 'I teach networks, algorithms, file structures, big data and real-time data. For these courses I built tools that let students see each idea working.' },
     { s: '#student-projects', t: 'These are projects by students I guided. Their final-year work, ECHO, has a paper accepted for publication.' },
     { s: '#leadership', t: 'Outside the classroom, I coordinate student chapters, hackathons, industrial visits and alumni meets.' },
@@ -69,11 +69,11 @@
     function build() {
       box = doc.createElement('div'); box.className = 'dr-tour'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Guided tour');
       box.innerHTML = '<div class="fig"><div class="av" data-dr-3d="tour"></div></div><div class="say"><div class="tx" aria-live="polite"></div><div class="bar"><i></i></div><div class="ct"><button type="button" data-c="back" aria-label="Previous stop"><i class="fa-solid fa-backward-step" aria-hidden="true"></i></button><button type="button" data-c="play" class="pri" aria-label="Pause"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><button type="button" data-c="next" aria-label="Next stop"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button><button type="button" data-c="mute" aria-label="Turn voice off"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button><span class="n"></span><button type="button" data-c="end" class="end">End tour</button></div></div>';
-      doc.body.appendChild(box); av = $('.av', box); if (window.DRUI && DRUI._avatar) DRUI._avatar(av, { view: 'talk', still: true, ready: function (a) { A = a; if (cur) a.talk(true); } });
+      doc.body.appendChild(box); av = $('.av', box); if (window.DRUI && DRUI._avatar) DRUI._avatar(av, { view: 'talk', still: true, ready: function (a) { A = a; if (cur) { a.level(0); a.talk(true); } } });
       box.addEventListener('click', function (e) { var b = e.target.closest('button'), c = b && b.getAttribute('data-c'); if (!c) return; if (c === 'end') end(); else if (c === 'back') show(i - 1); else if (c === 'next') i >= STOPS.length - 1 ? end() : show(i + 1); else if (c === 'mute') { mute = !mute; try { localStorage.setItem('dr-tour-mute', mute ? '1' : '0'); } catch (x) {} icons(); if (!paused) speak(cur ? cur.n : 0); } else if (c === 'play') { if (i >= STOPS.length - 1 && !cur && !paused) { show(0); return; } paused = !paused; icons(); if (paused) hush(); else speak(cur ? cur.n : 0); } else if (c === 'ask') { end(); if (window.DRChat) DRChat.open(); } });
     }
-    function icons() { var p = $('[data-c="play"]', box), m = $('[data-c="mute"]', box), done = i >= STOPS.length - 1 && !cur && !paused; p.firstChild.className = 'fa-solid fa-' + (done ? 'rotate-left' : paused ? 'play' : 'pause'); p.setAttribute('aria-label', done ? 'Play again' : paused ? 'Continue' : 'Pause'); m.firstChild.className = 'fa-solid fa-volume-' + (mute ? 'xmark' : 'high'); m.setAttribute('aria-label', mute ? 'Turn voice on' : 'Turn voice off'); m.hidden = !SY; }
-    function hush() { run++; clearTimeout(tm); if (SY) SY.cancel(); if (A) A.talk(false); }
+    function icons() { var p = $('[data-c="play"]', box), m = $('[data-c="mute"]', box), done = i >= STOPS.length - 1 && !cur && !paused; p.firstChild.className = 'fa-solid fa-' + (done ? 'rotate-left' : paused ? 'play' : 'pause'); p.setAttribute('aria-label', done ? 'Play again' : paused ? 'Continue' : 'Pause'); m.firstChild.className = 'fa-solid fa-volume-' + (mute ? 'xmark' : 'high'); m.setAttribute('aria-label', mute ? 'Turn voice on' : 'Turn voice off'); m.hidden = !SY && !window.DRVoice; }
+    function hush() { run++; clearTimeout(tm); if (window.DRVoice) DRVoice.stop(); if (SY) SY.cancel(); if (A) { A.level(null); A.talk(false); } }
     function sentences(t) { return t.match(/[^.!?]+[.!?]+/g).map(function (x) { return x.trim(); }); }
     function speak(from) { /* one sentence at a time, so that long texts never stop half way */
       hush(); var my = run, L = sentences(STOPS[i].t), tx = $('.tx', box); tx.innerHTML = L.map(function (x) { return '<span>' + esc(x) + ' </span>'; }).join(''); icons();
@@ -87,6 +87,11 @@
         var u = new SpeechSynthesisUtterance(L[n].replace(/\bAI\b/g, 'A I').replace(/\b3D\b/g, '3 D')), v = voice(); window._drU = u; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN'; u.rate = 1; u.pitch = .95;
         u.onstart = function () { if (my !== run) return; began = true; if (A) A.talk(true); clearTimeout(tm); tm = setTimeout(function () { SY.cancel(); fin(); }, ms * 2.6 + 2500); }; u.onend = fin; u.onerror = function (e) { if (my !== run) return; if (began) fin(); else silent(); };
         SY.speak(u); tm = setTimeout(function () { if (!began) { SY.cancel(); silent(); } }, 2600);
+      }
+      if (!mute && window.DRVoice) { /* the recorded voice; the device's own voice is only the spare */
+        cur = { n: from || 0 }; mark(cur.n); tx.className = 'tx'; if (A) { A.level(0); A.talk(true); }
+        DRVoice.play('tour-' + i, { from: cur.n, mark: function (n) { if (my !== run) return; cur = { n: n }; mark(n); }, level: function (v) { if (my === run && A) A.level(v); }, end: function () { if (my === run) one(L.length); }, fail: function () { if (my !== run) return; if (A) { A.level(null); A.talk(false); } one(cur ? cur.n : 0); } });
+        if (i < STOPS.length - 1) DRVoice.warm('tour-' + (i + 1)); return;
       }
       one(from || 0);
     }

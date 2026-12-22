@@ -235,7 +235,7 @@
       gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
       /* the pose: home is the front; "free" means the visitor has turned it */
       var yaw = 0, pitch = 0, vy = 0, vp = 0, home = 0, free = false, drag = null, lastTouch = -1e9, lastPtr = -1e9, look = [0, 0], spin = null, hop = -1e9, t0 = performance.now(), last = t0, vis = true, raf = 0, hint = box.querySelector('.dr-turn');
-      var hy = 0, hp = 0, jaw = 0, talking = false, blink = t0 + 2200, aim = null, dead = false, pose = null;
+      var hy = 0, hp = 0, jaw = 0, talking = false, lvl = null, blink = t0 + 2200, aim = null, dead = false, pose = null;
       function size() {
         var r = cv.getBoundingClientRect(), dpr = Math.min(real && !fine ? 2.4 : 3, Math.max(2, window.devicePixelRatio || 1)), asp = 704 / 2156, P4; if (!r.width) return;
         cv.width = Math.max(2, Math.round(cv.offsetWidth * dpr)); cv.height = Math.max(2, Math.round(cv.offsetHeight * dpr)); gl.viewport(0, 0, cv.width, cv.height);
@@ -261,7 +261,7 @@
         /* head, jaw and eyelids */
         var ho = !calm && !free && !drag && !spin, hy1 = 0, hp1 = 0, j1 = 0, bl = 0;
         if (ho) { hy1 = aim ? aim[0] * .7 : now - lastPtr > 2500 ? Math.sin(t * .31 + 2) * .1 : look[0] * .55; hp1 = aim ? aim[1] : now - lastPtr > 2500 ? 0 : look[1]; }
-        if (talking && !calm) { hp1 += .035 * Math.sin(t * 4.3) + .02 * Math.sin(t * 7.7); hy1 += .05 * Math.sin(t * 1.9); j1 = Math.max(0, .5 * Math.sin(t * 17) + .34 * Math.sin(t * 26.3 + 1) + .3 * Math.sin(t * 5.1)) * .021; }
+        if (talking && !calm) { hp1 += .035 * Math.sin(t * 4.3) + .02 * Math.sin(t * 7.7); hy1 += .05 * Math.sin(t * 1.9); j1 = lvl == null ? Math.max(0, .5 * Math.sin(t * 17) + .34 * Math.sin(t * 26.3 + 1) + .3 * Math.sin(t * 5.1)) * .021 : lvl * .0195; }
         hy += (hy1 - hy) * Math.min(1, dt * 7); hp += (hp1 - hp) * Math.min(1, dt * 8); jaw += (Math.min(.018, j1) - jaw) * Math.min(1, dt * 26); if (jaw > .0002 || talking) moving = true;
         if (!calm) { if (now > blink + 190) blink = now + 1800 + Math.random() * 3600; bl = bump(now, blink, blink + 190); }
         var g = (now - hop) / 1100, up = 0, sq = 0; if (g >= 0 && g <= 1) { up = g < .55 ? Math.sin(g / .55 * Math.PI) * .1 : 0; sq = .035 * bump(g, 0, .14) + .05 * bump(g, .52, .7); moving = true; }
@@ -299,7 +299,7 @@
       doc.addEventListener('visibilitychange', function () { vis = !doc.hidden; kick(); });
       box.dr360 = {
         turnTo: function (deg) { spin = null; free = true; vy = 0; pitch = 0; yaw = deg * Math.PI / 180; lastTouch = performance.now() + 1e9; kick(); },
-        front: function () { free = false; home = Math.round(yaw / TAU) * TAU; kick(); }, face: function (a) { aim = a; kick(); }, talk: function (on) { talking = !!on; kick(); }, hop: function () { hop = performance.now(); kick(); },
+        front: function () { free = false; home = Math.round(yaw / TAU) * TAU; kick(); }, face: function (a) { aim = a; kick(); }, talk: function (on) { talking = !!on; kick(); }, level: function (v) { lvl = v; }, hop: function () { hop = performance.now(); kick(); },
         still: function (o) { calm = true; vis = true; jaw = o.jaw || 0; hy = o.hy || 0; hp = o.hp || 0; yaw = o.yaw || 0; pitch = 0; draw(performance.now()); pose.B = o.blink || 0; pose.J = o.jaw || 0; paint(pose); return cv; },
         outfit: function (k) { return outfit(k).then(function (s) { if (s === cur) return; if (calm || view) { wear(s); kick(); } else whole(1500, function () { wear(s); }); }); },
         end: function () { dead = true; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); cv.remove(); }
