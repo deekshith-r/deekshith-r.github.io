@@ -24,6 +24,15 @@ html[data-theme="light"]{--dr-panel:#ffffff;--dr-text:#0f1b2d;--dr-muted:#55657d
 html[data-theme="light"] .dr-shadow{background:radial-gradient(ellipse,rgba(15,23,42,.35),transparent 70%)}
 html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,233,.28),rgba(99,102,241,.12) 46%,transparent 68%)}
 @media(prefers-reduced-motion:reduce){.dr-stage>img{animation:none}}
+/* 360-degree avatar */
+.dr-stage.dr-360{cursor:grab;touch-action:pan-y;outline:0;-webkit-user-select:none;user-select:none}
+.dr-stage.dr-360:before{content:"";position:absolute;inset:-2% -42%} /* a wider area to grab */
+.dr-stage.dr-360.grab{cursor:grabbing}
+.dr-stage.dr-360>img{pointer-events:none;-webkit-user-drag:none}
+.dr-stage.dr-360:focus-visible .dr-pad:before{border-color:#fff;box-shadow:0 0 0 4px rgba(56,189,248,.6)}
+.dr-turn{position:absolute;left:50%;top:106.5%;transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:7px 13px;border-radius:30px;font:600 12.5px/1 Inter,system-ui,sans-serif;white-space:nowrap;color:var(--dr-text);background:color-mix(in srgb,var(--dr-panel) 78%,transparent);border:1px solid var(--dr-line);pointer-events:none;transition:opacity .6s}
+.dr-turn i{color:var(--dr-c1);font-size:12px}
+.dr-360 .dr-turn{display:inline-flex}.dr-turn.off{opacity:0}
 
 /* ---------- 3. About: skills orbiting the avatar in 3D ---------- */
 .dr-skill{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:0;padding:8px;border-radius:30px;font:600 12px/1 Inter,system-ui,sans-serif;color:var(--dr-text);background:color-mix(in srgb,var(--dr-panel) 82%,transparent);border:1px solid var(--dr-line);box-shadow:0 8px 22px rgba(2,6,23,.35);white-space:nowrap;will-change:transform,opacity;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:auto;transition:border-color .25s,box-shadow .25s}

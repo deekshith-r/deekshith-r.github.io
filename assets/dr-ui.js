@@ -144,11 +144,98 @@
       if (mode !== 'circle') setTimeout(greet, 900);
     }).catch(function () { if (cv.parentNode) cv.remove(); box.classList.remove('dr-3d-on'); });
   }
+  /* ---------- 1b. 360-degree avatar: a full 3D figure with sides and back. Drag, swipe or use the arrow keys to turn it ---------- */
+  var VS3 = 'attribute vec3 aP;attribute vec4 aN;attribute vec2 aT;uniform vec3 uLo,uSz,uT;uniform vec2 uS;uniform mat3 uR;uniform vec4 uP;uniform float uD;varying vec2 vT;varying vec3 vN;varying float vA;' +
+    'void main(){vec3 p=uR*((uLo+aP*uSz)*vec3(uS.x,uS.y,uS.x))+uT;vT=aT;vN=uR*aN.xyz;vA=aN.w;float w=uD-p.z;gl_Position=vec4(p.x*uP.x+uP.z*w,p.y*uP.y+uP.w*w,-p.z*.2*w,w);}';
+  var FS3 = 'precision mediump float;uniform sampler2D uTex;varying vec2 vT;varying vec3 vN;varying float vA;' +
+    'void main(){vec3 c=texture2D(uTex,vT,-.6).rgb;vec3 n=normalize(vN);float d=max(dot(n,vec3(-.352,.553,.755)),0.);float r=pow(1.-clamp(n.z,0.,1.),2.4)*clamp(vA*1.7-.6,0.,1.);' +
+    'gl_FragColor=vec4(c*(.82+.3*d)+vec3(.35,.62,1.)*r*.26,1.);}';
+  function avatar360(box) {
+    var cv = doc.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+    if (!gl || !window.fetch) return avatar3d(box);
+    cv.className = 'dr-3d-cv'; cv.setAttribute('aria-hidden', 'true');
+    var M = [0.2, 0.2, 0.07, 0.07], D = 6, TAU = Math.PI * 2, host = box.closest('section') || box;
+    cv.style.cssText = 'position:absolute;pointer-events:none;left:' + (-M[0] * 100) + '%;width:' + ((1 + M[0] + M[1]) * 100) + '%;top:' + (-M[2] * 100) + '%;height:' + ((1 + M[2] + M[3]) * 100) + '%';
+    Promise.all([fetch(box.getAttribute('data-model')).then(function (q) { if (!q.ok) throw new Error(q.status); return q.arrayBuffer(); }), loadImg(box.getAttribute('data-skin'))]).then(function (a) {
+      var buf = a[0], im = a[1], h = new DataView(buf), n = h.getUint32(4, true), ni = h.getUint32(8, true), f = [], i, o = 36;
+      if (h.getUint32(0) !== 0x44523344) throw new Error('model');
+      for (i = 0; i < 6; i++) f.push(h.getFloat32(12 + i * 4, true));
+      function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
+      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS3)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS3)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link'); gl.useProgram(pr);
+      function put(nm, size, type, bytes) { var l = gl.getAttribLocation(pr, nm); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buf, o, n * bytes), gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, type, true, bytes, 0); o += n * bytes; }
+      put('aP', 3, gl.UNSIGNED_SHORT, 8); put('aN', 4, gl.BYTE, 4); put('aT', 2, gl.UNSIGNED_SHORT, 4);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(buf, o, ni * 2), gl.STATIC_DRAW);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      var U = {}; ['uLo', 'uSz', 'uT', 'uS', 'uR', 'uP', 'uD'].forEach(function (x) { U[x] = gl.getUniformLocation(pr, x); });
+      gl.uniform3f(U.uLo, f[0], f[1], f[2]); gl.uniform3f(U.uSz, f[3], f[4], f[5]); gl.uniform1f(U.uD, D);
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
+      /* the pose: home is the front; "free" means the visitor has turned it */
+      var yaw = 0, pitch = 0, vy = 0, vp = 0, home = 0, free = false, drag = null, lastTouch = -1e9, lastPtr = -1e9, look = [0, 0], spin = null, hop = -1e9, t0 = performance.now(), last = t0, vis = true, raf = 0, hint = box.querySelector('.dr-turn');
+      function size() {
+        var r = cv.getBoundingClientRect(), dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1)), asp = 704 / 2156;
+        cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr)); gl.viewport(0, 0, cv.width, cv.height);
+        gl.uniform4f(U.uP, D / asp / (1 + M[0] + M[1]), D / (1 + M[2] + M[3]), (M[0] - M[1]) / (1 + M[0] + M[1]), (M[3] - M[2]) / (1 + M[2] + M[3])); kick();
+      }
+      function bump(g, x, y) { var q = (g - x) / (y - x); return q <= 0 || q >= 1 ? 0 : Math.sin(q * Math.PI); }
+      function side() { var d = Math.round(((yaw % TAU) + TAU) % TAU * 180 / Math.PI) % 360; box.setAttribute('aria-valuenow', d); box.setAttribute('aria-valuetext', d < 45 || d > 315 ? 'Front' : d < 135 ? 'Right side' : d < 225 ? 'Back' : 'Left side'); }
+      function turn(by, ms) { spin = { from: yaw, by: by, t: performance.now(), ms: ms }; free = false; vy = 0; home = yaw + by; kick(); }
+      function whole(ms) { turn((Math.round(yaw / TAU) + 1) * TAU - yaw, ms); } /* one turn that always ends facing the front */
+      function used() { lastTouch = performance.now(); if (hint) hint.classList.add('off'); }
+      function draw(now) {
+        raf = 0; if (!vis) return; var dt = Math.min(0.05, (now - last) / 1000), t = (now - t0) / 1000, moving = !reduce; last = now;
+        if (spin) { var q = Math.min(1, (now - spin.t) / spin.ms), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; yaw = spin.from + spin.by * e; pitch *= .94; moving = true; if (q >= 1) { spin = null; vy = vp = 0; side(); } }
+        else if (drag) moving = true;
+        else if (free) {
+          yaw += vy * dt; vy *= Math.pow(.06, dt); pitch += (0 - pitch) * Math.min(1, dt * 1.6); if (Math.abs(vy) > .02 || Math.abs(pitch) > .002) moving = true;
+          if (!reduce && now - lastTouch > 6000) { free = false; home = Math.round(yaw / TAU) * TAU; vy = vp = 0; }
+        } else if (!reduce) { /* near the front: small sway, or a glance toward the pointer */
+          var idle = now - lastPtr > 2500, ty = home + (idle ? Math.sin(t * .42) * .2 : look[0]), tp = idle ? Math.sin(t * .63 + 1) * .035 : look[1], far = Math.min(1, .6 / Math.max(.001, Math.abs(ty - yaw)));
+          vy += (ty - yaw) * 34 * far * dt; vy *= Math.pow(.0018, dt); yaw += vy * dt; vp += (tp - pitch) * 38 * dt; vp *= Math.pow(.0018, dt); pitch += vp * dt;
+        }
+        var g = (now - hop) / 1100, up = 0, sq = 0; if (g >= 0 && g <= 1) { up = g < .55 ? Math.sin(g / .55 * Math.PI) * .1 : 0; sq = .035 * bump(g, 0, .14) + .05 * bump(g, .52, .7); moving = true; }
+        var fl = reduce ? 0 : .028 * Math.sin(t * 1.15), br = reduce ? 0 : .005 * Math.sin(t * 1.8), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+        gl.uniformMatrix3fv(U.uR, false, [cy, -sp * -sy, cp * -sy, 0, cp, sp, sy, -sp * cy, cp * cy]);
+        gl.uniform3f(U.uT, -.013, fl + up - sq * .6, 0); gl.uniform2f(U.uS, 1 + sq * .6, 1 + br - sq);
+        if (box.drShadow) { var z = 1 - (fl + up) * 1.6; box.drShadow.style.transform = 'translateX(-50%) scale(' + z.toFixed(3) + ')'; box.drShadow.style.opacity = (.55 * z).toFixed(2); }
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, ni, gl.UNSIGNED_SHORT, 0);
+        if (moving) raf = requestAnimationFrame(draw);
+      }
+      function kick() { if (!raf && vis) { last = performance.now(); raf = requestAnimationFrame(draw); } }
+      box.appendChild(cv); size(); box.classList.add('dr-3d-on', 'dr-360');
+      if (window.ResizeObserver) new ResizeObserver(size).observe(box); else addEventListener('resize', size);
+      box.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), yaw: yaw, pitch: pitch, far: false }; spin = null; vy = vp = 0; try { box.setPointerCapture(e.pointerId); } catch (x) {} box.classList.add('grab'); kick(); });
+      box.addEventListener('pointermove', function (e) {
+        if (!drag) return; var now = performance.now(), w = Math.max(200, box.offsetWidth * 1.6), dx = e.clientX - drag.x, dt = Math.max(8, now - drag.t);
+        if (!drag.far && Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 5) return; drag.far = true;
+        yaw = drag.yaw + (e.clientX - drag.x0) / w * Math.PI; if (e.pointerType === 'mouse') pitch = Math.max(-.32, Math.min(.32, drag.pitch + (e.clientY - drag.y0) / w * 1.1));
+        vy = vy * .6 + dx / w * Math.PI / dt * 1000 * .4; drag.x = e.clientX; drag.t = now; used();
+      });
+      function drop(e) {
+        if (!drag) return; var d = drag; drag = null; box.classList.remove('grab');
+        if (d.far) { if (performance.now() - d.t > 90) vy = 0; vy = Math.max(-9, Math.min(9, vy)); free = true; used(); side(); } else if (e.type === 'pointerup') { whole(1900); hop = performance.now(); used(); }
+        kick();
+      }
+      ['pointerup', 'pointercancel'].forEach(function (x) { box.addEventListener(x, drop); }); box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      box.addEventListener('keydown', function (e) {
+        var k = e.key; if (k === 'ArrowLeft' || k === 'ArrowRight') { var b = k === 'ArrowLeft' ? -1 : 1; spin = { from: yaw, by: b * Math.PI / 6, t: performance.now(), ms: 260 }; free = true; vy = 0; } else if (k === 'Home') turn(Math.round(yaw / TAU) * TAU - yaw, 500); else if (k === 'Enter' || k === ' ') { whole(1900); hop = performance.now(); } else return;
+        e.preventDefault(); used(); kick();
+      });
+      if (fine) host.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); look = [Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / Math.max(320, innerWidth / 2))) * .5, Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / Math.max(320, innerHeight / 2))) * .16]; lastPtr = performance.now(); }, { passive: true });
+      box.setAttribute('tabindex', '0'); box.setAttribute('role', 'slider'); box.setAttribute('aria-label', '3D avatar of Deekshith R. Use the left and right arrow keys to turn it.'); box.setAttribute('aria-valuemin', '0'); box.setAttribute('aria-valuemax', '359'); side();
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting && !doc.hidden; kick(); }).observe(box);
+      doc.addEventListener('visibilitychange', function () { vis = !doc.hidden; kick(); });
+      box.dr360 = { turnTo: function (deg) { spin = null; free = true; vy = 0; pitch = 0; yaw = deg * Math.PI / 180; lastTouch = performance.now() + 1e9; kick(); } };
+      kick(); if (!reduce) setTimeout(function () { if (!drag && !free) whole(2600); }, 1100); /* one full turn on arrival shows that it is a real 3D figure */
+    }).catch(function () { if (cv.parentNode) cv.remove(); box.classList.remove('dr-3d-on', 'dr-360'); avatar3d(box); });
+  }
   function stage(box) {
     if (box.getAttribute('data-dr-3d') !== 'full') return;
     var pad = doc.createElement('div'); pad.className = 'dr-pad'; pad.setAttribute('aria-hidden', 'true'); pad.innerHTML = '<i></i>';
     var shd = doc.createElement('div'); shd.className = 'dr-shadow'; shd.setAttribute('aria-hidden', 'true');
     box.appendChild(pad); box.appendChild(shd); box.drShadow = shd;
+    if (box.hasAttribute('data-model')) box.insertAdjacentHTML('beforeend', '<span class="dr-turn" aria-hidden="true"><i class="fa-solid fa-rotate"></i> Drag to turn 360&deg;</span>');
   }
 
   /* ---------- 3. About: skills orbit the avatar in 3D ---------- */
@@ -575,7 +662,7 @@
   /* ---------- start ---------- */
   function init() {
     doc.body.insertAdjacentHTML('afterbegin', DEFS);
-    doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); avatar3d(b); });
+    doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); if (b.hasAttribute('data-model')) avatar360(b); else avatar3d(b); });
     doc.querySelectorAll('[data-dr-orbit]').forEach(skillsOrbit);
     var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav);
     widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); guard(); certificates(); papers(); heroDepth();
