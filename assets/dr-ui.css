@@ -123,27 +123,6 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
 }
 @media print{.dr-field,.dr-hyper{display:none!important}}
 
-/* ---------- 11. Dimension explorer ---------- */
-.dr-dims{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--dr-line);border-radius:24px;overflow:hidden;background:radial-gradient(620px 420px at 28% 50%,rgba(99,102,241,.16),transparent 70%),color-mix(in srgb,var(--dr-panel) 62%,transparent);min-height:460px}
-.dr-dims .cv{position:relative;min-height:340px}
-.dr-dims canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.dr-dims canvas:active{cursor:grabbing}
-.dr-dims small{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;color:var(--dr-muted);pointer-events:none}
-.dr-dims .pn{padding:40px 40px 40px 20px;display:flex;flex-direction:column;justify-content:center;gap:20px}
-.dr-dims .big{display:flex;align-items:baseline;gap:16px}
-.dr-dims .big b{font:800 clamp(56px,7vw,88px)/1 Poppins,Inter,sans-serif;background:var(--dr-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dr-dims .big span{font:600 24px Poppins,Inter,sans-serif}
-.dr-dims dl{display:flex;gap:36px;margin:0}
-.dr-dims dt{font-size:13px;color:var(--dr-muted)}
-.dr-dims dd{margin:0;font:700 28px/1.2 Poppins,Inter,sans-serif;font-variant-numeric:tabular-nums}
-.dr-dims p{margin:0;min-height:5.1em;color:var(--dr-muted);font-size:16px;line-height:1.7}
-.dr-dims .bt{display:flex;gap:8px}
-.dr-dims .bt button{flex:1;max-width:72px;min-height:46px;border-radius:12px;border:1px solid var(--dr-line);background:transparent;color:var(--dr-muted);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background .3s,border-color .3s,color .3s,transform .2s}
-.dr-dims .bt button:hover{border-color:rgb(var(--c));transform:translateY(-2px)}
-.dr-dims .bt button.on{border-color:rgb(var(--c));background:rgba(var(--c),.16);color:var(--dr-text)}
-.dr-dims .bt button[aria-pressed="true"]{background:rgba(var(--c),.34)}
-@media(max-width:860px){.dr-dims{grid-template-columns:1fr}.dr-dims .pn{padding:8px 24px 28px}.dr-dims p{min-height:6.8em}}
-
 /* ---------- 12. Hero layers and scroll depth ---------- */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .hero .chip{translate:calc(var(--dx,0)*-14px) calc(var(--dy,0)*-10px)}
@@ -158,7 +137,7 @@ html[data-theme="light"] .dr-pad{background:radial-gradient(circle,rgba(14,165,2
  @media (prefers-reduced-motion:no-preference){
   @keyframes dr-rise{from{transform:perspective(1500px) translateY(70px) rotateX(-24deg) scale(.92)}to{transform:none}}
   @keyframes dr-sink{from{transform:none;opacity:1}to{transform:perspective(1200px) translateY(120px) rotateX(-9deg) scale(.86);opacity:.15}}
-  section .head,.dr-dims{animation:dr-rise linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+  section .head{animation:dr-rise linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
   .hero>.wrap{transform-origin:50% 100%;animation:dr-sink linear both;animation-timeline:view();animation-range:exit 5% exit 100%}
  }
 }

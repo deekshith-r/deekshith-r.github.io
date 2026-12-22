@@ -269,7 +269,6 @@
     add('Pages', 'Research and publications', 'Papers and research focus', P + '/#research', 'fa-flask', 'research papers publications');
     add('Pages', 'Teaching', 'Courses I teach', P + '/#teaching', 'fa-chalkboard-user', 'teaching courses subjects');
     add('Pages', 'Leadership and service', 'Coordinator roles and volunteering', P + '/#leadership', 'fa-people-group', 'leadership volunteering coordinator service ignitron');
-    add('Pages', 'From 1D to 5D', 'Interactive dimension explorer', P + '/#dimensions', 'fa-cube', '5d 4d 3d dimension hypercube tesseract explore data features');
     add('Pages', 'Journey', 'Experience and education timeline', P + '/#journey', 'fa-route', 'journey experience education timeline internship');
     add('Pages', 'Certifications', 'Programmes and courses completed', P + '/#certs', 'fa-certificate', 'certifications certificates courses');
     add('Pages', 'Contact', 'Send a message or email', P + '/#contact', 'fa-envelope', 'contact email message chat');
@@ -507,29 +506,6 @@
     makeCube(box.firstChild, { drag: drag, size: drag ? .185 : site === 'main' ? .2 : .155 });
   }
 
-  /* ---------- 12. Dimension explorer: builds a line, square, cube, tesseract and 5D cube one dimension at a time ---------- */
-  var DIMS = [
-    ['Line', 2, 1, 'One number places a point, like a single sensor reading on a scale.'],
-    ['Square', 4, 4, 'Two numbers, like the row and column of a pixel in an image.'],
-    ['Cube', 8, 12, 'Three numbers, like the position of a drone above a field.'],
-    ['Tesseract', 16, 32, 'Four numbers: the position, plus the moment it was recorded.'],
-    ['Penteract', 32, 80, 'Five numbers: position, time and a crop health score. One data sample with five features.']];
-  function dimensions() {
-    var box = doc.querySelector('[data-dr-dims]'); if (!box) return;
-    box.innerHTML = '<div class="cv"><canvas role="img" aria-label="Rotating wireframe shape. Drag to turn it."></canvas><small>Drag to turn</small></div><div class="pn"><div class="big"><b></b><span></span></div><dl><div><dt>Corners</dt><dd></dd></div><div><dt>Edges</dt><dd></dd></div></dl><p></p><div class="bt" role="group" aria-label="Choose the number of dimensions">' +
-      DIMS.map(function (d, i) { return '<button type="button" style="--c:' + DIMC[i] + '" aria-label="' + (i + 1) + ' dimension' + (i ? 's' : '') + ', ' + d[0] + '">' + (i + 1) + 'D</button>'; }).join('') + '</div></div>';
-    var cube = makeCube(box.querySelector('canvas'), { drag: true, size: .182, weight: 1.35, dim: reduce ? 5 : 1 }), bs = [].slice.call(box.querySelectorAll('button')), dd = box.querySelectorAll('dd'), auto = 0;
-    if (!cube) { box.remove(); return; }
-    function show(n) {
-      var d = DIMS[n - 1]; cube.set(n); box.querySelector('.big b').textContent = n + 'D'; box.querySelector('.big span').textContent = d[0]; dd[0].textContent = d[1]; dd[1].textContent = d[2]; box.querySelector('p').textContent = d[3];
-      bs.forEach(function (b, i) { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', i === n - 1); });
-    }
-    bs.forEach(function (b, i) { b.addEventListener('click', function () { clearInterval(auto); auto = -1; show(i + 1); }); });
-    if (reduce || !('IntersectionObserver' in window)) { show(5); return; }
-    show(1);
-    var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect(); if (auto) return; var n = 1; auto = setInterval(function () { show(++n); if (n >= 5) { clearInterval(auto); auto = -1; } }, 1700); }, { threshold: .45 }); io.observe(box);
-  }
-
   /* ---------- 13. Hero layers: text, tags and avatar sit at different depths and shift with the pointer ---------- */
   function heroDepth() {
     var hero = doc.querySelector('.hero'); if (!hero || !fine || reduce) return;
@@ -545,7 +521,7 @@
     doc.querySelectorAll('[data-dr-3d]').forEach(function (b) { stage(b); avatar3d(b); });
     doc.querySelectorAll('[data-dr-orbit]').forEach(skillsOrbit);
     var cav = doc.querySelector('.chat .av'); if (cav) chatAvatar(cav);
-    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); hypercube(); dimensions(); heroDepth();
+    widgetChat(); launcherOffset(); citeButtons(); searchButton(); keys(); backToTop(); localTime(); headingLinks(); phoneTilt(); depthField(); hypercube(); heroDepth();
   }
   window.DRUI = { palette: palette, cite: cite, toast: toast };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
