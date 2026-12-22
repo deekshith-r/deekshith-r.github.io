@@ -19,7 +19,7 @@ section:first-of-type .c{background:none;border:0;box-shadow:none;width:min(720p
 
 #sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* warm rooms: darker cards in brown glass */
-.warm .c{background:rgba(24,17,12,.74);border-color:rgba(255,236,210,.16)}.warm section:first-of-type .c{background:none}.warm .n{color:#ffd79a}.warm .c p{color:#eee3d4}.warm section:first-of-type p{color:#fff}.warm .dots .on:after{background:#ffd79a}.warm .b:not(.p){background:rgba(24,17,12,.7)}.warm .end i{color:#ffd79a}@media(hover:hover){.warm .end a:hover,.warm .end button:hover{background:rgba(255,215,154,.18)}}
+.warm .c{background:rgba(22,17,14,.93);border-color:rgba(255,236,210,.16)}.warm section:first-of-type .c{background:none}.warm .n{color:#ffd79a}.warm .c p{color:#eee3d4}.warm section:first-of-type p{color:#fff}.warm .dots .on:after{background:#ffd79a}.warm .b:not(.p){background:rgba(24,17,12,.7)}.warm .end i{color:#ffd79a}@media(hover:hover){.warm .end a:hover,.warm .end button:hover{background:rgba(255,215,154,.18)}}
 #tags span{box-shadow:0 6px 18px rgba(0,0,0,.28);transition:none}
 section:first-of-type .n{color:#fff}
 section:first-of-type{position:relative}section:first-of-type:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,13,26,.62),rgba(8,13,26,.28) 45%,transparent 68%);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.warm section:first-of-type:before{background:linear-gradient(90deg,rgba(20,13,8,.66),rgba(20,13,8,.3) 45%,transparent 68%)}@media(max-width:760px){section:first-of-type:before{background:linear-gradient(rgba(8,13,26,.62),rgba(8,13,26,.40) 45%,transparent 78%)!important}}
