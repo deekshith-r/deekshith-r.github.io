@@ -12,7 +12,7 @@
   var AVATAR = SITE + '/images/avatar.png';
 
   /* ---------- shared bits ---------- */
-  var DEFS = '<svg class="dr-svg-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="drTopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs></svg>';
+  var DEFS = '<svg class="dr-svg-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="drTopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs></svg>';
   function replay(el, cls) { if (!el) return; cls = cls || 'go'; el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var toastEl, toastT;
