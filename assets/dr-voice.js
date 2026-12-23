@@ -2,7 +2,7 @@
    DRVoice.play('tour-0', { from: 0, mark: function (sentence) {}, level: function (0..1) {}, end: fn, fail: fn }) */
 (function () {
   'use strict';
-  var BASE = document.currentScript.src.replace(/dr-voice\.js.*$/, '') + 'voice/', V = '?v=13', D = null, got = null, A = null, now = null, raf = 0, warmed = {};
+  var BASE = document.currentScript.src.replace(/dr-voice\.js.*$/, '') + 'voice/', V = '?v=14', D = null, got = null, A = null, now = null, raf = 0, warmed = {};
   function data() { return got = got || fetch(BASE + 'lines.json' + V).then(function (r) { if (!r.ok) throw new Error('lines'); return r.json(); }).then(function (j) { return D = j; }).catch(function (e) { got = null; throw e; }); }
   function el() {
     if (A) return A; A = new Audio(); A.preload = 'auto'; A.setAttribute('playsinline', '');

@@ -27,3 +27,4 @@ section:first-of-type{position:relative}section:first-of-type:before{content:"";
 
 /* finished 4K pictures moved by the scroll */
 .film #sky,.film #tags{display:none}.film .lost{display:block;filter:none;overflow:hidden;contain:strict}.film .lost img,.film .lost img:first-of-type{transition:none;animation:none;will-change:transform,opacity;opacity:0;backface-visibility:hidden}
+.cmp p{margin-top:12px}.cmp p b{font-size:15px;color:#fff}.cmp ul{list-style:none;margin:8px 0 0;display:grid;gap:7px;font-size:15px;line-height:1.4;color:#eee3d4}.cmp li{position:relative;padding-left:24px}.cmp li:before{content:"";position:absolute;left:3px;top:.36em;width:9px;height:5px;border:solid #2ee6a0;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}.cmp .b2 li:before{border:0;width:8px;height:8px;border-radius:50%;background:#ffd79a}
