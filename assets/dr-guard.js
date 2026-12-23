@@ -46,4 +46,13 @@
   doc.addEventListener('visibilitychange', function () { if (doc.hidden) cover(); else setTimeout(uncover, 250); });
   addEventListener('beforeprint', function () { cover(); });
   addEventListener('afterprint', function () { setTimeout(uncover, 300); });
+
+  /* offline mode: a helper saves the pages and files on this device, so they still open on a weak connection */
+  if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
+      var o = location.origin, L = performance.getEntriesByType('resource').map(function (e) { return e.name; }).filter(function (u) { return u.indexOf(o) === 0 || /^https:\/\/(fonts\.g|cdnjs\.)/.test(u); });
+      [].forEach.call(document.images, function (i) { var u = i.currentSrc || i.src; if (u && u.indexOf(o) === 0) L.push(u); });
+      if (r.active) r.active.postMessage({ type: 'save', urls: [location.href].concat(L) });
+    }).catch(function () {});
+  });
 })();
