@@ -16,7 +16,7 @@
     'vec3 H=normalize(V+uSun);float nh=max(dot(N,H),0.),al=max(r*r,.004),d=nh*nh*(al*al-1.)+1.;S+=uSunC*min(al*al/(PI*d*d)*.25,40.)*max(dot(N,uSun),0.)*(vF+(1.-vF)*pow(1.-max(dot(V,H),0.),5.))*smoothstep(.55,.8,oc);' +
     'vec3 sp=vP-uSp.xyz;L*=1.+uSpC*exp(-dot(sp,sp)/uSp.w);' +
     'if(uOnly>.5){vec3 c=enc(clamp(S*uEx,0.,1.));gl_FragColor=vec4(c,1.);}else gl_FragColor=vec4(agx((L*uHi+S)*uEx)+(rand(gl_FragCoord.xy)-.5)/255.,1.);}';
-  var VQ = '?v=7'; /* changes when a scene is made again, so that its files always fit together */
+  var VQ = '?v=9'; /* changes when a scene is made again, so that its files always fit together */
   function image(u) { return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = DIR + u + VQ; }); }
   function bytes(u) { return fetch(DIR + u + VQ).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); }
   function shapes(d) { if (window.DecompressionStream) return fetch(DIR + d + 'shape.gz.bin' + VQ).then(function (r) { if (!r.ok) throw new Error('shapes'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).catch(function () { return bytes(d + 'shape.bin'); }); return bytes(d + 'shape.bin'); }
@@ -46,6 +46,7 @@
         var bx = new T.Mesh(new T.BoxGeometry(q.sz[0], q.sz[1], q.sz[2])); bx.position.set(q.lo[0] + q.sz[0] / 2, q.lo[1] + q.sz[1] / 2, q.lo[2] + q.sz[2] / 2); bx.visible = false; bx.userData.k = k; H.add(bx); I[k] = { g: H, m: Q, box: bx, y: H.position.y, up: 0 };
         if (G.panes[k]) { var pv = G.panes[k], pg = new T.BufferGeometry(), v3 = function (n) { return new T.Vector3().fromArray(pv[n]); }, nn = v3(1).sub(v3(0)).cross(v3(2).sub(v3(0))).normalize(); if (nn.z < 0) nn.negate(); pg.setAttribute('aP', fa(pv.reduce(function (z, p) { return z.concat(p, [.03]); }, []), 4)); pg.setAttribute('aN', fa([0, 1, 2, 3].reduce(function (z) { return z.concat([nn.x, nn.y, nn.z, .62]); }, []), 4)); pg.setAttribute('aU', fa([0, 0, 0, 0, 0, 0, 0, 0], 2)); pg.setAttribute('aF', fa([0, 1, 2, 3].reduce(function (z) { return z.concat([.045, .045, .045, 1]); }, []), 4)); pg.setIndex([0, 1, 2, 2, 3, 0]); var pm = new T.Mesh(pg, mat(things, [0, 0, 0], [1, 1, 1], true)); pm.frustumCulled = false; pm.renderOrder = 3; H.add(pm); }
       });
+      Object.keys(G.spots || {}).forEach(function (k) { var b = G.spots[k], H = new T.Group(); new T.Matrix4().set(b[0][0], b[0][2], -b[0][1], b[0][3], b[2][0], b[2][2], -b[2][1], b[2][3], -b[1][0], -b[1][2], b[1][1], -b[1][3], 0, 0, 0, 1).decompose(H.position, H.quaternion, H.scale); S.add(H); I[k] = { g: H, y: H.position.y, up: 0 }; });
       /* the room: flat pieces that carry the rest of the picture, continued to both sides */
       var ap = [], an = [], au = [], af = [], ai = []; G.room.forEach(function (q, n) { var u = q.uv, uv = [[u[0], u[1]], [u[2], u[1]], [u[2], u[3]], [u[0], u[3]]]; for (var k = 0; k < 4; k++) { ap.push(q.p[k][0], q.p[k][1], q.p[k][2], q.r); an.push(q.n[0], q.n[1], q.n[2], .4); au.push(uv[k][0], uv[k][1]); af.push(q.f, q.f, q.f, 1); } ai.push(n * 4, n * 4 + 1, n * 4 + 2, n * 4 + 2, n * 4 + 3, n * 4); });
       var rm = new T.Mesh(geo(fa(ap, 4), fa(an, 4), fa(au, 2), fa(af, 4), ai), mat(rest, [0, 0, 0], [1, 1, 1], false, o.floor || .5)); rm.frustumCulled = false; S.add(rm);
