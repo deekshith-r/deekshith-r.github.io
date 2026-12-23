@@ -4,11 +4,11 @@
   'use strict';
   var doc = document, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, S = [].slice.call(doc.querySelectorAll('main section')), N = S.length, $ = function (q) { return doc.querySelector(q); }, ID = doc.body.getAttribute('data-voice');
   /* ---------- pictures first: every part has a finished picture that shows at once; the live scene takes over when it is ready ---------- */
-  var ST = doc.body.getAttribute('data-stills'), lost = $('.lost'), tall = innerWidth < innerHeight, pics = {}, shown = -1; function pic(i) { return ST + (tall ? 'p' : 'w') + i + '.webp'; }
+  var ST = doc.body.getAttribute('data-stills'), lost = $('.lost'), tall = innerWidth < innerHeight, pics = {}, shown = -1; function pic(i) { return ST + (tall ? 'p' : 'w') + i + '.webp?v=2'; }
   /* ---------- film: every part as a finished 4K picture that the scroll moves. Used wherever the live scene could not stay both sharp and smooth ---------- */
   var FILM = false, im = {}, SETN = tall ? 'm' : innerWidth * (window.devicePixelRatio || 1) > 2100 ? 'k' : 'h', LIVE = /[?&]live\b/.test(location.search), fp = -1;
   function strong() { try { var g = doc.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context').loseContext(); return /RTX|GTX 1[06-9]|Radeon.{0,6} RX|Arc\(TM\) [AB]\d|Apple M\d/i.test(n); } catch (e) { return false; } }
-  function get(i) { if (i < 0 || i >= N || im[i]) return; var m = im[i] = new Image(); m.alt = ''; m.decoding = 'async'; m.style.zIndex = i; m.style.visibility = 'hidden'; var old = 0; m.onerror = function () { if (!old) { old = 1; m.src = pic(i); } }; m.onload = function () { (m.decode ? m.decode() : Promise.resolve()).catch(function () { }).then(function () { m._ok = 1; fp = -1; }); }; m.src = ST + SETN + i + '.webp'; lost.appendChild(m); }
+  function get(i) { if (i < 0 || i >= N || im[i]) return; var m = im[i] = new Image(); m.alt = ''; m.decoding = 'async'; m.style.zIndex = i; m.style.visibility = 'hidden'; var old = 0; m.onerror = function () { if (!old) { old = 1; m.src = pic(i); } }; m.onload = function () { (m.decode ? m.decode() : Promise.resolve()).catch(function () { }).then(function () { m._ok = 1; fp = -1; }); }; m.src = ST + SETN + i + '.webp?v=2'; lost.appendChild(m); }
   function film(p) {
     if (p === fp) return; fp = p; var a = Math.min(N - 2, Math.floor(p)), f = p - a, k = Math.round(p), e = Math.max(0, Math.min(1, (f - .28) / .44)); e = e * e * (3 - 2 * e);
     [k, k + 1, k - 1, k + 2].forEach(get); if (im[a + 1] && !im[a + 1]._ok) e = 0; if (im[a] && !im[a]._ok && im[a + 1] && im[a + 1]._ok) e = 1;
@@ -23,10 +23,10 @@
   S.forEach(function (s, i) { var b = doc.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', s.querySelector('h1,h2').textContent); b.addEventListener('click', function () { stop(); scrollTo({ top: tops[i], behavior: reduce ? 'auto' : 'smooth' }); }); dots.appendChild(b); });
 
   /* ---------- play: moves on by itself, with the voice ---------- */
-  var VO = window.DRVoice, playing = false, mute = false, run = 0, tm = 0, glide = null; try { mute = localStorage.getItem('dr-tour-mute') === '1'; } catch (e) {}
-  function icons() { var p = $('#play'), m = $('#mute'); p.innerHTML = '<i class="fa-solid fa-' + (playing ? 'pause' : 'play') + '" aria-hidden="true"></i><span>' + (playing ? 'Pause' : 'Play') + '</span>'; m.firstChild.className = 'fa-solid fa-volume-' + (mute ? 'xmark' : 'high'); m.setAttribute('aria-label', mute ? 'Turn voice on' : 'Turn voice off'); m.hidden = !VO; }
+  var MU = window.DRMusic, VO = window.DRVoice, playing = false, mute = false, run = 0, tm = 0, glide = null; try { mute = localStorage.getItem('dr-tour-mute') === '1'; } catch (e) {}
+  function icons() { var p = $('#play'), m = $('#mute'); p.innerHTML = '<i class="fa-solid fa-' + (playing ? 'pause' : 'play') + '" aria-hidden="true"></i><span>' + (playing ? 'Pause' : 'Play') + '</span>'; m.firstChild.className = 'fa-solid fa-volume-' + (mute ? 'xmark' : 'high'); m.setAttribute('aria-label', mute ? 'Turn voice and music on' : 'Turn voice and music off'); m.hidden = !VO; }
   function hush() { run++; clearTimeout(tm); glide = null; if (VO) VO.stop(); }
-  function stop() { if (!playing) return; playing = false; hush(); icons(); }
+  function stop() { if (!playing) return; playing = false; hush(); if (MU) MU.stop(); icons(); }
   function part(i, now) {
     var my = run, ms = Math.max(3800, 1200 + S[i].querySelector('.c').textContent.split(/\s+/).length * 300); if (Math.abs(scrollY - tops[i]) > 2) glide = { a: scrollY, b: tops[i], t: performance.now(), ms: reduce ? 1 : 2300 };
     function next() { if (my !== run) return; if (i >= N - 1) { stop(); return; } tm = setTimeout(function () { if (my === run) part(i + 1); }, 550); }
@@ -34,9 +34,9 @@
     function say() { if (my !== run) return; VO.play(ID + '-' + i, { end: next, fail: function () { if (my === run) tm = setTimeout(next, ms); } }); if (i < N - 1) VO.warm(ID + '-' + (i + 1)); }
     if (now) say(); else tm = setTimeout(say, 1000); /* the first line starts inside the tap, so that phones allow the sound */
   }
-  function play() { if (playing) { stop(); return; } hush(); playing = true; icons(); var i = Math.round(want); if (i >= N - 1) i = 0; part(i, true); }
+  function play() { if (playing) { stop(); return; } hush(); playing = true; if (MU && !mute) MU.start(ID); icons(); var i = Math.round(want); if (i >= N - 1) i = 0; part(i, true); }
   $('#play').addEventListener('click', play); [].forEach.call(doc.querySelectorAll('[data-play]'), function (b) { b.addEventListener('click', play); }); [].forEach.call(doc.querySelectorAll('[data-again]'), function (b) { b.addEventListener('click', function () { stop(); scrollTo(0, 0); want = 0; play(); }); });
-  $('#mute').addEventListener('click', function () { mute = !mute; try { localStorage.setItem('dr-tour-mute', mute ? '1' : '0'); } catch (e) {} icons(); if (playing) { hush(); part(Math.round(want), true); } });
+  $('#mute').addEventListener('click', function () { mute = !mute; try { localStorage.setItem('dr-tour-mute', mute ? '1' : '0'); } catch (e) {} icons(); if (playing) { hush(); if (MU) { if (mute) MU.stop(); else MU.start(ID); } part(Math.round(want), true); } });
   ['wheel', 'touchmove'].forEach(function (e) { addEventListener(e, stop, { passive: true }); }); addEventListener('keydown', function (e) { if (/Arrow|Page|Home|End/.test(e.key)) stop(); if (e.key === ' ' && e.target === doc.body) { e.preventDefault(); play(); } }); doc.addEventListener('visibilitychange', function () { if (doc.hidden) stop(); });
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', measure); if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measure); addEventListener('load', measure); measure(); icons();
 
