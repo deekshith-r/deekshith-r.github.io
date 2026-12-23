@@ -7,9 +7,9 @@
   var ST = doc.body.getAttribute('data-stills'), lost = $('.lost'), tall = innerWidth < innerHeight, pics = {}, shown = -1; function pic(i) { return ST + (tall ? 'p' : 'w') + i + '.webp'; }
   function still(i) { if (!ST || i === shown || doc.body.classList.contains('live')) return; shown = i; var m = pics[i]; if (!m) { m = pics[i] = new Image(); m.alt = ''; m.decoding = 'async'; m.src = pic(i); lost.appendChild(m); } function on() { if (shown !== i) return; Object.keys(pics).forEach(function (k) { pics[k].classList.toggle('on', +k === i); }); } if (m.complete) requestAnimationFrame(on); else m.onload = on; if (i + 1 < N && !pics[i + 1]) setTimeout(function () { if (!pics[i + 1] && !doc.body.classList.contains('live')) { var q = pics[i + 1] = new Image(); q.alt = ''; q.src = pic(i + 1); lost.appendChild(q); } }, 250); }
   /* ---------- scroll position as a story position: 0 is the first part, N-1 the last ---------- */
-  var tops = [], pos = 0, want = 0, dots = $('.dots');
+  var tops = [], pos = 0, want = 0, seen = -1, line = $('.line'), dots = $('.dots');
   function measure() { tops = S.map(function (s) { return s.offsetTop + s.offsetHeight / 2 - innerHeight / 2; }); tops[0] = 0; tops[N - 1] = Math.min(tops[N - 1], doc.documentElement.scrollHeight - innerHeight); read(); }
-  function read() { var y = scrollY, i = 0; while (i < N - 2 && y > tops[i + 1]) i++; want = Math.max(0, Math.min(N - 1, i + (y - tops[i]) / Math.max(1, tops[i + 1] - tops[i]))); $('.line').style.transform = 'scaleX(' + (want / (N - 1)).toFixed(4) + ')'; var k = Math.round(want); still(k); S.forEach(function (s, n) { s.classList.toggle('on', n === k); }); [].forEach.call(dots.children, function (b, n) { b.classList.toggle('on', n === k); if (n === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
+  function read() { var y = scrollY, i = 0; while (i < N - 2 && y > tops[i + 1]) i++; want = Math.max(0, Math.min(N - 1, i + (y - tops[i]) / Math.max(1, tops[i + 1] - tops[i]))); line.style.transform = 'scaleX(' + (want / (N - 1)).toFixed(4) + ')'; var k = Math.round(want); if (k === seen && dots.children.length === N) return; seen = k; still(k); S.forEach(function (s, n) { s.classList.toggle('on', n === k); }); [].forEach.call(dots.children, function (b, n) { b.classList.toggle('on', n === k); if (n === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
   S.forEach(function (s, i) { var b = doc.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', s.querySelector('h1,h2').textContent); b.addEventListener('click', function () { stop(); scrollTo({ top: tops[i], behavior: reduce ? 'auto' : 'smooth' }); }); dots.appendChild(b); });
 
   /* ---------- play: moves on by itself, with the voice ---------- */
@@ -32,12 +32,16 @@
 
   /* ---------- one loop for everything; if a device is slow, the picture gets a little coarser instead of jumping ---------- */
   var draw = null, onq = null, q = 1, sum = 0, cnt = 0, t0 = performance.now(), lt = t0;
-  /* measures the middle frame time, not the average, so one short pause while loading never makes the picture coarse */
-  var box = [], slow = 0, from = 0; function pace(n, raw) { if (!from) from = n + 2200; if (n < from || raw > 250) return; box.push(raw); if (box.length < 45) return; box.sort(function (a, b) { return a - b; }); var mid = box[22]; box = []; if (mid > 21) { if (++slow > 1 && q > .3 && onq) { slow = 0; q = Math.max(.3, q - (mid > 34 ? .3 : .15)); onq(q); from = n + 700; } } else slow = 0; }
+  /* measures the middle frame time, not the average, so one short pause while loading never makes the picture coarse; it also goes back up when there is room */
+  var box = [], slow = 0, calm = 0, bad = 9, from = 0; function pace(n, raw) {
+    if (!from) from = n + 2200; if (n < from || raw > 250) return; box.push(raw); if (box.length < 45) return; box.sort(function (a, b) { return a - b; }); var mid = box[22]; box = []; if (!onq) return;
+    if (mid > 20.5) { calm = 0; if (++slow > 1 && q > .42) { slow = 0; bad = q; q = Math.max(.42, q * (mid > 34 ? .70 : .85)); onq(q); from = n + 500; } }
+    else { slow = 0; if (++calm > 7 && q < 1 && q * 1.12 < bad * .97) { calm = 0; q = Math.min(1, q * 1.12); onq(q); from = n + 500; } }
+  }
   function frame(n) {
     var raw = n - lt, dt = Math.min(.05, raw / 1000); lt = n;
     if (glide) { var u = Math.min(1, (n - glide.t) / glide.ms), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; scrollTo(0, glide.a + (glide.b - glide.a) * e); if (u >= 1) glide = null; }
-    pos += (want - pos) * (reduce ? 1 : Math.min(1, dt * 5)); if (Math.abs(want - pos) < .0004) pos = want;
+    pos += (want - pos) * (reduce ? 1 : 1 - Math.exp(-dt * 5.2)); if (Math.abs(want - pos) < .0004) pos = want;
     if (!window._hold) { if (draw && !doc.hidden) { draw(pos, reduce ? 0 : (n - t0) / 1000, dt); pace(n, raw); } requestAnimationFrame(frame); }
   }
   /* prepares one kind of material in each frame, so that the page never freezes */

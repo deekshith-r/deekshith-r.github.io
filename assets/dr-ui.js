@@ -454,7 +454,7 @@
     add('Stories', 'Library management system', '3D story, about a minute', P + '/stories/library/', 'fa-film', '3d story film animation voice library management');
     add('Stories', 'Criminal record management', '3D story, about a minute', P + '/stories/case-records/', 'fa-film', '3d story film animation voice criminal records');
     add('Stories', 'All 3D stories', 'My projects, one minute each', P + '/stories/', 'fa-film', '3d stories films projects');
-    add('Papers', 'The drone paper as a 3D story', 'One minute, scroll to fly', P + '/publications/ijert-2026/story/', 'fa-helicopter', 'drone story 3d ijert coconut animation');
+    add('Papers', 'The drone paper as a 3D story', 'Paper and M.Tech project, scroll to fly', P + '/publications/ijert-2026/story/', 'fa-helicopter', 'drone story 3d ijert coconut animation');
     add('Actions', 'Switch light or dark theme', 'Shortcut: T', '', 'fa-circle-half-stroke', 'theme dark light mode', 'theme');
     add('Actions', 'Cite the IJERT 2026 paper', 'APA, BibTeX or plain text', '', 'fa-quote-left', 'cite citation bibtex apa ijert drone', 'cite:ijert');
     add('Actions', 'Cite the IEEE ICHORA 2024 paper', 'APA, BibTeX or plain text', '', 'fa-quote-left', 'cite citation bibtex apa ieee ichora stock', 'cite:ichora');
