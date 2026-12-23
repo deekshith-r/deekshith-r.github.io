@@ -112,7 +112,7 @@
     var lo = meta.lo, sz = meta.sz, mot = {};
     meta.groups.forEach(function (q) {
       var p16 = new Uint16Array(buf, q.off, q.n * 3), P3 = new Float32Array(q.n * 3), n8 = new Int8Array(buf, q.noff, q.n * 3), N3 = new Float32Array(q.n * 3), a8 = new Uint8Array(buf, q.aoff, q.n), col = new Float32Array(q.n * 3);
-      for (var i = 0; i < q.n; i++) { for (var j = 0; j < 3; j++) { P3[i * 3 + j] = lo[j] + p16[i * 3 + j] / 65535 * sz[j]; N3[i * 3 + j] = n8[i * 3 + j] / 127; } var a = Math.pow(a8[i] / 255, 1.25) * .85 + .15; col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = a; }
+      for (var i = 0; i < q.n; i++) { for (var j = 0; j < 3; j++) { P3[i * 3 + j] = lo[j] + p16[i * 3 + j] / 65535 * sz[j]; N3[i * 3 + j] = n8[i * 3 + j] / 127; } var a = q.part === 'shell' || q.part === 'lidar' ? .78 + .22 * a8[i] / 255 : Math.pow(a8[i] / 255, 1.1) * .7 + .3; col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = a; }
       var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P3, 3)); g.setAttribute('normal', new T.BufferAttribute(N3, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setIndex(new T.BufferAttribute(q.big ? new Uint32Array(buf, q.ioff, q.i) : new Uint16Array(buf, q.ioff, q.i), 1));
       var m = new T.Mesh(g, (MAT[q.mat] || MAT.dark)()), k = q.part;
       if (k === 'motors') { if (!mot[q.motor]) { var xy = q.motor.replace(/[()\s]/g, '').split(',').map(Number), mg = new T.Group(); mg.userData.c = new T.Vector3(xy[0], 0, -xy[1]); mot[q.motor] = mg; part('motors').add(mg); MOT.push(mg); } add(mot[q.motor], m, k); }
@@ -190,7 +190,7 @@
     ORDER.forEach(function (k) { var tg = TAG[k], g = P[k]; if (!g) return; tg.style.opacity = ta; tg.style.pointerEvents = ta > .5 ? 'auto' : 'none'; if (ta < .01) return; BX.setFromObject(k === 'motors' ? MOT[1] : g); BX.getCenter(V3); V3.y = BX.max.y + .04; V3.project(C); tg.style.transform = 'translate(' + ((V3.x + 1) / 2 * r.width).toFixed(1) + 'px,' + ((1 - V3.y) / 2 * r.height).toFixed(1) + 'px) translate(-50%,-115%)'; });
     R.render(S, C); requestAnimationFrame(frame);
   }
-  fetch('parts.json?v=1').then(function (r) { return r.json(); }).then(function (meta) { return fetch('parts.bin?v=1').then(function (r) { return r.arrayBuffer(); }).then(function (b) { build(meta, b); }); }).then(function () {
+  fetch('parts.json?v=2').then(function (r) { return r.json(); }).then(function (meta) { return fetch('parts.bin?v=2').then(function (r) { return r.arrayBuffer(); }).then(function (b) { build(meta, b); }); }).then(function () {
     var l = document.getElementById('load'); l.style.opacity = 0; setTimeout(function () { l.remove(); }, 700); requestAnimationFrame(frame);
   }).catch(function (e) { document.querySelector('#load span').textContent = 'The 3D model could not load. Please try again.'; if (window.console) console.error(e); });
   window.DRDrone = { pick: pick, split: split };
