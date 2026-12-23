@@ -4,11 +4,11 @@
   'use strict';
   var doc = document, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, S = [].slice.call(doc.querySelectorAll('main section')), N = S.length, $ = function (q) { return doc.querySelector(q); }, ID = doc.body.getAttribute('data-voice');
   /* ---------- pictures first: every part has a finished picture that shows at once; the live scene takes over when it is ready ---------- */
-  var ST = doc.body.getAttribute('data-stills'), lost = $('.lost'), tall = innerWidth < innerHeight, pics = {}, shown = -1; function pic(i) { return ST + (tall ? 'p' : 'w') + i + '.webp?v=3'; }
+  var ST = doc.body.getAttribute('data-stills'), lost = $('.lost'), tall = innerWidth < innerHeight, pics = {}, shown = -1; function pic(i) { return ST + (tall ? 'p' : 'w') + i + '.webp?v=4'; }
   /* ---------- film: every part as a finished 4K picture that the scroll moves. Used wherever the live scene could not stay both sharp and smooth ---------- */
   var FILM = false, im = {}, SETN = tall ? 'm' : innerWidth * (window.devicePixelRatio || 1) > 2100 ? 'k' : 'h', LIVE = /[?&]live\b/.test(location.search), fp = -1;
   function strong() { try { var g = doc.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context').loseContext(); return /RTX|GTX 1[06-9]|Radeon.{0,6} RX|Arc\(TM\) [AB]\d|Apple M\d/i.test(n); } catch (e) { return false; } }
-  function get(i) { if (i < 0 || i >= N || im[i]) return; var m = im[i] = new Image(); m.alt = ''; m.decoding = 'async'; m.style.zIndex = i; m.style.visibility = 'hidden'; var old = 0; m.onerror = function () { if (!old) { old = 1; m.src = pic(i); } }; m.onload = function () { (m.decode ? m.decode() : Promise.resolve()).catch(function () { }).then(function () { m._ok = 1; fp = -1; }); }; m.src = ST + SETN + i + '.webp?v=3'; lost.appendChild(m); }
+  function get(i) { if (i < 0 || i >= N || im[i]) return; var m = im[i] = new Image(); m.alt = ''; m.decoding = 'async'; m.style.zIndex = i; m.style.visibility = 'hidden'; var old = 0; m.onerror = function () { if (!old) { old = 1; m.src = pic(i); } }; m.onload = function () { (m.decode ? m.decode() : Promise.resolve()).catch(function () { }).then(function () { m._ok = 1; fp = -1; }); }; m.src = ST + SETN + i + '.webp?v=4'; lost.appendChild(m); }
   function film(p) {
     if (p === fp) return; fp = p; var a = Math.min(N - 2, Math.floor(p)), f = p - a, k = Math.round(p), e = Math.max(0, Math.min(1, (f - .28) / .44)); e = e * e * (3 - 2 * e);
     [k, k + 1, k - 1, k + 2].forEach(get); if (im[a + 1] && !im[a + 1]._ok) e = 0; if (im[a] && !im[a]._ok && im[a + 1] && im[a + 1]._ok) e = 1;
