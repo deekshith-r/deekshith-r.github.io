@@ -145,9 +145,9 @@
 
   /* ---------- 5. the 3D desk and the journey map load only when someone scrolls near them ---------- */
   function add(src) { return new Promise(function (ok, no) { var s = doc.createElement('script'); s.src = HERE + src; s.onload = ok; s.onerror = no; doc.head.appendChild(s); }); }
-  var got = null; var gw = null; function walkLib() { return gw = gw || lib().then(function () { return add('assets/dr-walk.js?v=1'); }); }
+  var got = null; var gw = null; function walkLib() { return gw = gw || lib().then(function () { return add('assets/dr-walk.js?v=2'); }); }
   doc.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-walk]'); if (!b) return; e.preventDefault(); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); walkLib().then(function () { b.removeAttribute('aria-busy'); window.DRWalk.open(b.getAttribute('data-walk'), b); }).catch(function () { b.removeAttribute('aria-busy'); gw = null; }); });
-  function lib() { return got = got || add('assets/lib/three.min.js').then(function () { return add('assets/dr-lens.js?v=2'); }).then(function () { return add('assets/dr-real.js?v=10'); }); }
+  function lib() { return got = got || add('assets/lib/three.min.js').then(function () { return add('assets/dr-lens.js?v=2'); }).then(function () { return add('assets/dr-real.js?v=11'); }); }
   function world() {
     var L = [].slice.call(doc.querySelectorAll('[data-world]')); if (!L.length) return; var gl = doc.createElement('canvas').getContext('webgl'); if (!gl) return; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); lib().then(function () { window.DRWorld[e.target.getAttribute('data-world')](e.target); }).catch(function () { e.target.classList.add('off'); }); }); }, { rootMargin: '260px 0px' });

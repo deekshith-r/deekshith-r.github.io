@@ -118,9 +118,9 @@
     mahesh: {
       dir: 'campus/mahesh/', name: 'Mahesh PU College', place: 'Basaveshwara Talkies Road, Vijayanagar, Chitradurga',
       stops: [
-        { n: 'Gate', p: [27, -3, .12], l: [10, 7, 7] },
+        { n: 'Front', p: [24, -15.8, .12], l: [10.5, 2, 6] },
         { n: 'Corner', p: [-11, -2.6, .12], l: [12, 7, 6] },
-        { n: 'Across the road', p: [14, -15.4, .12], l: [14, 7, 7] },
+        { n: 'Gate', p: [36, -3, .12], l: [16, -1, 5.5] },
         { n: 'Courtyard', p: [40, 22, .05], l: [6, 30, 6] },
         { n: 'Drone view', fly: { c: [25, 15, 4], r: 115, h: 58, a: -.5 } }
       ],

@@ -102,7 +102,7 @@
 
   /* ---------- the journey on a carved relief map ---------- */
   var STOPS = [
-    { k: 'chitradurga', n: 'Chitradurga', w: 'Up to 2020', t: 'Where it started', c: 0x38bdf8, l: [['school', 'Schooling', 'Sri Parshwanatha Education Society and National Public School'], ['book', 'Pre-University (PCMC), 2018 to 2020', 'Mahesh PU College']] },
+    { k: 'chitradurga', sv: 'mahesh', n: 'Chitradurga', w: 'Up to 2020', t: 'Where it started', c: 0x38bdf8, l: [['school', 'Schooling', 'Sri Parshwanatha Education Society and National Public School'], ['book', 'Pre-University (PCMC), 2018 to 2020', 'Mahesh PU College']] },
     { k: 'moodbidri', sv: 'aiet', n: 'Moodbidri', w: 'Dec 2020 to Sep 2024', t: 'Engineering in AI', c: 0xa855f7, l: [['graduation-cap', 'B.E. in Artificial Intelligence and Machine Learning', 'Alva\'s Institute of Engineering and Technology'], ['people-group', 'Secretary, AI\u00b2 Forum, 2022 to 2024', 'The student forum of the AI and ML department'], ['file-lines', 'First research paper, May 2024', 'IEEE ICHORA 2024, on stock price prediction', 'ichora']] },
     { k: 'bengaluru', n: 'Bengaluru', w: 'Sep 2024 to Dec 2024', t: 'First job', c: 0xf59e0b, l: [['briefcase', 'Business Development Specialist', 'Certvalue, Global Consulting and Certification']] },
     { k: 'davanagere', sv: 'gmu', n: 'Davanagere', w: 'Nov 2024 to today', t: 'Teaching and research', c: 0x34d399, l: [['award', 'M.Tech in Data Engineering, 2024 to 2026', 'GM University, grade Outstanding'], ['chalkboard-user', 'Assistant Professor since December 2026', 'Department of ISE, GM University, and faculty since August 2025'], ['file-lines', 'Drone paper, November 2026', 'IJERT, on crop health from a drone', 'ijert']] }];
