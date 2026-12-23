@@ -16,7 +16,7 @@
     'vec3 H=normalize(V+uSun);float nh=max(dot(N,H),0.),al=max(r*r,.004),d=nh*nh*(al*al-1.)+1.;S+=uSunC*min(al*al/(PI*d*d)*.25,40.)*max(dot(N,uSun),0.)*(vF+(1.-vF)*pow(1.-max(dot(V,H),0.),5.))*smoothstep(.55,.8,oc);' +
     'vec3 sp=vP-uSp.xyz;L*=1.+uSpC*exp(-dot(sp,sp)/uSp.w);' +
     'if(uOnly>.5){vec3 c=enc(clamp(S*uEx,0.,1.));gl_FragColor=vec4(c,1.);}else gl_FragColor=vec4(agx((L*uHi+S)*uEx)+(rand(gl_FragCoord.xy)-.5)/255.,1.);}';
-  var VQ = '?v=3'; /* changes when a scene is made again, so that its files always fit together */
+  var VQ = '?v=4'; /* changes when a scene is made again, so that its files always fit together */
   function image(u) { return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = DIR + u + VQ; }); }
   function bytes(u) { return fetch(DIR + u + VQ).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); }
   function shapes(d) { if (window.DecompressionStream) return fetch(DIR + d + 'shape.gz.bin' + VQ).then(function (r) { if (!r.ok) throw new Error('shapes'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).catch(function () { return bytes(d + 'shape.bin'); }); return bytes(d + 'shape.bin'); }
@@ -67,7 +67,7 @@
     'float s=uSunC.r;if(s>0.){vec3 H=normalize(V+uSun);float nh=max(dot(N,H),0.),al=max(r*r,.004),d=nh*nh*(al*al-1.)+1.;c+=uSunC*min(al*al/(PI*d*d)*.25,30.)*max(dot(N,uSun),0.)*.05*smoothstep(.55,.8,vR.y);}}gl_FragColor=vec4(agx(c*uEx)+(rand(gl_FragCoord.xy)-.5)/255.,1.);}';
   function hall(el, d, o) {
     var cv = doc.createElement('canvas'), R; cv.setAttribute('aria-hidden', 'true'); try { R = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!R.capabilities.isWebGL2) throw new Error('WebGL2'); } catch (e) { return Promise.reject(e); }
-    var hi = el.clientWidth * (devicePixelRatio || 1) > 1000;
+    var hi = el.clientWidth * (devicePixelRatio || 1) > 1400;
     return Promise.all([bytes(d + 'shape.json').then(function (b) { return JSON.parse(new TextDecoder().decode(b)); }), shapes(d), image('stories/tiles.webp'), image(d + 'mirror.webp'), o.printed ? image(d + 'printed.webp') : null, o.own ? image(o.own) : null]).then(function (a) { var big = hi && a[0].size > 2048; return image(d + 'light-' + (big ? 'hi' : 'lo') + '.webp').then(function (im) {
       var G = a[0], buf = a[1], S = new T.Scene(), C = new T.PerspectiveCamera(30, 1, .06, 60), I = {}, A = { el: el, cv: cv, R: R, S: S, C: C, I: I, G: G, big: im.naturalWidth, w: 0, h: 0, lens: window.DRLens(R, { glow: o.glow, edge: o.edge }) }; R.outputEncoding = T.LinearEncoding; R.toneMapping = T.NoToneMapping; R.setClearColor(o.bg || 0x0b0d11, 1);
       var lt = new T.Texture(im); lt.encoding = T.LinearEncoding; lt.anisotropy = 4; lt.needsUpdate = true; var env = room(R, a[3]), eh = env.image.height, mm = Math.log2(eh) - 2;

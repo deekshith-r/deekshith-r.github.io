@@ -16,7 +16,7 @@
     'vec3 H=normalize(V+uSun);float nh=max(dot(N,H),0.),al=max(r*r,.004),d=nh*nh*(al*al-1.)+1.;S+=uSunC*min(al*al/(PI*d*d)*.25,40.)*max(dot(N,uSun),0.)*(vF+(1.-vF)*pow(1.-max(dot(V,H),0.),5.))*smoothstep(.55,.8,oc);' +
     'vec3 sp=vP-uSp.xyz;L*=1.+uSpC*exp(-dot(sp,sp)/uSp.w);' +
     'if(uOnly>.5){vec3 c=enc(clamp(S*uEx,0.,1.));gl_FragColor=vec4(c,1.);}else gl_FragColor=vec4(agx((L*uHi+S)*uEx)+(rand(gl_FragCoord.xy)-.5)/255.,1.);}';
-  var VQ = '?v=3'; /* changes when a scene is made again, so that its files always fit together */
+  var VQ = '?v=4'; /* changes when a scene is made again, so that its files always fit together */
   function image(u) { return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = DIR + u + VQ; }); }
   function bytes(u) { return fetch(DIR + u + VQ).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }); }
   function shapes(d) { if (window.DecompressionStream) return fetch(DIR + d + 'shape.gz.bin' + VQ).then(function (r) { if (!r.ok) throw new Error('shapes'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).catch(function () { return bytes(d + 'shape.bin'); }); return bytes(d + 'shape.bin'); }
