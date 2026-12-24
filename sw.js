@@ -34,6 +34,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (u.origin !== self.location.origin || u.pathname === '/offline.json') return;
+  if (/\/assets\/films\//.test(u.pathname)) return; /* the project films come straight from the network; offline the 3D scene is drawn live */
   var path = key(r.url), nav = r.mode === 'navigate', net = fetch(r);
   e.respondWith((self.navigator && self.navigator.onLine === false ? Promise.reject(new Error('offline')) : timed(net, nav ? SLOW : SLOW + 2500)).then(function (res) {
     if (nav && res.ok) caches.open(SITE).then(function (c) { c.put(path, res.clone()); });

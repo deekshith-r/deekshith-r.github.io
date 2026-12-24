@@ -33,7 +33,7 @@
   S.forEach(function (s, i) { var b = doc.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', s.querySelector('h1,h2').textContent); b.addEventListener('click', function () { stop(); scrollTo({ top: tops[i], behavior: reduce ? 'auto' : 'smooth' }); }); dots.appendChild(b); });
 
   /* ---------- play: the film ---------- */
-  var SD = window.DRSound, mute = false, cc = false, held = false, wait = false, GL = 2.3, bar = null, U = {}, idle = 0, shownCap = '', chap = -1, big = (doc.body.getAttribute('data-big') || '').split(' ').filter(Boolean).map(Number);
+  var CN = window.DRCine || null, SD = CN || window.DRSound, mute = false, cc = false, held = false, wait = false, GL = 2.3, bar = null, U = {}, idle = 0, shownCap = '', chap = -1, big = (doc.body.getAttribute('data-big') || '').split(' ').filter(Boolean).map(Number);
   try { mute = localStorage.getItem('dr-tour-mute') === '1'; cc = localStorage.getItem('dr-captions') === '1'; } catch (e) {} if (SD) { SD.open(ID, N, big); SD.mute(mute); }
   function ic(n) { return '<i class="fa-solid fa-' + n + '" aria-hidden="true"></i>'; } function keep(k, v) { try { localStorage.setItem(k, v ? '1' : '0'); } catch (e) {} }
   function mk(tag, cls, html, lab, fn) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (lab) { e.setAttribute('aria-label', lab); e.title = lab; } if (fn) e.addEventListener('click', function (x) { x.stopPropagation(); fn(x); wake(); }); return e; }
@@ -88,7 +88,7 @@
   }
   function frame(n) {
     var raw = n - lt, dt = Math.min(.05, raw / 1000); lt = n;
-    if (playing) reel(dt); else { var T0 = (n - t0) / 1000; for (var k = Math.max(0, Math.floor(pos) - 1); k < Math.min(N, pos + 2); k++) { var y = mood.U[k] == null ? .5 : mood.U[k]; mood.U[k] = y + (.5 + .5 * Math.sin(T0 * .24 + k * 1.7) - y) * (1 - Math.exp(-dt * .9)); } } mood.side += ((playing ? 0 : 1) - mood.side) * (1 - Math.exp(-dt * 1.9));
+    if (CN && CN.ok()) CN.tick(want); if (playing) reel(dt); else { var T0 = (n - t0) / 1000; for (var k = Math.max(0, Math.floor(pos) - 1); k < Math.min(N, pos + 2); k++) { var y = mood.U[k] == null ? .5 : mood.U[k]; mood.U[k] = y + (.5 + .5 * Math.sin(T0 * .24 + k * 1.7) - y) * (1 - Math.exp(-dt * .9)); } } mood.side += ((playing ? 0 : 1) - mood.side) * (1 - Math.exp(-dt * 1.9));
     if (!playing) pos += (want - pos) * (reduce ? 1 : 1 - Math.exp(-dt * 6)); if (Math.abs(want - pos) < .0004) pos = want;
     if (FILM) { film(pos); requestAnimationFrame(frame); return; } if (!draw && raw > 2.5 && raw < 40) rate.push(raw); else if (draw && rate.length > 20) { rate.sort(function (a, b) { return a - b; }); per = Math.max(6.9, Math.min(16.8, rate[rate.length >> 1] * 1.005)); rate = []; } if (!window._hold) { if (draw && !doc.hidden) { draw(pos, reduce ? 0 : (n - t0) / 1000, dt); pace(n, raw); } requestAnimationFrame(frame); }
   }
@@ -101,5 +101,7 @@
   window.DRStory = { N: N, reduce: reduce, scene: function (o) { var me = this; if (FILM) return; function go() { if (FILM) return; draw = o.draw; onq = o.quality; pos = want; me.ready = true; if (!window._hold) draw(pos, reduce ? 0 : (performance.now() - t0) / 1000, 0); doc.body.classList.add('ready'); setTimeout(function () { if (!FILM) doc.body.classList.add('live'); }, 1100); } if (o.warm && !window._hold) warm(o.warm[0], o.warm[1], o.warm[2], go); else go(); if (reduce) addEventListener('resize', function () { draw(want, 0, 0); }); }, fail: function (e) { if (!FILM && ST) toFilm(); doc.body.classList.add('nogl'); if (window.console) console.warn('story', e); }, draw: function (p, t, dt) { draw(p, t, dt); }, go: function (i) { scrollTo(0, tops[i]); }, state: function () { return { p: want, playing: playing, held: held, q: q, film: FILM, per: per, bad: pace.bad, gpu: pace.g, mean: pace.mean, half: half }; }, mood: mood, ready: false };
   requestAnimationFrame(frame);
   /* the live scene loads after the page is already usable */
-  var Q = (doc.body.getAttribute('data-load') || '').split(' ').filter(Boolean); function load() { if (!Q.length) return; var x = doc.createElement('script'); x.src = Q.shift(); x.onload = load; x.onerror = function () { DRStory.fail('script'); }; doc.body.appendChild(x); } if (ST && !window._hold && weak()) { toFilm(); pos = want; film(pos); } else setTimeout(load, 80);
+  var Q = (doc.body.getAttribute('data-load') || '').split(' ').filter(Boolean); function load() { if (!Q.length) return; var x = doc.createElement('script'); x.src = Q.shift(); x.onload = load; x.onerror = function () { DRStory.fail('script'); }; doc.body.appendChild(x); } function scene3() { if (ST && !window._hold && weak()) { toFilm(); pos = want; film(pos); } else setTimeout(load, 80); }
+  /* the finished video first; if it cannot play here, the 3D scene is drawn live */
+  if (CN && CN.ok()) CN.start(N, function () { window.DRStory.ready = true; doc.body.classList.add('ready'); }, function () { if (playing) stop(); CN = null; SD = window.DRSound || null; if (SD) { SD.open(ID, N, big); SD.mute(mute); setTimeout(SD.warm, 2500); } icons(); scene3(); }); else scene3();
 })();

@@ -41,3 +41,7 @@ section:first-of-type{position:relative}section:first-of-type:before{content:"";
 @media(max-width:760px){.pb{padding:36px 14px calc(10px + env(safe-area-inset-bottom))}.pb .rw{gap:0}.pb .nm{font-size:13.5px;margin-left:4px}.pb .cb span{display:none}.pb .cb{padding:0 10px}.pb .b.i{width:42px}}
 @media(max-width:420px){.pb .nm{display:none}.pb .rw{justify-content:space-between}}
 .playing [role=status]{display:none!important}
+/* the project films (real video files) */
+#film{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;opacity:0;transition:opacity .6s,transform 1.7s cubic-bezier(.35,0,.15,1);will-change:transform;pointer-events:none}.rolling #film{opacity:1}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.rolling .lost{visibility:hidden;transition:visibility 0s .8s}.cine #sky{display:none}
+@media(prefers-reduced-motion:reduce){#film{transition:none}}
