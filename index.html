@@ -538,6 +538,7 @@ html[data-theme="light"] .chat{background:#fff}
      <div class="auth">International Journal of Research Publication and Reviews, ISSN 2582-7421</div>
      <div class="acts" data-paper="echo">
       <button type="button" data-preview="echo"><i class="fa-solid fa-eye"></i> Preview summary</button>
+      <button type="button" data-cert="ijrpr-echo" data-t="Certificate of Acceptance and Publication: ECHO" data-by="IJRPR, Volume 7, Issue 12, December 2026"><i class="fa-solid fa-award"></i> Certificate</button>
       <a href="publications/echo-2026/"><i class="fa-solid fa-file-lines"></i> Paper page</a>
       <a href="#student-projects"><i class="fa-solid fa-user-graduate"></i> See the student project</a>
      </div>
@@ -684,10 +685,11 @@ html[data-theme="light"] .chat{background:#fff}
  <div class="wrap">
   <div class="head reveal"><span class="kicker">Certifications</span><h2>Continuous <span class="grad-text">learning</span></h2><p>Faculty development, industry programmes and university courses. Select one to preview the certificate.</p></div>
   <div class="certs few">
+   <button type="button" class="cert reveal" style="--d:0.00s" data-cert="ijrpr-echo"><span class="lg" style="font-size:11px">IJRPR</span><div><b>Certificate of Acceptance and Publication: ECHO, an AI Companion</b><span>International Journal of Research Publication and Reviews, Dec 2026</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
    <button type="button" class="cert reveal" style="--d:0.00s" data-cert="atal"><span class="lg">ATAL</span><div><b>AICTE ATAL Faculty Development Programme: AI for Teaching, Research and Innovation</b><span>AICTE Training and Learning (ATAL) Academy, Dec 2025</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
    <button type="button" class="cert reveal" style="--d:0.06s" data-cert="facultyos"><span class="lg">GMU</span><div><b>FacultyOS: Universal Faculty Readiness and Excellence Platform (72-hour FDP)</b><span>GM University, Feb 2026</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
    <button type="button" class="cert reveal" style="--d:0.12s" data-cert="ignitron"><span class="lg">IGN</span><div><b>Certificate of Appreciation: Faculty Coordinator, IGNITRON 2K26 Hackathon</b><span>GM University, Dec 2026</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
-   <button type="button" class="cert reveal" style="--d:0.06s" data-cert="futureskills"><span class="lg">FSP</span><div><b>Basic Certificate Course in Artificial Intelligence</b><span>FutureSkills Prime (NASSCOM), Aug 2023</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
+   <button type="button" class="cert reveal xtra" style="--d:0.06s" data-cert="futureskills"><span class="lg">FSP</span><div><b>Basic Certificate Course in Artificial Intelligence</b><span>FutureSkills Prime (NASSCOM), Aug 2023</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
    <button type="button" class="cert reveal xtra" style="--d:0.00s" data-cert="deloitte"><span class="lg">D</span><div><b>Technology Virtual Experience Program</b><span>Deloitte, on Forage, Mar 2023</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
    <button type="button" class="cert reveal xtra" style="--d:0.06s" data-cert="accenture"><span class="lg">A</span><div><b>Developer Virtual Experience Program</b><span>Accenture, on Forage, Mar 2023</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
    <button type="button" class="cert reveal xtra" style="--d:0.12s" data-cert="cognizant"><span class="lg">C</span><div><b>Artificial Intelligence Virtual Experience Program</b><span>Cognizant, on Forage, Mar 2023</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
@@ -699,7 +701,7 @@ html[data-theme="light"] .chat{background:#fff}
    <button type="button" class="cert reveal xtra" style="--d:0.00s" data-cert="azure"><span class="lg">MS</span><div><b>Introduction to Microsoft Azure Cloud Services</b><span>Microsoft, Jun 2021</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
    <button type="button" class="cert reveal xtra" style="--d:0.06s" data-cert="uipath"><span class="lg">Ui</span><div><b>Automation Explorer Training</b><span>UiPath Academy, Dec 2023 (valid to Dec 2025)</span><em>View certificate <i class="fa-solid fa-expand" aria-hidden="true"></i></em></div></button>
   </div>
-  <button type="button" class="vm" aria-expanded="false" data-more="View all 14 certificates" data-less="Show fewer">View all 14 certificates</button>
+  <button type="button" class="vm" aria-expanded="false" data-more="View all 15 certificates" data-less="Show fewer">View all 15 certificates</button>
  </div>
 </section>
 
@@ -883,7 +885,7 @@ document.getElementById('share').addEventListener('click',function(){var d={titl
 <script src="assets/dr-ui.js" defer></script>
 <script src="assets/dr-chat.js" defer></script>
 <script src="assets/dr-voice.js" defer></script>
-<script src="assets/dr-plus.js?v=38" defer></script>
+<script src="assets/dr-plus.js?v=39" defer></script>
 <script>(function(){var d=document;d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ev]');if(!b)return;var f=b.closest('figure'),c=f&&f.querySelector('figcaption'),x=d.createElement('div');x.className='evbox';x.setAttribute('role','dialog');x.setAttribute('aria-modal','true');x.innerHTML='<img alt=""><p></p><button type="button" aria-label="Close">&times;</button>';x.querySelector('img').src=b.getAttribute('data-ev');x.querySelector('img').alt=b.querySelector('img').alt;x.querySelector('p').textContent=c?c.textContent:'';function close(){x.remove();d.removeEventListener('keydown',k);b.focus();}function k(ev){if(ev.key==='Escape')close();}x.addEventListener('click',function(ev){if(ev.target===x||ev.target.tagName==='BUTTON')close();});x.addEventListener('contextmenu',function(ev){ev.preventDefault();});d.addEventListener('keydown',k);d.body.appendChild(x);x.querySelector('button').focus();});})();</script>
 </body>
 </html>

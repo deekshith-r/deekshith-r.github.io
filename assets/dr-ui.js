@@ -665,7 +665,7 @@
     if (!doc.querySelector('[data-cert]')) return;
     doc.addEventListener('click', function (e) {
       var a = e.target.closest('[data-cert]'); if (!a) return;
-      var t = a.querySelector('b').textContent, by = a.querySelector('b + span').textContent;
+      var t = a.getAttribute('data-t') || a.querySelector('b').textContent, by = a.getAttribute('data-by') || a.querySelector('b + span').textContent;
       openOverlay('<div class="dr-modal dr-cert" role="dialog" aria-modal="true" aria-label="' + esc(t) + '"><div class="hd"><div><b>' + esc(t) + '</b><small>' + esc(by) + '</small></div><button class="x z" type="button" aria-label="Zoom in" aria-pressed="false"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button><button class="x c" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div class="pic"><div class="sc"><canvas role="img" aria-label="Certificate: ' + esc(t) + ', ' + esc(by) + '"></canvas></div><button type="button" class="cover">Preview hidden. Select to show it again.</button></div><div class="nt">Preview only. Select the certificate to zoom.</div></div>', function (o) {
         var x = o.querySelector('.c'), zb = o.querySelector('.z'), sc = o.querySelector('.sc'), cv = o.querySelector('canvas'), im = new Image(), big = false;
         x.addEventListener('click', function () { closeOverlay(); a.focus(); }); x.focus();
