@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/assets/dr-guard.js?v=3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Attendance without calling a single name | Deekshith R</title>
+<meta name="description" content="A 3D story of the face recognition attendance system by Deekshith R: from five pictures of a face to a finished attendance list.">
+<link rel="canonical" href="https://deekshith-r.github.io/stories/face-attendance/">
+<meta property="og:type" content="article"><meta property="og:title" content="Attendance without calling a single name"><meta property="og:description" content="A 3D story of the face recognition attendance system by Deekshith R: from five pictures of a face to a finished attendance list."><meta property="og:url" content="https://deekshith-r.github.io/stories/face-attendance/"><meta property="og:image" content="https://deekshith-r.github.io/images/stories/face.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d1713">
+<link rel="icon" href="../../images/avatar-formal-face.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../../assets/dr-story.css?v=12">
+<link rel="preload" as="script" href="/assets/lib/three.min.js"><link rel="preload" as="image" href="/assets/stories/face/still-w0.webp?v=5" media="(min-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="/assets/stories/face/still-p0.webp?v=5" media="(max-aspect-ratio:1/1)" fetchpriority="high">
+<style>:root{--still:#3a2517;--sky:#1d1713}html{background:#1d1713}</style>
+</head>
+<body data-voice="face" class="warm" data-stills="/assets/stories/face/still-" data-load="/assets/lib/three.min.js /assets/dr-film.js?v=2 /assets/dr-stage.js?v=20 story.js?v=17">
+<div class="lost" role="img" aria-label="A sunny classroom with students at their desks"></div>
+<div id="sky" aria-hidden="true"></div><div id="tags" aria-hidden="true"></div><div class="line"></div>
+<header class="top"><a class="b back" href="../" aria-label="Back to all stories"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="t">All stories</span></a><button class="b p sp" id="play" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Play film</span></button><button class="b i" id="mute" type="button" aria-label="Turn voice off"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button></header>
+<nav class="dots" aria-label="Parts of the story"></nav>
+<main>
+<section><div class="c"><span class="n">The story of my B.E. project</span><h1>Attendance without calling a single name</h1><p>Scroll to walk through the class, or press play and sit back.</p><div class="cta"><button class="b p" type="button" data-play><i class="fa-solid fa-play" aria-hidden="true"></i> Play the film</button></div></div></section>
+<section><div class="c"><span class="n">The problem</span><h2>Every class starts with a list</h2><p>Reading out names takes time from every lesson. And it is easy to answer for a friend who is not there.</p></div></section>
+<section><div class="c"><span class="n">Step 1: register</span><h2>Five pictures to know a face</h2><p>Each student looks at the camera once. The system takes five pictures, with a name and a roll number. If the face is not clear, it asks again.</p></div></section>
+<section><div class="c"><span class="n">Step 2: find</span><h2>Every face, at the same time</h2><p>A small detector looks at the live picture and draws a box around each face in the room.</p><p class="sm">In the app: Tiny Face Detector, on a 320-pixel picture.</p></div></section>
+<section><div class="c"><span class="n">Step 3: align</span><h2>68 points on one face</h2><p>The points mark the eyebrows, eyes, nose, mouth and jaw. With them, a turned head is brought into the same position as every other face.</p></div></section>
+<section><div class="c"><span class="n">Step 4: describe</span><h2>A face becomes 128 numbers</h2><p>A deep network, based on ResNet, turns the face into 128 numbers. The same person gives almost the same numbers every time.</p></div></section>
+<section><div class="c"><span class="n">Step 5: compare</span><h2>How far apart are two faces?</h2><p>The live numbers are compared with every registered face. If the distance is 0.5 or less, it is the same person.</p><p class="sm">The distances shown here are examples.</p></div></section>
+<section><div class="c"><span class="n">Step 6: mark</span><h2>Known, or unknown</h2><p>A known student is marked present once. A new face stays blue, as unknown, until it is registered.</p></div></section>
+<section><div class="c"><span class="n">The list</span><h2>Done before the lesson begins</h2><p>Name, time, how good the match is, and even the mood of the face. The teacher can save the list as a CSV file.</p></div></section>
+<section><div class="c"><span class="n">What I built</span><h2>Your picture stays with you</h2><p>I first built it in Python during my B.E. The version on this site runs fully in the browser, so no picture leaves your device.</p><div class="end"><a href="https://deekshith-r.github.io/Projects/apps/face-attendance/"><i class="fa-solid fa-play" aria-hidden="true"></i> Try it live</a><a href="https://deekshith-r.github.io/Projects/"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> All projects</a><a href="../"><i class="fa-solid fa-film" aria-hidden="true"></i> Other stories</a><button type="button" data-again><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Watch again</button></div></div></section>
+</main>
+<script src="../../assets/dr-sound.js?v=1"></script>
+<script src="../../assets/dr-story.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Draws the six project films with the site's own 3D scenes and saves the pieces in this branch (film-render) only. Temporary: the branch is deleted afterwards.
+name: films
+on: { push: { branches: [film-render], paths: ['render/jobs.json'] } }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { jobs: '${{ steps.j.outputs.jobs }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: film-render, sparse-checkout: render }
+      - id: j
+        run: echo "jobs=$(cat render/jobs.json)" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { job: '${{ fromJson(needs.plan.outputs.jobs) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: film-render }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers libvulkan1 ffmpeg >/dev/null
+          pip install -q playwright; google-chrome --version; nproc
+      - run: |
+          set -- ${{ matrix.job }}
+          mkdir -p films; CHROME=$(which google-chrome) ROOT=. PYTHONPATH=render python3 render/render.py $1 $2 $3 $4 films/$1-$2-$(printf %05d $3).mp4
+      - name: save the piece in film-render
+        run: |
+          git config user.name films; git config user.email films@users.noreply.github.com
+          git add films; git commit -qm "film piece ${{ matrix.job }}"
+          for i in $(seq 1 40); do git pull -q --rebase origin film-render && git push -q origin HEAD:film-render && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
