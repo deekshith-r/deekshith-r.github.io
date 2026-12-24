@@ -12,7 +12,9 @@ X265='crf=%s:keyint=60:min-keyint=60:scenecut=0:open-gop=0:bframes=4:aq-mode=3:p
 vf='scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p10le'
 if os.environ.get('X264'): enc=['-c:v','libx264','-preset','veryfast','-crf','16','-vf',vf.replace('p10le','p')]
 else: enc=['-c:v','libx265','-preset',os.environ.get('PRESET','medium'),'-x265-params',X265,'-tag:v','hvc1','-vf',vf]
-ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-']+enc+['-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv','-movflags','+faststart',out],stdin=subprocess.PIPE)
+TAG=['-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv','-movflags','+faststart']
+MEZ=['-c:v','libx264','-preset','superfast','-crf','13','-g','60','-vf',vf]+TAG+[os.environ['MEZ']] if os.environ.get('MEZ') else []   # a nearly lossless copy, so another size can be made without drawing again
+ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-']+enc+TAG+[out]+MEZ,stdin=subprocess.PIPE)
 INIT="window._hold=1;window._px=9e6;(function(){var s=1234567;Math.random=function(){s=(s*16807)%2147483647;return s/2147483647;};})();"
 DRAW="""([p,U,t])=>{var m=DRStory.mood;m.side=0;for(var k in U)m.U[k]=U[k];DRStory.draw(p,t,1/60);return 1;}"""
 SHOT="""([p,U,t])=>{var m=DRStory.mood;m.side=0;for(var k in U)m.U[k]=U[k];DRStory.draw(p,t,1/60);var c=document.querySelector('#sky canvas')||document.querySelector('canvas#sky');return c.toDataURL('image/jpeg',.965).slice(23);}"""
