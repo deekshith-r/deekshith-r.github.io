@@ -26,7 +26,7 @@
   var BT = 'button,.btn,.acts a,.desk-nav a,.profiles a,.socials a,.st,.nav a,.menu a,.card a[href],[role=button],summary,.sv2,.few a', OFF = '[data-nofx],[disabled],.pad,.stick,.joy,.dr-hold,canvas', COL = ['#7dd3fc', '#fde68a', '#f0abfc', '#ffffff', '#a5b4fc'], held = null;
   function host() { return doc.fullscreenElement || doc.querySelector('dialog[open]') || doc.body; }
   function done(a, n) { a.onfinish = a.oncancel = function () { n.remove(); }; }
-  function filled(el) { var c = getComputedStyle(el); return /gradient/.test(c.backgroundImage) || el.classList.contains('btn-primary') || el.classList.contains('p'); }
+  function filled(el) { var c = getComputedStyle(el); return /gradient/.test(c.backgroundImage) || el.classList.contains('btn-primary') || el.classList.contains('p') || el.classList.contains('vm') || el.classList.contains('st'); }
   function wave(el, x, y) {
     var b = el.getBoundingClientRect(); if (!b.width || b.width > 900 || b.height > 700) return; var cs = getComputedStyle(el), d = doc.createElement('div'), i = doc.createElement('i'), R = Math.hypot(Math.max(x - b.left, b.right - x), Math.max(y - b.top, b.bottom - y)) * 1.35;
     d.className = 'dr-rp'; d.style.cssText = 'left:' + b.left + 'px;top:' + b.top + 'px;width:' + b.width + 'px;height:' + b.height + 'px;border-radius:' + cs.borderRadius; i.style.cssText = 'width:' + 2 * R + 'px;height:' + 2 * R + 'px;left:' + (x - b.left - R) + 'px;top:' + (y - b.top - R) + 'px'; d.appendChild(i); host().appendChild(d); i.animate([{ transform: 'scale(0)', opacity: .85 }, { transform: 'scale(1)', opacity: 0 }], { duration: Math.min(780, 480 + R), easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).onfinish = function () { d.remove(); };
@@ -40,8 +40,10 @@
   if (!reduce && Element.prototype.animate) {
     doc.addEventListener('pointerdown', function (e) { if (e.button) return; var el = find(e); if (!el) return; held = el; var a = el.animate([{ scale: 1 }, { scale: .95 }], { duration: 110, fill: 'forwards', easing: 'ease-out' }); a.id = 'drp'; }, { passive: true, capture: true });
     ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { addEventListener(n, up, { passive: true, capture: true }); });
-    doc.addEventListener('click', function (e) { var el = find(e); if (!el) return; var b = el.getBoundingClientRect(), k = !e.detail || !(e.clientX || e.clientY), x = k ? b.left + b.width / 2 : e.clientX, y = k ? b.top + b.height / 2 : e.clientY; wave(el, x, y); if (filled(el) && b.width < 420) burst(el, x, y); }, true);
+    doc.addEventListener('click', function (e) { var el = find(e); if (!el) return; var b = el.getBoundingClientRect(), k = !e.detail || !(e.clientX || e.clientY), x = k ? b.left + b.width / 2 : e.clientX, y = k ? b.top + b.height / 2 : e.clientY; wave(el, x, y); if (filled(el) && b.width < 460) burst(el, x, y); }, true);
   }
+  /* ---------- 3. the Back button returns to the place the visitor came from ---------- */
+  doc.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a.back'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey) return; var r = doc.referrer, ok = 0; try { var u = new URL(r); ok = u.origin === location.origin && u.pathname !== location.pathname && !/^\/stories\/(index\.html)?$/.test(u.pathname); } catch (x) {} if (!ok || history.length < 2) return; e.preventDefault(); var t = setTimeout(function () { location.href = a.href; }, 900); addEventListener('pagehide', function () { clearTimeout(t); }); history.back(); });
   window.DRFeel = { fit: fit, watch: watch };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', text); else text();
 })();
