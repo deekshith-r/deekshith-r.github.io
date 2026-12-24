@@ -1,1 +1,0 @@
-window.DRWorld = window.DRWorld || {};
