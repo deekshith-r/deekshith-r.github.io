@@ -7,7 +7,7 @@
   var RC = [['FIR/2025/0104', 'Theft', 'Davanagere City'], ['FIR/2026/0117', 'Cyber fraud', 'Cyber Crime Cell'], ['FIR/2025/0130', 'Vehicle theft', 'Harihar Town'], ['FIR/2026/0143', 'Assault', 'Davanagere Extension'], ['FIR/2025/0156', 'Cheating', 'Davanagere City'], ['FIR/2026/0169', 'Cyber fraud', 'Cyber Crime Cell'], ['FIR/2025/0182', 'Burglary', 'Channagiri'], ['FIR/2026/0195', 'Theft', 'Harihar Town']];
   if (innerWidth < innerHeight) { FILM[6].l = [-.72, 1.80, -4.6]; FILM[6].e = [-.60, 1.92, -1.75]; }
   function fonts() { return document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('700 40px Poppins'), document.fonts.load('600 40px Inter')]), new Promise(function (r) { setTimeout(r, 1200); })]).catch(function () {}) : Promise.resolve(); }
-  Promise.all([W.stage('stories/records/', { film: FILM, hall: 1, printed: 1, fov: 46, ex: 1.16, amb: .5, sky: 0xeaf1fa, gnd: 0x7c7466, bg: 0xd3e2ee, lift: .1, sun: 0 }), fonts()]).then(function (R0) {
+  Promise.all([W.stage('stories/records/', { film: FILM, hall: 1, printed: 1, fov: 46, ex: 1.16, amb: .5, sky: 0xeaf1fa, gnd: 0x7c7466, bg: 0xd3e2ee, lift: .1, sun: 0 }), fonts()]).then(function (Q0) { return Q0[0].people().catch(function (e) { if (window.console) console.warn('people', e); }).then(function () { return Q0; }); }).then(function (R0) {
     var A = R0[0], S = A.S, R = A.R, X = A.G.extra, V = new T.Vector3(), small = innerWidth < 760, box = new T.BoxGeometry(1, 1, 1); A.sun.intensity = 1.1; A.sun.position.set(-5, 6, 4);
     function txt(g, t, x, y, px, col, w, al, f) { g.font = (w || 600) + ' ' + px + 'px ' + (f || FN); g.textAlign = al || 'left'; g.fillStyle = col || '#12202f'; g.fillText(t, x, y); }
     function pill(g, t, x, y, px, col, al) { g.font = '700 ' + px + 'px ' + FN; var w = g.measureText(t).width + px * 1.1, x0 = al === 'right' ? x - w : x; g.fillStyle = col; g.beginPath(); g.roundRect(x0, y - px * 1.08, w, px * 1.55, px * .78); g.fill(); g.textAlign = 'left'; g.fillStyle = '#fff'; g.fillText(t, x0 + px * .55, y); return w; }
@@ -36,7 +36,7 @@
     function win(a, b, p) { return ss(a - .42, a - .02, p) * (1 - ss(b + .22, b + .5, p)); } var ea = new T.Vector3(3.02, 1.03, -.52), eb = new T.Vector3(2.08, 1.40, .42);
     R.initTexture(P0); R.initTexture(P1);
     A.run(function (p, t, dt) {
-      A.view(p, t); var C = A.C, slim = A.w / A.h < 1, k2 = win(2, 2, p), k3 = win(3, 3, p), k4 = win(4, 4, p), k5 = ss(4.6, 5, p), k6 = win(6, 6, p), n; sm.uniforms.m.value = ss(5.45, 5.75, p) * (1 - ss(6.5, 6.8, p)); sm.uniforms.r.value = p > 5.4 ? (20 + .9 * (171 + 126 * Math.min(7, Math.floor(((t * .11) % 1.4) * 8 + 1)))) / 1148 : 1;
+      A.view(p, t); A.crowd.move(t); var C = A.C, slim = A.w / A.h < 1, k2 = win(2, 2, p), k3 = win(3, 3, p), k4 = win(4, 4, p), k5 = ss(4.6, 5, p), k6 = win(6, 6, p), n; sm.uniforms.m.value = ss(5.45, 5.75, p) * (1 - ss(6.5, 6.8, p)); sm.uniforms.r.value = p > 5.4 ? (20 + .9 * (171 + 126 * Math.min(7, Math.floor(((t * .11) % 1.4) * 8 + 1)))) / 1148 : 1;
       /* the page that slips off the heap */
       var f = p < 1.8 ? (t * .16) % 1.3 : 0, fl = ss(.25, 1, f), a0 = fl * 2.4; LP.position.set(-1.57 + fl * .62 + Math.sin(a0 * 3) * .06 * fl, 1.165 - fl * fl * 1.13 + Math.max(0, .03 * Math.sin(fl * PI)), 1.72 + fl * .55); LP.rotation.set(-PI / 2 + Math.sin(a0 * 2.4) * .5 * (1 - ss(.9, 1, fl)) * ss(0, .1, fl), Math.sin(a0 * 1.9) * .4 * (1 - ss(.9, 1, fl)) * ss(0, .1, fl), .35 + a0 * .6); LP.visible = p < 1.9;
       /* one file comes to you */
