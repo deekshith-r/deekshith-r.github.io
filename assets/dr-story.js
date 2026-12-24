@@ -61,7 +61,9 @@
   function step(d) { var n = SD.now(); if (n.i >= 0) seek(n.i + d); }
   function hold() { if (!playing || wait) return; held = !held; if (held) SD.pause(); else SD.resume(); icons(); }
   function stop() { if (!playing) return; var i = Math.round(want); playing = held = wait = false; SD.stop(); clearTimeout(idle); doc.body.classList.remove('playing', 'quiet', 'wait', 'held'); if (U.cap) U.cap.textContent = shownCap = ''; if (doc.fullscreenElement) doc.exitFullscreen().catch(function () {}); measure(); scrollTo(0, tops[i]); read(); icons(); }
-  function cap(n) { var L = cc && n.i >= 0 && SD.line(n.i), x = ''; if (L && n.t >= n.v - .05 && n.t <= n.e + .25) { var k = L.s.length - 1, q = n.t - n.v; while (k > 0 && q < L.s[k] - .05) k--; var T = L._t = L._t || (Array.isArray(L.t) ? L.t[0] : L.t).split(/(?<=[.!?])\s+/); x = T[k] || ''; } if (x !== shownCap) { shownCap = x; U.cap.textContent = x; U.cap.classList.toggle('on', !!x); } }
+  /* captions: whole thoughts, never a single word on its own */
+  function thoughts(L) { if (L._g) return L._g; var T = (Array.isArray(L.t) ? L.t[0] : L.t).split(/(?<=[.!?])\s+/), G = [], c = function (x) { return x.split(' ').length; }; T.forEach(function (x, k) { var g = G[G.length - 1]; if (g && (c(g.x) < 5 || c(x) < 4) && c(g.x) + c(x) < 17) g.x += ' ' + x; else G.push({ x: x, s: L.s[k] == null ? 0 : L.s[k] }); }); return L._g = G; }
+  function cap(n) { var L = cc && n.i >= 0 && SD.line(n.i), x = ''; if (L && n.t >= n.v - .05 && n.t <= n.e + .25) { var G = thoughts(L), k = G.length - 1, q = n.t - n.v; while (k > 0 && q < G[k].s - .05) k--; x = G[k].x; } if (x !== shownCap) { shownCap = x; U.cap.textContent = x; U.cap.classList.toggle('on', !!x); } }
   function reel(dt) { /* where the film is now */
     var n = SD.now(); if (n.i < 0) return; if (n.end) { stop(); return; } var g = n.first ? 1 : Math.min(1, (n.t - n.a) / GL); g = 1 - (1 - g) * (1 - g); want = n.first ? n.i : n.i - 1 + g; pos = want; still(n.i);
     for (var k = 0; k < N; k++) { if (k < n.i) continue; var x = k === n.i ? n.u : 0, y = mood.U[k] == null ? x : mood.U[k]; mood.U[k] = y + (x - y) * (1 - Math.exp(-dt * 4)); } cap(n);

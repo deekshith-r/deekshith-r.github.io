@@ -4,7 +4,7 @@
    DRSound.open(id, n) loads; .play(part) inside a tap; .pause(); .seek(part); .now() tells where the film is */
 (function () {
   'use strict';
-  var DIR = document.currentScript.src.replace(/dr-sound\.js.*$/, ''), VV = '?v=15', MV = '?v=2', X = null, G = {}, id = null, N = 0, J = null, M = null, buf = {}, src = [], line = [], state = 'off', mute = false, base = 0, wall = 0, held = 0, run = 0, BIG = {};
+  var DIR = document.currentScript.src.replace(/dr-sound\.js.*$/, ''), VV = '?v=16', MV = '?v=2', X = null, G = {}, id = null, N = 0, J = null, M = null, buf = {}, src = [], line = [], state = 'off', mute = false, base = 0, wall = 0, held = 0, run = 0, BIG = {};
   function get(u) { return buf[u] = buf[u] || fetch(DIR + u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { X.decodeAudioData(b, ok, no); }); }).catch(function (e) { buf[u] = null; throw e; }); }
   function json(u) { return fetch(DIR + u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   function gain(to, v) { var g = X.createGain(); g.gain.value = v; g.connect(to); return g; }
