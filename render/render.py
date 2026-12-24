@@ -11,6 +11,7 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(S,director
 X265='crf=%s:keyint=60:min-keyint=60:scenecut=0:open-gop=0:bframes=4:aq-mode=3:psy-rd=1.6:repeat-headers=1:log-level=error'%os.environ.get('CRF','23')
 vf='scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p10le'
 if os.environ.get('X264'): enc=['-c:v','libx264','-preset','veryfast','-crf','16','-vf',vf.replace('p10le','p')]
+elif shape=='p': enc=['-c:v','libx264','-preset','slow','-profile:v','high','-level','4.2','-crf',str(int(os.environ.get('CRF','25'))-3),'-maxrate','11M','-bufsize','16M','-g','60','-keyint_min','60','-sc_threshold','0','-bf','2','-vf',vf.replace('p10le','p')]   # every phone can play this
 else: enc=['-c:v','libx265','-preset',os.environ.get('PRESET','medium'),'-x265-params',X265,'-tag:v','hvc1','-vf',vf]
 TAG=['-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv','-movflags','+faststart']
 MEZ=['-c:v','libx264','-preset','superfast','-crf','13','-g','60','-vf',vf]+TAG+[os.environ['MEZ']] if os.environ.get('MEZ') else []   # a nearly lossless copy, so another size can be made without drawing again
