@@ -438,12 +438,12 @@
     add('Pages', 'My 3D desk', 'Pick an object to open a section', P + '/#desk', 'fa-laptop', 'desk 3d menu explore');
     add('Pages', 'Leadership and service', 'Coordinator roles and volunteering', P + '/#leadership', 'fa-people-group', 'leadership volunteering coordinator service ignitron');
     add('Pages', 'Journey', 'Experience and education timeline', P + '/#journey', 'fa-route', 'journey experience education timeline internship');
-    add('Pages', 'Guided projects', 'By students I guided', P + '/#student-projects', 'fa-user-graduate', 'student projects guided mentoring pbl final year batch echo');
+    add('Pages', 'Guided projects', 'Project-based and final-year work', P + '/#student-projects', 'fa-user-graduate', 'student projects guided mentoring pbl final year batch echo');
     add('Pages', 'Certifications', 'Programmes and courses completed', P + '/#certs', 'fa-certificate', 'certifications certificates courses');
     add('Pages', 'Contact', 'Send a message or email', P + '/#contact', 'fa-envelope', 'contact email message chat');
     add('Pages', 'All projects', 'Research demos, teaching tools and apps', P + '/Projects/', 'fa-layer-group', 'projects work apps');
     add('Pages', 'Digital profile card', 'Quick contact card', P + '/profilecard.github.io/', 'fa-id-card', 'card profile contact vcard');
-    add('Papers', 'ECHO: AI Companion', 'Accepted by IJRPR, awaiting publication', P + '/publications/echo-2026/', 'fa-file-lines', 'ijrpr echo ai companion text voice video paper journal accepted');
+    add('Papers', 'ECHO: AI Companion', 'IJRPR, December 2026', P + '/publications/echo-2026/', 'fa-file-lines', 'ijrpr echo ai companion text voice video paper journal published');
     add('Papers', 'Edge AI for Agricultural Drones', 'IJERT 2026 journal article', P + '/publications/ijert-2026/', 'fa-file-lines', 'ijert drone edge ai paper journal mobilenet lidar');
     add('Papers', 'Stock Price Forecasting with LSTM', 'IEEE ICHORA 2024 conference paper', P + '/publications/ieee-hora-2024/', 'fa-file-lines', 'ieee ichora stock lstm paper conference sentiment');
     add('Actions', 'Send me a message', 'Opens the chat', '', 'fa-comments', 'message chat contact talk', 'chat');
@@ -699,7 +699,7 @@
   var PAPERS = {
     ijert: { t: 'Edge AI for Autonomous Agricultural Drone Data Processing', by: 'IJERT, Vol. 15, Issue 11, November 2026', dir: 'ijert-2026', n: 11, nt: 'Deekshith R and Pooja M V. Creative Commons Attribution 4.0 licence.' },
     ichora: { t: 'Forecasting Financial Frontiers: Stock Price Prediction', by: 'IEEE ICHORA 2024, Istanbul', dir: 'ieee-hora-2024', n: 1, nt: 'Summary page. The full paper is published by IEEE.' },
-    echo: { t: 'ECHO: AI Companion', by: 'IJRPR, accepted, awaiting publication', dir: 'echo-2026', n: 1, nt: 'Summary page. The full paper will follow after publication.' }
+    echo: { t: 'ECHO: AI Companion', by: 'IJRPR, Vol. 7, Issue 12, December 2026', dir: 'echo-2026', n: 1, nt: 'Summary page. The paper is published in IJRPR.' }
   };
   function papers() {
     if (!doc.querySelector('[data-preview]')) return;
@@ -713,7 +713,7 @@
         o.querySelector('.cover').addEventListener('click', function () { hide(false); sc.focus(); });
         function draw(cv) {
           var n = +cv.getAttribute('data-i'), I = im[n];
-          if (!I) { I = im[n] = new Image(); I.onload = function () { if (near[n]) draw(cv); }; I.onerror = function () { delete im[n]; o.querySelector('.nt').textContent = 'A page could not load. Please check your connection and try again.'; }; I.src = '/images/papers/' + P.dir + '/' + (n < 10 ? '0' : '') + n + '.webp'; return; }
+          if (!I) { I = im[n] = new Image(); I.onload = function () { if (near[n]) draw(cv); }; I.onerror = function () { delete im[n]; o.querySelector('.nt').textContent = 'A page could not load. Please check your connection and try again.'; }; I.src = '/images/papers/' + P.dir + '/' + (n < 10 ? '0' : '') + n + '.webp?v=2'; return; }
           if (!I.naturalWidth) return;
           var pw = Math.min(NW, Math.round(w * Math.max(1, window.devicePixelRatio || 1))), g; cv.width = pw; cv.height = Math.round(pw * NH / NW);
           g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(I, 0, 0, cv.width, cv.height); cv.setAttribute('data-ready', '');
