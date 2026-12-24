@@ -23,7 +23,9 @@
   /* the second video starts at the new place and comes in over the first one */
   function show(b, ms) { var a = V[1 - V.indexOf(b)]; b.style.transition = 'none'; b.style.opacity = ms ? 0 : 1; b.style.zIndex = 2; a.style.zIndex = 1; if (ms) { b.offsetWidth; b.style.transition = 'opacity ' + ms + 'ms linear'; b.style.opacity = 1; } act = V.indexOf(b); loop = 0; setTimeout(function () { if (V[act] === b) { a.pause(); a.style.transition = 'none'; a.style.opacity = 0; } }, ms + 70); }
   function fade(T, ms) { var my = ++swap, b = V[1 - act]; b.playbackRate = 1; place(b, T, function () { if (my === swap) show(b, ms); }); run(b); if (b.paused || b.readyState < 2) b.addEventListener('canplay', function c() { b.removeEventListener('canplay', c); if (my === swap) run(b); }); }
-  function side(i) { box.classList.toggle('fit', shape === 'p' && innerWidth > innerHeight); var s = i === 0 ? .55 : i % 2 ? -1 : 1; box.style.transform = mode === 'play' ? 'none' : shape === 'p' ? innerWidth > innerHeight ? 'none' : (i === 0 ? 'translateY(4%) scale(1.09)' : 'translateY(-12%) scale(1.25)') : 'translateX(' + (s * 16.5).toFixed(1) + '%) scale(' + (i === 0 ? 1.19 : 1.34) + ')'; }
+  function side(i) { var W = innerWidth, H = innerHeight, up = shape === 'p'; box.classList.toggle('fit', up); if (up) { var w = Math.min(W, H * 9 / 16), h; if (mode !== 'play' && W < H) w = W; h = w * 16 / 9; V.forEach(function (v) { v.style.width = w + 'px'; v.style.height = h + 'px'; v.style.left = (W - w) / 2 + 'px'; v.style.top = (mode === 'play' ? Math.max(0, (H - h) / 2) : i === 0 || i === N - 1 ? Math.min(0, H - h) / 2 : 0) + 'px'; }); box.style.transform = 'none'; glow(); return; } V.forEach(function (v) { v.style.width = v.style.height = v.style.left = v.style.top = ''; }); var s = i === 0 ? .55 : i % 2 ? -1 : 1; box.style.transform = mode === 'play' ? 'none' : 'translateX(' + (s * 16.5).toFixed(1) + '%) scale(' + (i === 0 ? 1.19 : 1.34) + ')'; }
+  /* above and below the picture its own colours go on, very soft */
+  var gc = null, gt = 0; function glow() { if (!gc) { gc = doc.createElement('canvas'); gc.width = 18; gc.height = 32; gc.className = 'gl'; box.insertBefore(gc, box.firstChild); } var n = performance.now(); if (n - gt < 180) return; gt = n; var v = V[act]; if (v && v.readyState > 1) try { gc.getContext('2d').drawImage(v, 0, 0, 18, 32); } catch (e) {} }
   /* while somebody reads, the opening and the closing of the film are left out */
   function lo(i) { return i ? P.parts[i].a + GL : P.r || .3; } function hi(i) { return i === N - 1 && P.o ? P.o : P.parts[i].z; }
   function part(i) { if (i === cur) return; var up = i === cur + 1 && cur >= 0; cur = i; side(i); if (!began) return; var q = P.parts[i]; fade(up ? q.a + .05 : lo(i), up ? 260 : 420); }
@@ -42,7 +44,7 @@
     },
     /* called in every frame */
     tick: function (want) {
-      if (dead || !began) { cur = Math.max(0, Math.min(N - 1, Math.round(want))); return; } var v = V[act], o = V[1 - act];
+      if (dead || !began) { cur = Math.max(0, Math.min(N - 1, Math.round(want))); return; } if (shape === 'p') glow(); var v = V[act], o = V[1 - act];
       if (mode === 'read') { part(Math.max(0, Math.min(N - 1, Math.round(want)))); var q = P.parts[cur], t = at(v), h = hi(cur), z = Math.min(h, F[v.n + 1] || 1e9); if (!loop && !still && (t > z - .9 && t < h + 2 || v.ended)) { loop = 1; fade(lo(cur), 700); } return; }
       if (held || lead || !A || A.bad) return; var a = A.currentTime, nx = F[v.n + 1];
       if (nx && a > nx - 3 && o.n !== v.n + 1) { o.pause(); place(o, nx); } if (nx && a >= nx - .05 && o.n === v.n + 1 && !o.on) { o.on = 1; o.playbackRate = 1; run(o); var g = function () { o.on = 0; if (mode === 'play') show(o, 0); }; if (o.requestVideoFrameCallback) o.requestVideoFrameCallback(g); else setTimeout(g, 40); return; }
