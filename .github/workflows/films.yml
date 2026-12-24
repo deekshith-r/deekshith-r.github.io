@@ -1,6 +1,6 @@
 # Draws the six project films with the site's own 3D scenes and saves the pieces in this branch (film-render) only. Temporary: the branch is deleted afterwards.
 name: films
-on: { push: { branches: [film-render], paths: ['render/jobs.json'] } }
+on: { push: { branches: [film-render], paths: ['render/run.txt'] } }
 permissions: { contents: write }
 jobs:
   plan:
@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: film-render, sparse-checkout: render }
       - id: j
-        run: echo "jobs=$(cat render/jobs.json)" >> "$GITHUB_OUTPUT"
+        run: echo "jobs=$(tr -d '\n' < render/jobs.json)" >> "$GITHUB_OUTPUT"
   draw:
     needs: plan
     runs-on: ubuntu-latest
