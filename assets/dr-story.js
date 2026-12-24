@@ -79,9 +79,9 @@
      when there is room. If drawing coarser does not help, the scene is not the reason, and it goes back to fine. */
   var win = [], per = 16.8, from = 0, okc = 0, top = 1, lock = 0, was = null, half = 1, dead = 0; function setq(x, n) { q = x; onq(q); from = n + 350; win = []; }
   function pace(n, raw) {
-    if (!from) from = n + 1600; if (raw > 2.5 && raw < per) { pace.c = (pace.c || 0) + (raw < per * .93 ? 1 : 0); if (pace.c > 25) { per = Math.max(6.9, per * .93); pace.c = 0; } } if (n < from || raw > 250 || !onq) return; win.push(raw); if (win.length < 54) return;
+    if (!from) from = n + 1600; if (raw > 2.5 && raw < per) { pace.c = (pace.c || 0) + (raw < per * .93 ? 1 : 0); if (pace.c > 25) { per = Math.max(6.9, per * .93); pace.c = 0; } } if (n < from || raw > 1500 || !onq) return; if (!win.length) win.t = n; win.push(raw); if (win.length < 54 && !(win.length > 7 && n - win.t > 1400)) return;
     var lim = per * half * 1.5, bad = win.filter(function (x) { return x > lim; }).length / win.length, mean = win.reduce(function (a, b) { return a + b; }, 0) / win.length; win = []; pace.bad = bad; pace.mean = mean;
-    if (bad > .13) { okc = 0; if (n < lock) return; if (was && q <= was.q * .82 && bad > was.bad * .8) { var back = was.q; was = null; lock = n + 20000; top = 1; setq(back, n); return; } if (!was) was = { q: q, bad: bad }; if (q > .56) { top = q; setq(Math.max(.55, q * (bad > .5 ? .82 : .91)), n); } else if (per < 11 && half === 1) { half = Math.max(1, 16.8 / per); was = null; } else if (mean > 60 && ++dead > 5) toFilm(); }
+    if (bad > .13) { okc = 0; if (n < lock) return; if (was && q <= was.q * .82 && bad > was.bad * .8) { var back = was.q; was = null; lock = n + 20000; top = 1; setq(back, n); return; } if (!was) was = { q: q, bad: bad }; if (q > .46) { top = q; setq(Math.max(.45, q * (mean > per * 3 ? .70 : bad > .5 ? .82 : .91)), n); } else if (per < 11 && half === 1) { half = Math.max(1, 16.8 / per); was = null; } else if (mean > 110 && ++dead > 5) toFilm(); }
     else { dead = 0; if (bad < .05) { was = null; if (++okc > 3 && q < 1 && (q * 1.07 < top || okc > 14)) { okc = 0; setq(Math.min(1, q * 1.07), n); } } }
   }
   function frame(n) {
