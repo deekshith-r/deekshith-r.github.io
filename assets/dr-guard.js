@@ -70,3 +70,5 @@
     }).catch(function () {});
   });
 })();
+/* justified text without gaps, and the answer of the buttons to a tap */
+(function () { var s = document.createElement('script'); s.src = '/assets/dr-feel.js?v=3'; s.defer = true; (document.head || document.documentElement).appendChild(s); })();
