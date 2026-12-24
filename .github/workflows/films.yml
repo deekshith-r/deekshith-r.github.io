@@ -24,8 +24,9 @@ jobs:
           pip install -q playwright; google-chrome --version; nproc
       - run: |
           set -- ${{ matrix.job }}
-          mkdir -p films mez; export MEZ=mez/$1-$2-$(printf %05d $3).mp4; echo "NAME=$1-$2-$(printf %05d $3)" >> $GITHUB_ENV; CHROME=$(which google-chrome) ROOT=. PYTHONPATH=render python3 render/render.py $1 $2 $3 $4 films/$1-$2-$(printf %05d $3).mp4
+          mkdir -p films mez; export CRF=${5:-23}; [ "$2" = w ] && export MEZ=mez/$1-$2-$(printf %05d $3).mp4; echo "NAME=$1-$2-$(printf %05d $3)" >> $GITHUB_ENV; CHROME=$(which google-chrome) ROOT=. PYTHONPATH=render python3 render/render.py $1 $2 $3 $4 films/$1-$2-$(printf %05d $3).mp4
       - uses: actions/upload-artifact@v4
+        if: contains(matrix.job, ' w ')
         with: { name: 'mez-${{ env.NAME }}', path: mez, retention-days: 3, compression-level: 0 }
       - name: save the piece in film-render
         run: |
