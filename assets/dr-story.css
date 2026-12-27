@@ -48,3 +48,9 @@ section:first-of-type{position:relative}section:first-of-type:before{content:"";
 #film.fit{background:#0a0d14;overflow:hidden}#film.fit video{inset:auto;object-fit:cover}#film .gl{position:absolute;left:-12%;top:-8%;width:124%;height:116%;filter:blur(34px) brightness(.62) saturate(1.1)}
 /* one play button at a time: the small one comes when the big one is out of sight */
 .hp #play{visibility:hidden}
+/* the name of the project before and after the film (the live scene; the videos have it in the picture) */
+.tt{position:fixed;inset:0;z-index:24;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;background:rgba(4,7,14,.66);animation:ttb 5.45s linear both;pointer-events:none}.tt.z{animation-duration:4.95s}.tt+.pb{z-index:30}
+.tt small{font:600 clamp(19px,2.6vw,36px)/1.2 Inter,sans-serif;color:#a5d8ff;margin-bottom:.35em;animation:ttu .8s .3s ease-out both}.tt b{font:700 clamp(36px,6vw,96px)/1.12 Poppins,Inter,sans-serif;text-wrap:balance;animation:ttw .95s 1.45s ease-out both}.tt i{width:72px;height:3px;border-radius:3px;background:#a5d8ff;margin:1.4em 0 1.3em;animation:ttu .6s 2s ease-out both}.tt span{font:500 clamp(18px,2.7vw,38px)/1.35 Inter,sans-serif;text-wrap:balance;animation:ttu .8s 2.2s ease-out both}.tt.z b{animation-delay:.6s}.tt.z i{animation-delay:1.15s}.tt.z span{animation-delay:1.35s}.warm .tt small{color:#ffd79a}.warm .tt i{background:#ffd79a}
+.playing.wait .tt~.pl,.playing.wait:has(.tt) .pl{opacity:0}
+@keyframes ttb{0%{opacity:0}9%,90%{opacity:1}100%{opacity:0}}@keyframes ttu{from{opacity:0;transform:translateY(12px)}}@keyframes ttw{from{opacity:0;clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% -5%)}}
+@media(prefers-reduced-motion:reduce){.tt *{animation-name:none!important}}

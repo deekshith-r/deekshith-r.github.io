@@ -8,7 +8,8 @@
   var tv = doc.createElement('video'), can = { w: tv.canPlayType && tv.canPlayType('video/mp4; codecs="hvc1.2.4.L153.B0"'), p: tv.canPlayType && tv.canPlayType('video/mp4; codecs="avc1.64002a"') }; if (!can.w && !can.p || navigator.onLine === false) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, box = doc.createElement('div'), V = [], A = null, act = 0, P = null, F = [0], J = null, N = 0, cur = -1, mode = 'read', mute = false, shape = '', dead = false, began = false, loop = 0, onbad = null, swap = 0, held = false, lead = 0; box.id = 'film'; box.setAttribute('aria-hidden', 'true');
   function sh() { var s = innerWidth < innerHeight ? 'p' : 'w', c = matchMedia('(pointer:coarse)').matches; if (s === 'p' && !(P.p && can.p)) s = ''; if (s === 'w' && !(P.v && can.w)) s = c && P.p && can.p ? 'p' : ''; return s; }
-  function url(n) { return (shape === 'p' ? '/Projects/films/' : DIR + 'films/') + id + '-' + shape + (F.length > 1 ? n + 1 : '') + '.mp4?v=' + P.v; }
+  /* the files of a film: the opening with the name of the project, the film itself in one or more pieces, and the closing */
+  function url(n) { return (shape === 'p' ? '/Projects/films/' : DIR + 'films/') + (shape === 'p' ? P.np : P.nw)[n] + '.mp4?v=' + P.v; }
   function file(T) { var n = 0; while (n < F.length - 1 && T >= F[n + 1] - .001) n++; return n; }
   function mk(k) { var v = doc.createElement('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.n = -1; ['playsinline', 'muted', 'disablepictureinpicture'].forEach(function (a) { v.setAttribute(a, ''); }); v.setAttribute('controlslist', 'nodownload noremoteplayback'); v.disableRemotePlayback = true; v.preload = 'auto'; v.style.zIndex = 2 - k; v.style.opacity = k ? 0 : 1; v.addEventListener('error', function () { if (v.n >= 0) fail(); }); box.appendChild(v); return v; }
   function fail() { if (dead) return; dead = true; V.forEach(function (v) { v.n = -1; v.removeAttribute('src'); v.load(); }); if (A) A.pause(); box.remove(); body.classList.remove('cine', 'rolling'); if (onbad) onbad(); }
@@ -29,7 +30,7 @@
   /* while somebody reads, the opening and the closing of the film are left out */
   function lo(i) { return i ? P.parts[i].a + GL : P.r || .3; } function hi(i) { return i === N - 1 && P.o ? P.o : P.parts[i].z; }
   function part(i) { if (i === cur) return; var up = i === cur + 1 && cur >= 0; cur = i; side(i); if (!began) return; var q = P.parts[i]; fade(up ? q.a + .05 : lo(i), up ? 260 : 420); }
-  function snd() { if (A) return; A = doc.createElement('audio'); A.preload = 'auto'; A.src = DIR + 'films/' + id + '.m4a?v=' + P.v; A.addEventListener('error', function () { A.bad = 1; }); }
+  function snd() { if (A) return; A = doc.createElement('audio'); A.preload = 'auto'; A.src = DIR + 'films/' + P.snd + '.m4a?v=' + P.v; A.addEventListener('error', function () { A.bad = 1; }); }
   function clock() { return mode === 'play' && A && !A.bad && !lead ? A.currentTime : at(V[act]); }
   /* starts sound and picture together at one time of the film */
   function begin(T) { var v = V[act], my = ++lead; swap++; held = false; v.playbackRate = 1; v.style.transition = 'none'; v.style.opacity = 1; V[1 - act].pause(); V[1 - act].style.opacity = 0; if (A && !A.paused) A.pause();
@@ -38,7 +39,7 @@
     ok: function () { return !dead; },
     start: function (n, ready, bad) { /* n parts; ready() when the first picture is there, bad() when video does not work here */
       N = n; onbad = bad; V = [mk(0), mk(1)]; body.insertBefore(box, body.firstChild); body.classList.add('cine'); fetch(DIR + 'voice/lines.json' + VV).then(function (r) { return r.json(); }).then(function (j) { J = j; }).catch(function () {});
-      fetch(DIR + 'films/films.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { P = j[id]; if (!P || !P.v || P.parts.length !== N || !sh()) throw 0; shape = sh(); F = shape === 'p' ? P.fp || [0] : P.f || [0]; var i = Math.max(0, cur), v = V[0]; began = true; place(v, lo(i), function () { body.classList.add('rolling'); ready(); setTimeout(snd, 1500); }); run(v); v.addEventListener('canplay', function c() { v.removeEventListener('canplay', c); run(v); }); setTimeout(function () { if (v.readyState < 2) fail(); }, 20000); }).catch(fail);
+      fetch(DIR + 'films/plan.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { P = j[id]; if (!P || !P.v || P.parts.length !== N || !sh()) throw 0; shape = sh(); F = shape === 'p' ? P.fp || [0] : P.f || [0]; var i = Math.max(0, cur), v = V[0]; began = true; place(v, lo(i), function () { body.classList.add('rolling'); ready(); setTimeout(snd, 1500); }); run(v); v.addEventListener('canplay', function c() { v.removeEventListener('canplay', c); run(v); }); setTimeout(function () { if (v.readyState < 2) fail(); }, 20000); }).catch(fail);
       addEventListener('resize', function () { if (!dead && began) side(cur); if (dead || !began || !sh() || sh() === shape) return; var T = clock(); shape = sh(); F = shape === 'p' ? P.fp || [0] : P.f || [0]; V.forEach(function (v) { v.n = -1; }); side(cur); if (mode === 'play') { var h = held; begin(T).then(function () { if (h) C.pause(); }); } else fade(T, 200); });
       doc.addEventListener('visibilitychange', function () { if (dead || !began || mode === 'play') return; if (doc.hidden) V.forEach(function (v) { v.pause(); }); else run(V[act]); });
     },
@@ -47,7 +48,7 @@
       if (dead || !began) { cur = Math.max(0, Math.min(N - 1, Math.round(want))); return; } if (shape === 'p') glow(); var v = V[act], o = V[1 - act];
       if (mode === 'read') { part(Math.max(0, Math.min(N - 1, Math.round(want)))); var q = P.parts[cur], t = at(v), h = hi(cur), z = Math.min(h, F[v.n + 1] || 1e9); if (!loop && !still && (t > z - .9 && t < h + 2 || v.ended)) { loop = 1; fade(lo(cur), 700); } return; }
       if (held || lead || !A || A.bad) return; var a = A.currentTime, nx = F[v.n + 1];
-      if (nx && a > nx - 3 && o.n !== v.n + 1) { o.pause(); place(o, nx); } if (nx && a >= nx - .05 && o.n === v.n + 1 && !o.on) { o.on = 1; o.playbackRate = 1; run(o); var g = function () { o.on = 0; if (mode === 'play') show(o, 0); }; if (o.requestVideoFrameCallback) o.requestVideoFrameCallback(g); else setTimeout(g, 40); return; }
+      if (nx && a > nx - (v.n ? 3 : 5) && o.n !== v.n + 1) { o.pause(); place(o, nx); } if (nx && a >= nx - .05 && o.n === v.n + 1 && !o.on) { o.on = 1; o.playbackRate = 1; run(o); var g = function () { o.on = 0; if (mode === 'play') show(o, 0); }; if (o.requestVideoFrameCallback) o.requestVideoFrameCallback(g); else setTimeout(g, 40); return; }
       if (v.seeking || v.readyState < 3 || o.on) return; var d = at(v) - a; if (Math.abs(d) > .4) { place(v, a + .12); run(v); } else if (Math.abs(d) > .05) { var r = d > 0 ? .95 : 1.05; if (v.playbackRate !== r) v.playbackRate = r; } else if (v.playbackRate !== 1 && Math.abs(d) < .012) v.playbackRate = 1;
     },
     /* inside the tap: phones allow sound only from here on */
