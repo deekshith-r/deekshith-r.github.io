@@ -382,6 +382,12 @@
       apa: 'Khalifa, A. A., Ramesh, G., Deekshith, R., Harsha, K., & Shreyas, J. (2024). Forecasting financial frontiers: Real-time insights in stock price prediction through LSTM, linear regression, and sentiment analysis. In 2024 6th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA). IEEE. https://doi.org/10.1109/HORA61326.2024.10550829',
       bib: '@inproceedings{khalifa2024forecasting,\n  title     = {Forecasting Financial Frontiers: Real-time Insights in Stock Price Prediction through {LSTM}, Linear Regression, and Sentiment Analysis},\n  author    = {Khalifa, Ahmed A. and Ramesh, G. and {Deekshith R} and Harsha, K. and Shreyas, J.},\n  booktitle = {2024 6th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA)},\n  address   = {Istanbul, Turkey},\n  publisher = {IEEE},\n  year      = {2024},\n  month     = may,\n  doi       = {10.1109/HORA61326.2024.10550829}\n}',
       plain: 'Ahmed A. Khalifa, G. Ramesh, Deekshith R, K. Harsha and J. Shreyas, "Forecasting Financial Frontiers: Real-time Insights in Stock Price Prediction through LSTM, Linear Regression, and Sentiment Analysis," in 2024 6th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA), Istanbul, Turkey, May 2024, doi: 10.1109/HORA61326.2024.10550829.'
+    },
+    echo: { /* the co-authors are students, so they stay "et al." here */
+      venue: 'IJRPR, Vol. 7, Issue 12, December 2026', page: SITE + '/publications/echo-2026/', key: 'deekshith2026echo',
+      apa: 'Deekshith, R., et al. (2026). ECHO: A AI companion for text, voice, and video-based interaction. International Journal of Research Publication and Reviews, 7(12), 7004\u20137014.',
+      bib: '@article{deekshith2026echo,\n  title   = {{ECHO}: A {AI} Companion for Text, Voice, and Video-Based Interaction},\n  author  = {{Deekshith R} and others},\n  journal = {International Journal of Research Publication and Reviews (IJRPR)},\n  volume  = {7},\n  number  = {12},\n  pages   = {7004--7014},\n  year    = {2026},\n  month   = dec,\n  issn    = {2582-7421}\n}',
+      plain: 'Deekshith R et al., "ECHO: A AI Companion for Text, Voice, and Video-Based Interaction," International Journal of Research Publication and Reviews (IJRPR), vol. 7, no. 12, pp. 7004\u20137014, Dec. 2026.'
     }
   };
   var overlay, lastFocus;
@@ -456,6 +462,7 @@
     add('Stories', 'All 3D stories', 'My projects, one minute each', P + '/stories/', 'fa-film', '3d stories films projects');
     add('Papers', 'The drone paper as a 3D story', 'Paper and M.Tech project, scroll to fly', P + '/publications/ijert-2026/story/', 'fa-helicopter', 'drone story 3d ijert coconut animation');
     add('Actions', 'Switch light or dark theme', 'Shortcut: T', '', 'fa-circle-half-stroke', 'theme dark light mode', 'theme');
+    add('Actions', 'Cite the ECHO paper', 'APA, BibTeX or plain text', '', 'fa-quote-left', 'cite citation bibtex apa ijrpr echo companion', 'cite:echo');
     add('Actions', 'Cite the IJERT 2026 paper', 'APA, BibTeX or plain text', '', 'fa-quote-left', 'cite citation bibtex apa ijert drone', 'cite:ijert');
     add('Actions', 'Cite the IEEE ICHORA 2024 paper', 'APA, BibTeX or plain text', '', 'fa-quote-left', 'cite citation bibtex apa ieee ichora stock', 'cite:ichora');
     pageEmails().forEach(function (m) { add('Actions', 'Copy email address', m, '', 'fa-envelope', 'email copy mail address', 'copy:' + m); });
@@ -463,6 +470,9 @@
     add('Actions', 'Share this page', 'Share or copy the link', '', 'fa-share-nodes', 'share link copy', 'share');
     add('Links', 'LinkedIn', 'linkedin.com/in/r-deekshith', 'https://www.linkedin.com/in/r-deekshith/', 'fa-brands fa-linkedin-in', 'linkedin social connect');
     add('Links', 'GitHub', 'github.com/deekshith-r', 'https://github.com/deekshith-r', 'fa-brands fa-github', 'github code source');
+    add('Links', 'Google Scholar', 'My papers and citations', 'https://scholar.google.com/citations?user=rjuhgoMAAAAJ', 'fa-graduation-cap', 'google scholar citations papers profile');
+    add('Links', 'ORCID', '0009-0001-4119-7677', 'https://orcid.org/0009-0001-4119-7677', 'fa-brands fa-orcid', 'orcid researcher id profile');
+    add('Links', 'VIDWAN', 'National Expert Database, ID 645582', 'https://vidwan.inflibnet.ac.in/profile/645582', 'fa-user-graduate', 'vidwan expert database inflibnet id profile');
     PROJECTS.forEach(function (p) { add('Projects', p.t, p.d, p.u, 'fa-' + p.i, p.k); });
     return L;
   }
